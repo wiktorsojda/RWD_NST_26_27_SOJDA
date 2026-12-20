@@ -1,0 +1,388 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { srcsetObrazu } from '../lib/obrazy';
+import {
+  KAWY,
+  OBROBKI,
+  PRZEZNACZENIA,
+  REGIONY,
+  WYROZNIONA,
+  formatujSca,
+  nazwaPrzeznaczenia,
+} from '../lib/kawy';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/';
+
+const licznik = (id: string) => KAWY.filter((k) => k.przeznaczenie === id).length;
+const wyr = WYROZNIONA;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Slow Burn Roastery',
+      url: site,
+      logo: site + 'img/logo.png',
+      email: 'kontakt@slowburnroastery.pl',
+      telephone: '+48 999 999 999',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'ul. Zabłocie 19',
+        postalCode: '30-701',
+        addressLocality: 'Kraków',
+        addressCountry: 'PL',
+      },
+    },
+    {
+      '@type': 'ItemList',
+      name: 'Sklep palarni – aktualna oferta ziaren',
+      url: site + 'sklep.html',
+      numberOfItems: KAWY.length + 1,
+      itemListElement: [wyr, ...KAWY].map((k, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: k.nazwa,
+        url: site + 'produkt.html',
+        image: site + 'img/' + k.zdjecie,
+      })),
+    },
+  ],
+};
+---
+<Layout
+  title="Sklep: kawa ziarnista speciality | Slow Burn Roastery"
+  description="Kup świeżo paloną kawę speciality z palarni na Zabłociu: single origin z Etiopii, Kenii, Kolumbii i Brazylii na przelew, espresso i omni. Wysyłka w 24 h."
+  jsonLd={jsonLd}
+  ogImage="img/kawa-yirgacheffe.jpg"
+>
+  <!-- Winieta sklepu -->
+  <section class="sklep-winieta" aria-labelledby="sklep-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Sklep · sezon zima 2026</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="row align-items-end g-4">
+        <div class="col-12 col-lg-8">
+          <h1 class="sklep-winieta__tytul" id="sklep-tytul">Świeży wypał z&nbsp;Zabłocia</h1>
+        </div>
+        <div class="col-12 col-lg-4">
+          <dl class="sklep-winieta__info">
+            <dt>Najbliższy wypał</dt>
+            <dd>Wtorek · 08:00</dd>
+            <dd class="sklep-winieta__dopisek">Wysyłka w 24 h od zakończenia chłodzenia</dd>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <div class="filtry-pasek sklep-filtry-pasek">
+            <ul class="filtry" aria-label="Filtruj kawy według przeznaczenia">
+              <li>
+                <button class="filtry__przycisk" type="button" data-przeznaczenie="wszystkie" aria-pressed="true">
+                  Wszystkie ({KAWY.length})
+                </button>
+              </li>
+              {PRZEZNACZENIA.map((p) => (
+                <li>
+                  <button class="filtry__przycisk" type="button" data-przeznaczenie={p.id} aria-pressed="false">
+                    {p.nazwa} ({licznik(p.id)})
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <p class="sklep-filtry-pasek__jakosc">100% specialty · 86+ pkt SCA</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wyróżniony mikro-lot -->
+  <section class="sklep-wyrozniona" aria-labelledby="wyrozniona-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <article class="card wyrozniona">
+            <div class="row g-0">
+              <div class="col-12 col-lg-6">
+                <div class="wyrozniona__kadr">
+                  <p class="napis-pionowy wyrozniona__pion" aria-hidden="true">
+                    Mikro-lot 01 · {formatujSca(wyr.sca)} pkt SCA · Limitowana partia
+                  </p>
+                  <figure class="wyrozniona__media mb-0">
+                    <img
+                      class="wyrozniona__zdjecie"
+                      src={base + 'img/' + wyr.zdjecie}
+                      srcset={srcsetObrazu(wyr.zdjecie, base)}
+                      sizes="(max-width: 991px) 100vw, 50vw"
+                      alt={wyr.alt}
+                      width="1200"
+                      height="800"
+                      fetchpriority="high"
+                    />
+                    <figcaption class="metka-kategorii">Mikro-lot · {formatujSca(wyr.sca)} SCA</figcaption>
+                  </figure>
+                </div>
+              </div>
+              <div class="col-12 col-lg-6">
+                <div class="card-body wyrozniona__blok">
+                  <p class="wyrozniona__meta">
+                    <span>{wyr.kraj} · {wyr.obrobkaNazwa} · {nazwaPrzeznaczenia(wyr.przeznaczenie)}</span>
+                    <span>{wyr.wysokosc}</span>
+                  </p>
+                  <h2 class="wyrozniona__tytul" id="wyrozniona-tytul">{wyr.nazwa}</h2>
+                  <p class="wyrozniona__opis">{wyr.opis}</p>
+                  <dl class="wyrozniona__parametry">
+                    <div>
+                      <dt>Nuty</dt>
+                      <dd>{wyr.nuty.slice(0, 2).join(' · ')}</dd>
+                    </div>
+                    <div>
+                      <dt>Obróbka</dt>
+                      <dd>Myta ({wyr.obrobkaNazwa})</dd>
+                    </div>
+                    <div>
+                      <dt>Wypał</dt>
+                      <dd>Jasny · V60 / Chemex</dd>
+                    </div>
+                  </dl>
+                  <div class="wyrozniona__stopka" data-produkt>
+                    <div class="d-flex align-items-center flex-wrap gap-3">
+                      <p class="wyrozniona__cena mb-0" aria-live="polite">
+                        <span data-cena>{wyr.cena250}</span>&nbsp;zł
+                      </p>
+                      <div class="gramatura" role="group" aria-label={`Wybierz opakowanie: ${wyr.nazwa}`}>
+                        <button class="gramatura__opcja" type="button" aria-pressed="true" data-cena-opcji={String(wyr.cena250)}>250 g</button>
+                        <button class="gramatura__opcja" type="button" aria-pressed="false" data-cena-opcji={String(wyr.cena1000)}>1 kg</button>
+                      </div>
+                    </div>
+                    <a class="btn btn-jasny" href={base + 'koszyk.html'}>Do koszyka</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Katalog: pasek boczny z filtrami + siatka produktów -->
+  <section class="sklep-katalog" aria-labelledby="katalog-tytul">
+    <div class="container">
+      <div class="row gx-4 gy-5 gx-xl-5">
+        <div class="col-12 col-lg-3">
+          <aside class="sklep-boczny" aria-label="Filtry katalogu">
+            <form class="sklep-boczny__form" action={base + 'sklep.html'} method="get" data-sklep-filtry>
+              <fieldset class="sklep-boczny__blok">
+                <legend class="blog-boczny__etykieta">Obróbka</legend>
+                {OBROBKI.map((o) => (
+                  <div class="form-check sklep-check">
+                    <input class="form-check-input" type="checkbox" name="obrobka" value={o.id} id={`obrobka-${o.id}`} />
+                    <label class="form-check-label" for={`obrobka-${o.id}`}>{o.nazwa}</label>
+                  </div>
+                ))}
+              </fieldset>
+
+              <fieldset class="sklep-boczny__blok">
+                <legend class="blog-boczny__etykieta">Pochodzenie</legend>
+                {REGIONY.map((r) => (
+                  <div class="form-check sklep-check">
+                    <input class="form-check-input" type="checkbox" name="region" value={r.id} id={`region-${r.id}`} />
+                    <label class="form-check-label" for={`region-${r.id}`}>{r.nazwa}</label>
+                  </div>
+                ))}
+              </fieldset>
+
+              <div class="sklep-boczny__blok">
+                <label class="blog-boczny__etykieta" for="sortuj">Sortuj</label>
+                <select class="form-select" id="sortuj" name="sortuj">
+                  <option value="domyslnie">Polecane</option>
+                  <option value="cena-rosnaco">Cena: od najniższej</option>
+                  <option value="cena-malejaco">Cena: od najwyższej</option>
+                  <option value="sca">Punktacja SCA</option>
+                </select>
+              </div>
+
+              <div class="sklep-boczny__blok">
+                <button class="btn btn-outline-light" type="reset">Wyczyść filtry</button>
+              </div>
+            </form>
+          </aside>
+        </div>
+
+        <div class="col-12 col-lg-9">
+          <div class="sklep-katalog__naglowek">
+            <h2 class="naglowek-dzialu mb-0" id="katalog-tytul">Aktualna oferta ziaren</h2>
+            <p class="sklep-katalog__licznik mb-0" role="status" data-sklep-licznik>{KAWY.length} pozycji w palarni</p>
+          </div>
+
+          <div class="row g-0 siatka-kaw" data-sklep-siatka>
+            {KAWY.map((k, i) => (
+              <div
+                class="col-12 col-md-6 col-xl-4 siatka-kaw__kol"
+                data-kawa
+                data-kolejnosc={String(i)}
+                data-przeznaczenie={k.przeznaczenie}
+                data-obrobka={k.obrobka}
+                data-region={k.region}
+                data-cena={String(k.cena250)}
+                data-sca={String(k.sca)}
+              >
+                <article class="card karta-kawy h-100" data-produkt>
+                  <figure class="karta-kawy__media mb-0">
+                    <img
+                      class="card-img-top karta-kawy__zdjecie"
+                      src={base + 'img/' + k.zdjecie}
+                      srcset={srcsetObrazu(k.zdjecie, base)}
+                      sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 25vw"
+                      alt={k.alt}
+                      loading="lazy"
+                      width="1200"
+                      height="800"
+                    />
+                    <figcaption class="metka-kategorii">{nazwaPrzeznaczenia(k.przeznaczenie)}</figcaption>
+                  </figure>
+                  <div class="card-body karta-kawy__tresc">
+                    <p class="karta-kawy__meta">
+                      {k.kraj} · {k.obrobkaNazwa} · {formatujSca(k.sca)} SCA
+                    </p>
+                    <h3 class="karta-kawy__tytul">
+                      <a href={base + 'produkt.html'}>{k.nazwa}</a>
+                    </h3>
+                    <p class="karta-kawy__nuty">{k.nuty.join(' · ')}</p>
+                    <div class="karta-kawy__stopka">
+                      <div class="d-flex align-items-center gap-2">
+                        <p class="karta-kawy__cena mb-0" aria-live="polite">
+                          <span data-cena>{k.cena250}</span>&nbsp;zł
+                        </p>
+                        <div class="gramatura" role="group" aria-label={`Wybierz opakowanie: ${k.nazwa}`}>
+                          <button class="gramatura__opcja" type="button" aria-pressed="true" data-cena-opcji={String(k.cena250)}>250 g</button>
+                          <button class="gramatura__opcja" type="button" aria-pressed="false" data-cena-opcji={String(k.cena1000)}>1 kg</button>
+                        </div>
+                      </div>
+                      <a class="btn btn-ramka" href={base + 'koszyk.html'} aria-label={`Dodaj do koszyka: ${k.nazwa}`}>Do koszyka</a>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            ))}
+
+            <div class="col-12 subskrypcja-pasek" data-subskrypcja>
+              <p class="subskrypcja-pasek__etykieta mb-0">Subskrypcja palarni</p>
+              <p class="subskrypcja-pasek__tekst mb-0">Stała dostawa co miesiąc, oszczędzasz 15% na każdym wypale.</p>
+              <a class="subskrypcja-pasek__link" href={base + 'kontakt.html'}>
+                Wybierz subskrypcję&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <p class="blog-pusto mt-4" data-sklep-pusto hidden>
+            Żadna kawa nie spełnia wybranych filtrów. Odznacz część opcji albo wyczyść filtry.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Wybór opakowania (250 g / 1 kg) – podmiana ceny w karcie */
+    document.querySelectorAll('[data-produkt]').forEach(function (karta) {
+      var cena = karta.querySelector('[data-cena]');
+      var opcje = karta.querySelectorAll('[data-cena-opcji]');
+      opcje.forEach(function (opcja) {
+        opcja.addEventListener('click', function () {
+          opcje.forEach(function (o) { o.setAttribute('aria-pressed', String(o === opcja)); });
+          if (cena) cena.textContent = opcja.getAttribute('data-cena-opcji');
+        });
+      });
+    });
+
+    /* Filtry katalogu: przeznaczenie (zakładki), obróbka i pochodzenie (pasek boczny), sortowanie */
+    (function () {
+      var siatka = document.querySelector('[data-sklep-siatka]');
+      if (!siatka) return;
+      var kawy = Array.prototype.slice.call(siatka.querySelectorAll('[data-kawa]'));
+      var pasek = siatka.querySelector('[data-subskrypcja]');
+      var zakladki = Array.prototype.slice.call(document.querySelectorAll('[data-przeznaczenie]')).filter(function (el) {
+        return el.tagName === 'BUTTON';
+      });
+      var form = document.querySelector('[data-sklep-filtry]');
+      var sortuj = document.getElementById('sortuj');
+      var licznik = document.querySelector('[data-sklep-licznik]');
+      var pusto = document.querySelector('[data-sklep-pusto]');
+      var przeznaczenie = 'wszystkie';
+
+      function zaznaczone(nazwa) {
+        return Array.prototype.slice
+          .call(form.querySelectorAll('input[name="' + nazwa + '"]:checked'))
+          .map(function (i) { return i.value; });
+      }
+      function odmiana(n) {
+        if (n === 1) return 'pozycja';
+        var r10 = n % 10, r100 = n % 100;
+        return r10 >= 2 && r10 <= 4 && (r100 < 12 || r100 > 14) ? 'pozycje' : 'pozycji';
+      }
+      function porownaj(tryb) {
+        var liczba = function (el, a) { return parseFloat(el.getAttribute(a)); };
+        if (tryb === 'cena-rosnaco') return function (a, b) { return liczba(a, 'data-cena') - liczba(b, 'data-cena'); };
+        if (tryb === 'cena-malejaco') return function (a, b) { return liczba(b, 'data-cena') - liczba(a, 'data-cena'); };
+        if (tryb === 'sca') return function (a, b) { return liczba(b, 'data-sca') - liczba(a, 'data-sca'); };
+        return function (a, b) { return liczba(a, 'data-kolejnosc') - liczba(b, 'data-kolejnosc'); };
+      }
+      function zastosuj() {
+        var obrobki = zaznaczone('obrobka');
+        var regiony = zaznaczone('region');
+        var widoczne = [];
+
+        kawy.slice().sort(porownaj(sortuj.value)).forEach(function (el) {
+          var pokaz =
+            (przeznaczenie === 'wszystkie' || el.getAttribute('data-przeznaczenie') === przeznaczenie) &&
+            (!obrobki.length || obrobki.indexOf(el.getAttribute('data-obrobka')) !== -1) &&
+            (!regiony.length || regiony.indexOf(el.getAttribute('data-region')) !== -1);
+          el.hidden = !pokaz;
+          siatka.appendChild(el);
+          if (pokaz) widoczne.push(el);
+        });
+
+        /* Pasek subskrypcji zawsze po trzeciej widocznej kawie (albo na końcu) */
+        if (pasek) {
+          var po = widoczne[2];
+          if (po && po.nextSibling) siatka.insertBefore(pasek, po.nextSibling);
+          else siatka.appendChild(pasek);
+          pasek.hidden = widoczne.length === 0;
+        }
+
+        zakladki.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-przeznaczenie') === przeznaczenie));
+        });
+        if (licznik) licznik.textContent = widoczne.length + ' ' + odmiana(widoczne.length) + ' w palarni';
+        if (pusto) pusto.hidden = widoczne.length > 0;
+      }
+
+      zakladki.forEach(function (b) {
+        b.addEventListener('click', function () {
+          przeznaczenie = b.getAttribute('data-przeznaczenie');
+          zastosuj();
+        });
+      });
+      form.addEventListener('change', zastosuj);
+      form.addEventListener('submit', function (e) { e.preventDefault(); zastosuj(); });
+      form.addEventListener('reset', function () {
+        przeznaczenie = 'wszystkie';
+        setTimeout(zastosuj, 0);
+      });
+      zastosuj();
+    })();
+  </script>
+</Layout>

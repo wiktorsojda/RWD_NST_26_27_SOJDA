@@ -977,10 +977,10 @@ img {
   scale: 1;
 }
 .droga--ruch .droga__numer {
-  opacity: .48;
+  opacity: .78;
 }
 .droga--ruch .is-osiagniety .droga__numer {
-  opacity: .78;
+  opacity: .84;
 }
 .droga--ruch .is-biezacy .droga__numer {
   opacity: 1;
@@ -1590,9 +1590,9 @@ img {
   padding-left: .85rem;
 }
 
-/* Poradniki i rozmowy – asymetryczna para w stylu BLVD (kadr pionowy + poziomy) */
+/* Poradniki i rozmowy – zwarty asymetryczny rząd w stylu BLVD */
 .blog-para {
-  padding-block: 3.5rem 4.5rem;
+  padding-block: 2.5rem 3.5rem;
   border-top: 1px solid var(--kolor-pomocniczy);
 }
 .para-wpis__media {
@@ -1601,26 +1601,29 @@ img {
 .para-wpis__zdjecie {
   display: block;
   width: 100%;
+  height: 220px;
   object-fit: cover;
   border: 1px solid var(--kolor-pomocniczy);
 }
-.para-wpis--pion .para-wpis__zdjecie { aspect-ratio: 4 / 5; }
-.para-wpis--poziom .para-wpis__zdjecie { aspect-ratio: 16 / 10; }
 .para-wpis__tresc {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  padding: 1.5rem;
+  flex: 1 1 auto;
+  padding: .875rem 1rem;
   border-radius: 0;
 }
-.para-wpis--pion .para-wpis__tresc {
+.para-wpis__tresc .link-podkreslony {
+  margin-top: auto;
+}
+.para-wpis--krem .para-wpis__tresc {
   background: var(--kolor-tekst);
   color: var(--kolor-wiodacy);
   --bs-card-color: var(--kolor-wiodacy);
   --bs-heading-color: var(--kolor-wiodacy);
 }
-.para-wpis--poziom .para-wpis__tresc {
+.para-wpis--ciemny .para-wpis__tresc {
   background: var(--kolor-pomocniczy);
   color: var(--kolor-tekst);
   --bs-card-color: var(--kolor-tekst);
@@ -1632,23 +1635,23 @@ img {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: .25rem 1rem;
+  gap: .25rem .75rem;
   font-family: var(--font-tekst);
-  font-size: .75rem;
+  font-size: .6875rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .14em;
-  margin-bottom: .85rem;
-  padding-bottom: .75rem;
+  margin-bottom: .5rem;
+  padding-bottom: .5rem;
   border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 .para-wpis__numer time {
   opacity: .72;
 }
 .para-wpis__tytul {
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  line-height: 1.12;
-  margin-bottom: .75rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  line-height: 1.25;
+  margin-bottom: .35rem;
 }
 
 /* Paginacja: ostre kafle, aktywna strona na tle CTA */
@@ -1749,20 +1752,16 @@ img {
     top: 2rem;
   }
   .blog-para {
-    padding-block: 5rem 6.5rem;
+    padding-block: 3rem 4rem;
   }
-  .para-wpis--pion .para-wpis__zdjecie { aspect-ratio: 4 / 5; }
-  .para-wpis__tresc {
-    padding: 1.75rem 2rem;
+  .para-wpis__zdjecie {
+    height: 230px;
   }
-  .para-wpis--pion .para-wpis__tresc {
-    margin: -4.5rem 0 0 2rem;
+  .para-wpis--krem .para-wpis__tresc {
+    margin: -2rem 0 0 1rem;
   }
-  .para-wpis--poziom {
-    margin-top: 4.5rem;
-  }
-  .para-wpis--poziom .para-wpis__tresc {
-    margin: -4.5rem 2.5rem 0 -1.75rem;
+  .para-wpis--ciemny .para-wpis__tresc {
+    margin: -2rem 1rem 0 0;
   }
   .paginacja {
     --bs-pagination-padding-x: 1.25rem;
@@ -2026,5 +2025,488 @@ img {
   }
   .artykul-powiazane {
     padding-block: 4.5rem 6rem;
+  }
+}
+
+/* =========================================================
+   7. Sklep (sklep.html) – katalog palarni
+   ========================================================= */
+
+/* Winieta sklepu */
+.sklep-winieta {
+  padding-top: 1rem;
+}
+.sklep-winieta__tytul {
+  margin: 0;
+  font-size: clamp(2.25rem, 5.5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -.02em;
+}
+.sklep-winieta__info {
+  margin: 0;
+}
+.sklep-winieta__info dt {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+.sklep-winieta__info dd {
+  margin: .25rem 0 0;
+  font-weight: 600;
+}
+.sklep-winieta__info .sklep-winieta__dopisek {
+  font-size: .8125rem;
+  font-weight: 400;
+  opacity: .8;
+}
+.sklep-filtry-pasek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+}
+.sklep-filtry-pasek__jakosc {
+  margin: 0;
+  padding-block: .75rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+
+/* Wybór opakowania 250 g / 1 kg */
+.gramatura {
+  display: inline-flex;
+}
+.gramatura__opcja {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 .6rem;
+  background: transparent;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 0;
+  color: inherit;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .8;
+  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+}
+.gramatura__opcja + .gramatura__opcja {
+  border-left: 0;
+}
+.gramatura__opcja:hover,
+.gramatura__opcja:focus-visible {
+  opacity: 1;
+}
+.gramatura__opcja[aria-pressed="true"] {
+  opacity: 1;
+  background: var(--kolor-tekst);
+  border-color: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+}
+
+/* Przyciski sklepu: jasny (na tle CTA) i z ramką (na ciemnym tle) */
+.btn-jasny,
+.btn-ramka {
+  padding: .75rem 1.5rem;
+  border-radius: 0;
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+.btn-jasny {
+  --bs-btn-color: var(--kolor-wiodacy);
+  --bs-btn-bg: var(--kolor-tekst);
+  --bs-btn-border-color: var(--kolor-tekst);
+  --bs-btn-hover-color: var(--kolor-tekst);
+  --bs-btn-hover-bg: var(--kolor-wiodacy);
+  --bs-btn-hover-border-color: var(--kolor-wiodacy);
+  --bs-btn-active-color: var(--kolor-tekst);
+  --bs-btn-active-bg: var(--kolor-wiodacy);
+  --bs-btn-active-border-color: var(--kolor-wiodacy);
+}
+.btn-jasny::after {
+  content: "\2192";
+  margin-left: .65rem;
+}
+.btn-ramka {
+  --bs-btn-color: var(--kolor-tekst);
+  --bs-btn-bg: transparent;
+  --bs-btn-border-color: var(--linia-jasna);
+  --bs-btn-hover-color: var(--kolor-tekst);
+  --bs-btn-hover-bg: var(--kolor-cta);
+  --bs-btn-hover-border-color: var(--kolor-cta);
+  --bs-btn-active-color: var(--kolor-tekst);
+  --bs-btn-active-bg: var(--kolor-cta);
+  --bs-btn-active-border-color: var(--kolor-cta);
+  padding-inline: 1rem;
+  white-space: nowrap;
+}
+
+/* Wyróżniony mikro-lot: zdjęcie + blok na tle CTA (tekst #F2ECE6 = 5.5:1) */
+.sklep-wyrozniona {
+  padding-block: 2.5rem 3.5rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.wyrozniona {
+  border: 1px solid var(--kolor-cta);
+}
+.wyrozniona__kadr,
+.wyrozniona__media {
+  position: relative;
+  height: 100%;
+}
+.wyrozniona__pion {
+  display: none;
+}
+.wyrozniona__zdjecie {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.wyrozniona__blok {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 1.75rem 1.5rem;
+  background: var(--kolor-cta);
+  color: var(--kolor-tekst);
+  --bs-heading-color: var(--kolor-tekst);
+}
+.wyrozniona__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem 1rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.wyrozniona__tytul {
+  margin-bottom: .85rem;
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  line-height: 1.05;
+}
+.wyrozniona__opis {
+  max-width: 48ch;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+.wyrozniona__parametry {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: .75rem 1.25rem;
+  margin: 0 0 2rem;
+  padding-block: .85rem;
+  border-top: 1px solid color-mix(in srgb, var(--kolor-tekst) 35%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--kolor-tekst) 35%, transparent);
+}
+.wyrozniona__parametry dt {
+  font-family: var(--font-tekst);
+  font-size: .625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+}
+.wyrozniona__parametry dd {
+  margin: .25rem 0 0;
+  font-size: .8125rem;
+}
+.wyrozniona__stopka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+}
+.wyrozniona__cena {
+  font-family: var(--font-naglowki);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Katalog: pasek boczny z filtrami */
+.sklep-katalog {
+  padding-block: 3rem 4.5rem;
+}
+.sklep-boczny__blok {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.sklep-boczny__blok + .sklep-boczny__blok {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.sklep-check {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 44px;
+  margin: 0;
+  padding-left: 0;
+}
+.sklep-check .form-check-input {
+  float: none;
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0;
+  background-color: transparent;
+  border: 1px solid color-mix(in srgb, var(--kolor-tekst) 60%, var(--kolor-wiodacy));
+  border-radius: 0;
+}
+.sklep-check .form-check-input:checked {
+  background-color: var(--kolor-cta);
+  border-color: var(--kolor-cta);
+}
+.sklep-check .form-check-input:focus {
+  box-shadow: 0 0 0 2px var(--kolor-tekst);
+}
+.sklep-check .form-check-label {
+  flex: 1 1 auto;
+  font-size: .9375rem;
+  cursor: pointer;
+}
+.sklep-boczny .form-select {
+  min-height: 44px;
+  padding-left: 0;
+  background-color: transparent;
+  background-position: right .25rem center;
+  color: var(--kolor-tekst);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--kolor-tekst) 60%, var(--kolor-wiodacy));
+  border-radius: 0;
+  box-shadow: none;
+  font-size: .9375rem;
+}
+.sklep-boczny .form-select:focus {
+  border-bottom-color: var(--kolor-cta);
+  box-shadow: inset 0 -1px 0 var(--kolor-cta);
+}
+.sklep-boczny .form-select option {
+  background: var(--kolor-pomocniczy);
+  color: var(--kolor-tekst);
+}
+
+/* Katalog: nagłówek siatki */
+.sklep-katalog__naglowek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+.sklep-katalog__naglowek .naglowek-dzialu {
+  flex: 1 1 16rem;
+}
+.sklep-katalog__licznik {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+
+/* Siatka kaw: wspólne linie 1px zamiast osobnych pudełek */
+.siatka-kaw {
+  border-top: 1px solid var(--kolor-pomocniczy);
+  border-left: 1px solid var(--kolor-pomocniczy);
+}
+.siatka-kaw__kol {
+  border-right: 1px solid var(--kolor-pomocniczy);
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.karta-kawy {
+  position: relative;
+  transition: background-color .25s ease;
+}
+.karta-kawy:hover {
+  background: var(--kolor-pomocniczy);
+}
+.karta-kawy__media {
+  position: relative;
+  overflow: hidden;
+}
+.karta-kawy__zdjecie {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .karta-kawy__zdjecie {
+    transition: transform .6s ease;
+  }
+  .karta-kawy:hover .karta-kawy__zdjecie {
+    transform: scale(1.04);
+  }
+}
+.karta-kawy__tresc {
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1rem 1rem;
+}
+.karta-kawy__meta {
+  margin-bottom: .4rem;
+  font-family: var(--font-tekst);
+  font-size: .625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .8;
+}
+.karta-kawy__tytul {
+  margin-bottom: .6rem;
+  font-size: 1.25rem;
+  line-height: 1.15;
+}
+.karta-kawy__tytul a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.karta-kawy__tytul a:hover,
+.karta-kawy__tytul a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.karta-kawy__nuty {
+  margin-bottom: 1.25rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+  opacity: .8;
+}
+.karta-kawy__stopka {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.karta-kawy:hover .karta-kawy__stopka {
+  border-top-color: var(--linia-jasna);
+}
+.karta-kawy__cena {
+  font-family: var(--font-naglowki);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Pasek subskrypcji: jasna płaszczyzna z ciemnym tekstem (15.5:1), etykieta CTA na kremie (5.5:1) */
+.subskrypcja-pasek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem 1.5rem;
+  padding: 1rem 1.25rem;
+  background: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+  border-right: 1px solid var(--kolor-pomocniczy);
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.subskrypcja-pasek__etykieta {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  color: var(--kolor-cta);
+}
+.subskrypcja-pasek__tekst {
+  flex: 1 1 18rem;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.subskrypcja-pasek__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--kolor-wiodacy);
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.subskrypcja-pasek__link:hover,
+.subskrypcja-pasek__link:focus-visible {
+  color: var(--kolor-wiodacy);
+  text-decoration-thickness: 2px;
+}
+
+@media (min-width: 992px) {
+  .sklep-winieta {
+    padding-top: 1.5rem;
+  }
+  .sklep-winieta__info {
+    text-align: right;
+    padding-bottom: .5rem;
+  }
+  .sklep-wyrozniona {
+    padding-block: 4rem 5rem;
+  }
+  /* Pionowy podpis i nachodząca metka tylko na desktopie */
+  .wyrozniona__kadr {
+    display: flex;
+    gap: .75rem;
+    padding-left: .75rem;
+  }
+  .wyrozniona__pion {
+    display: block;
+    padding-bottom: 1rem;
+  }
+  .wyrozniona__media {
+    flex: 1 1 auto;
+  }
+  .wyrozniona__media .metka-kategorii {
+    top: 1rem;
+    left: -1.25rem;
+  }
+  .wyrozniona__zdjecie {
+    min-height: 30rem;
+    aspect-ratio: auto;
+  }
+  .wyrozniona__blok {
+    padding: 2.25rem 2.5rem;
+  }
+  .sklep-katalog {
+    padding-block: 4.5rem 6rem;
+  }
+  .sklep-boczny {
+    position: sticky;
+    top: 7rem;
+    padding-top: 3.25rem;
   }
 }

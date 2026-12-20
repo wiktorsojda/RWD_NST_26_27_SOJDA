@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
+import { srcsetObrazu } from '../lib/obrazy';
 import { formatujDate, linkWpisu, nazwaKategorii, type Wpis } from '../lib/wpisy';
 
 interface Props {
@@ -110,6 +111,8 @@ const jsonLd = {
                 <img
                   class="artykul__zdjecie"
                   src={base + 'img/' + wpis.data.zdjecie}
+                  srcset={srcsetObrazu(wpis.data.zdjecie, base)}
+                  sizes="(max-width: 1320px) 100vw, 1296px"
                   alt={wpis.data.alt}
                   width="1200"
                   height="800"
@@ -213,6 +216,8 @@ const jsonLd = {
               <img
                 class="card-img-top"
                 src={base + 'img/' + p.data.zdjecie}
+                srcset={srcsetObrazu(p.data.zdjecie, base)}
+                sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw"
                 alt={p.data.alt}
                 loading="lazy"
                 width="1200"

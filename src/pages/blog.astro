@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { srcsetObrazu } from '../lib/obrazy';
 import {
   KATEGORIE,
   formatujDate,
@@ -20,18 +21,24 @@ interface StronaDanych {
   nr: number;
   okladka: Wpis;
   spis: Wpis[];
-  para: { wpis: Wpis; wariant: 'pion' | 'poziom' }[];
+  para: { wpis: Wpis; styl: 'krem' | 'ciemny'; kolumna: string }[];
 }
+
+const ukladPary: { styl: 'krem' | 'ciemny'; kolumna: string }[] = [
+  { styl: 'krem', kolumna: 'col-12 col-md-6 col-lg-5' },
+  { styl: 'ciemny', kolumna: 'col-12 col-md-6 col-lg-4' },
+  { styl: 'krem', kolumna: 'col-12 col-md-12 col-lg-3' },
+];
 
 const strony: StronaDanych[] = Array.from({ length: liczbaStron }, (_, i) => {
   const paczka = wszystkie.slice(i * NA_STRONE, (i + 1) * NA_STRONE);
   return {
     nr: i + 1,
     okladka: paczka[0],
-    spis: paczka.slice(1, 5),
-    para: paczka.slice(5, 7).map((wpis, idx) => ({
+    spis: paczka.slice(1, 4),
+    para: paczka.slice(4, 7).map((wpis, idx) => ({
       wpis,
-      wariant: idx === 0 ? 'pion' : 'poziom',
+      ...ukladPary[idx % ukladPary.length],
     })),
   };
 });
@@ -92,7 +99,7 @@ const jsonLd = {
         </div>
         <div class="col-12 col-lg-3">
           <dl class="winieta__metryka">
-            <div><dt>Wpisy</dt><dd role="status" data-blog-licznik>{wszystkie.length} wpisów</dd></div>
+            <div><dt>Wpisy</dt><dd><span role="status" data-blog-licznik>{wszystkie.length} wpisów</span></dd></div>
           </dl>
         </div>
       </div>
@@ -131,8 +138,11 @@ const jsonLd = {
                     <img
                       class="okladka__zdjecie"
                       src={base + 'img/' + s.okladka.data.zdjecie}
+                      srcset={srcsetObrazu(s.okladka.data.zdjecie, base)}
+                      sizes="(max-width: 991px) 100vw, 58vw"
                       alt={s.okladka.data.alt}
                       loading={s.nr === 1 ? 'eager' : 'lazy'}
+                      fetchpriority={s.nr === 1 ? 'high' : undefined}
                       width="1200"
                       height="800"
                     />
@@ -237,7 +247,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Poradniki i rozmowy – asymetryczna para w stylu BLVD -->
+  <!-- Poradniki i rozmowy – zwarty asymetryczny rząd w stylu BLVD -->
   <section class="blog-para" aria-labelledby="para-tytul" data-blog-grupa>
     <div class="container">
       <div class="row">
@@ -245,21 +255,23 @@ const jsonLd = {
           <h2 class="naglowek-dzialu" id="para-tytul">Poradniki i rozmowy</h2>
         </div>
       </div>
-      <div class="row gx-4 gy-5 gx-lg-5 align-items-start">
+      <div class="row g-4 align-items-stretch">
         {strony.map((s) =>
-          s.para.map(({ wpis, wariant }) => (
+          s.para.map(({ wpis, styl, kolumna }) => (
             <div
-              class={wariant === 'pion' ? 'col-12 col-lg-5' : 'col-12 col-lg-6 offset-lg-1'}
+              class={kolumna}
               data-kategoria={wpis.data.kategoria}
               data-strona={String(s.nr)}
               data-szukaj={tekstSzukania(wpis)}
               hidden={s.nr !== 1}
             >
-              <article class={`card para-wpis para-wpis--${wariant}`}>
+              <article class={`card para-wpis para-wpis--${styl} h-100`}>
                 <figure class="para-wpis__media mb-0">
                   <img
                     class="card-img-top para-wpis__zdjecie"
                     src={base + 'img/' + wpis.data.zdjecie}
+                    srcset={srcsetObrazu(wpis.data.zdjecie, base)}
+                    sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 38vw"
                     alt={wpis.data.alt}
                     loading="lazy"
                     width="1200"

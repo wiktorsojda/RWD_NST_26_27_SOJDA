@@ -105,7 +105,7 @@ Traktujemy materiał z shav.pl wyłącznie jako inspirację dla **skali, rytmu i
 **Co robimy inaczej (dopasowanie do Slow Burn Roastery):**
 - **Kształty:** ściśle ostre krawędzie (`border-radius: 0`), zero cieni, cienkie linie `1px` zamiast miękkich kart.
 - **Paleta:** wyłącznie zmienne z `:root` (`--kolor-wiodacy` `#1C1411` tło, `--kolor-pomocniczy` `#2E211B` akcenty/linie, `--kolor-cta` `#8A4F2D` wypełnienie osi postępu i CTA, `--kolor-tekst` `#F2ECE6` tekst).
-- **Typografia:** `Fraunces` (`--font-naglowki`) tylko w dużej skali na nagłówkach/tytułach (`h2`, `h3`); numery `01`–`05` i etykiety w `Plus Jakarta Sans` (`--font-tekst`, bold, uppercase).
+- **Typografia:** `Syne` (`--font-naglowki`) tylko w dużej skali na nagłówkach/tytułach (`h2`, `h3`); numery `01`–`05` i etykiety w `Plus Jakarta Sans` (`--font-tekst`, bold, uppercase).
 - **Detal kawowy:** po linii postępu przesuwa się minimalistyczny, jednoliniowy obrys ziarna kawy w SVG (`stroke-width: 1.25`, brak gradientów i kiczu, `aria-hidden="true"`).
 - **Animacje:** wyłącznie lekkie CSS + Vanilla JS (`IntersectionObserver` + `requestAnimationFrame`), zamknięte w `@media (prefers-reduced-motion: no-preference)`.
 - **Mobile (`360px`):** bez zig-zaga i bez sticky — oś przechodzi na lewą stronę, zdjęcie i tekst układają się pod sobą w jednej kolumnie.
@@ -261,7 +261,7 @@ W przeglądarce (`npx astro preview`, DevTools, tryb responsywny) przy **360, 76
 - [ ] hamburger przy 360 px działa, przy 1280 px go nie ma (K6)
 - [ ] przyciski i linki mają ≥ 44 × 44 px (K7)
 - [ ] w Elements `img:not([alt])` daje 0 (K4)
-- [ ] Computed → Rendered Fonts pokazuje Fraunces i Plus Jakarta Sans (K12)
+- [ ] Computed → Rendered Fonts pokazuje Syne i Plus Jakarta Sans (K12)
 
 ## T11. Commit
 
