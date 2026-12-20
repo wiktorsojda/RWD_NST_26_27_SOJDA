@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import { formatujDate, linkWpisu, nazwaKategorii, pobierzWpisy } from '../lib/wpisy';
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
@@ -135,36 +136,7 @@ const kawy = [
   },
 ];
 
-const wpisGlowny = {
-  kategoria: 'Parzenie',
-  data: '12.12.2026',
-  iso: '2026-12-12',
-  tytul: 'Woda ma znaczenie: mineralizacja pod V60',
-  zajawka: 'Dlaczego twardość węglanowa decyduje o kwasowości i słodyczy naparu bardziej niż sam młynek.',
-  zdjecie: 'blog-woda.jpg',
-  alt: 'Parzenie kawy metodą przelewową V60 z użyciem czajnika z wylewką',
-};
-
-const wpisyPozostale = [
-  {
-    kategoria: 'Palarnia',
-    data: '04.12.2026',
-    iso: '2026-12-04',
-    tytul: 'Pierwszy crack i rozwój ziarna po nim',
-    zajawka: 'Jak sekundy po pierwszym pęknięciu ziarna definiują balans między kwiatowością a strukturą espresso.',
-    zdjecie: 'blog-crack.jpg',
-    alt: 'Ziarna kawy oceniane podczas procesu wypału w palarni',
-  },
-  {
-    kategoria: 'Pochodzenie',
-    data: '21.11.2026',
-    iso: '2026-11-21',
-    tytul: 'Zbiory w Gedeo: raport z sezonu 2026',
-    zajawka: 'Relacja z naszej wizyty w stacjach mycia na południu Etiopii i zapowiedź nowych mikrolotów.',
-    zdjecie: 'blog-gedeo.jpg',
-    alt: 'Zaparzanie kawy przelewowej z nowych zbiorów z regionu Gedeo',
-  },
-];
+const [wpisGlowny, ...wpisyPozostale] = (await pobierzWpisy()).slice(0, 3);
 ---
 <Layout
   title="Slow Burn Roastery | Kawa speciality z małych wypałów"
@@ -518,19 +490,19 @@ const wpisyPozostale = [
           <article class="card karta-wpis karta-wpis--glowny h-100">
             <img
               class="card-img-top"
-              src={base + 'img/' + wpisGlowny.zdjecie}
-              alt={wpisGlowny.alt}
+              src={base + 'img/' + wpisGlowny.data.zdjecie}
+              alt={wpisGlowny.data.alt}
               loading="lazy"
               width="1200"
               height="800"
             />
             <div class="card-body d-flex flex-column">
               <p class="etykieta">
-                {wpisGlowny.kategoria} · <time datetime={wpisGlowny.iso}>{wpisGlowny.data}</time>
+                {nazwaKategorii(wpisGlowny.data.kategoria)} · <time datetime={wpisGlowny.data.data}>{formatujDate(wpisGlowny.data.data)}</time>
               </p>
-              <h3 class="h3 card-title">{wpisGlowny.tytul}</h3>
-              <p class="tekst-przygaszony flex-grow-1">{wpisGlowny.zajawka}</p>
-              <a class="stretched-link mt-2" href={base + 'single.html'}>
+              <h3 class="h3 card-title">{wpisGlowny.data.tytul}</h3>
+              <p class="tekst-przygaszony flex-grow-1">{wpisGlowny.data.zajawka}</p>
+              <a class="stretched-link mt-2" href={linkWpisu(wpisGlowny, base)}>
                 Czytaj dalej&nbsp;<span aria-hidden="true">→</span>
               </a>
             </div>
@@ -544,19 +516,19 @@ const wpisyPozostale = [
                 <article class="card karta-wpis">
                   <img
                     class="card-img-top"
-                    src={base + 'img/' + wpis.zdjecie}
-                    alt={wpis.alt}
+                    src={base + 'img/' + wpis.data.zdjecie}
+                    alt={wpis.data.alt}
                     loading="lazy"
                     width="1200"
                     height="800"
                   />
                   <div class="card-body d-flex flex-column">
                     <p class="etykieta">
-                      {wpis.kategoria} · <time datetime={wpis.iso}>{wpis.data}</time>
+                      {nazwaKategorii(wpis.data.kategoria)} · <time datetime={wpis.data.data}>{formatujDate(wpis.data.data)}</time>
                     </p>
-                    <h3 class="h5 card-title">{wpis.tytul}</h3>
-                    <p class="tekst-przygaszony mb-2">{wpis.zajawka}</p>
-                    <a class="stretched-link" href={base + 'single.html'}>
+                    <h3 class="h5 card-title">{wpis.data.tytul}</h3>
+                    <p class="tekst-przygaszony mb-2">{wpis.data.zajawka}</p>
+                    <a class="stretched-link" href={linkWpisu(wpis, base)}>
                       Czytaj dalej&nbsp;<span aria-hidden="true">→</span>
                     </a>
                   </div>

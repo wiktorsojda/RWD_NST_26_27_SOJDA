@@ -1,0 +1,527 @@
+---
+import Layout from '../layouts/Layout.astro';
+import {
+  KATEGORIE,
+  formatujDate,
+  linkWpisu,
+  nazwaKategorii,
+  pobierzWpisy,
+  type Wpis,
+} from '../lib/wpisy';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/';
+
+const wszystkie = await pobierzWpisy();
+const NA_STRONE = 7;
+const liczbaStron = Math.max(1, Math.ceil(wszystkie.length / NA_STRONE));
+
+interface StronaDanych {
+  nr: number;
+  okladka: Wpis;
+  spis: Wpis[];
+  para: { wpis: Wpis; wariant: 'pion' | 'poziom' }[];
+}
+
+const strony: StronaDanych[] = Array.from({ length: liczbaStron }, (_, i) => {
+  const paczka = wszystkie.slice(i * NA_STRONE, (i + 1) * NA_STRONE);
+  return {
+    nr: i + 1,
+    okladka: paczka[0],
+    spis: paczka.slice(1, 5),
+    para: paczka.slice(5, 7).map((wpis, idx) => ({
+      wpis,
+      wariant: idx === 0 ? 'pion' : 'poziom',
+    })),
+  };
+});
+
+const licznik = (id: string) => wszystkie.filter((w) => w.data.kategoria === id).length;
+const tekstSzukania = (w: Wpis) =>
+  `${w.data.tytul} ${w.data.zajawka} ${w.data.autor} ${nazwaKategorii(w.data.kategoria)}`;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: 'Notatki z palarni – blog Slow Burn Roastery',
+  description:
+    'Blog palarni kawy Slow Burn Roastery: parzenie przelewowe, espresso, wypał i rozmowy z producentami kawy.',
+  url: site + 'blog.html',
+  inLanguage: 'pl-PL',
+  publisher: {
+    '@type': 'Organization',
+    name: 'Slow Burn Roastery',
+    url: site,
+  },
+  blogPost: wszystkie.map((w) => ({
+    '@type': 'BlogPosting',
+    headline: w.data.tytul,
+    datePublished: w.data.data,
+    url: new URL(linkWpisu(w, base), Astro.site).href,
+    image: site + 'img/' + w.data.zdjecie,
+    author: { '@type': 'Person', name: w.data.autor.split('·')[0].trim() },
+  })),
+};
+---
+<Layout
+  title="Blog: Notatki z palarni | Slow Burn Roastery"
+  description="Notatki z palarni Slow Burn Roastery: parzenie przelewowe i espresso, kulisy wypału oraz rozmowy z producentami i kawiarniami."
+  jsonLd={jsonLd}
+  ogImage="img/blog-woda.jpg"
+>
+  <!-- Winieta (masthead) -->
+  <section class="winieta" aria-labelledby="blog-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Blog</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="row align-items-end g-4">
+        <div class="col-12 col-lg-9">
+          <p class="winieta__etykieta">Blog · Slow Burn</p>
+          <h1 class="winieta__tytul" id="blog-tytul">
+            <span class="d-block">Notatki</span>
+            <span class="d-block">z palarni</span>
+          </h1>
+        </div>
+        <div class="col-12 col-lg-3">
+          <dl class="winieta__metryka">
+            <div><dt>Wpisy</dt><dd role="status" data-blog-licznik>{wszystkie.length} wpisów</dd></div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-12">
+          <div class="filtry-pasek">
+            <ul class="filtry" aria-label="Filtruj wpisy według kategorii">
+              <li><button class="filtry__przycisk" type="button" data-filtr="wszystkie" aria-pressed="true">Wszystkie</button></li>
+              {KATEGORIE.map((k) => (
+                <li><button class="filtry__przycisk" type="button" data-filtr={k.id} aria-pressed="false">{k.nazwa}</button></li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Najnowszy wpis (okładka bieżącej strony) -->
+  <section class="blog-okladka" aria-label="Wyróżniony wpis" data-blog-grupa>
+    <div class="container">
+      <div class="row gy-4">
+        {strony.map((s) => (
+          <div
+            class="col-12"
+            data-kategoria={s.okladka.data.kategoria}
+            data-strona={String(s.nr)}
+            data-szukaj={tekstSzukania(s.okladka)}
+            hidden={s.nr !== 1}
+          >
+            <article class="card okladka">
+              <div class="row g-0">
+                <div class="col-12 col-lg-7">
+                  <figure class="okladka__media mb-0">
+                    <img
+                      class="okladka__zdjecie"
+                      src={base + 'img/' + s.okladka.data.zdjecie}
+                      alt={s.okladka.data.alt}
+                      loading={s.nr === 1 ? 'eager' : 'lazy'}
+                      width="1200"
+                      height="800"
+                    />
+                    <figcaption class="metka-kategorii">{nazwaKategorii(s.okladka.data.kategoria)}</figcaption>
+                  </figure>
+                </div>
+                <div class="col-12 col-lg-5">
+                  <div class="card-body okladka__blok">
+                    <p class="okladka__numer">{s.nr === 1 ? 'Najnowszy wpis' : 'Wyróżniony wpis'}</p>
+                    <h2 class="okladka__tytul">{s.okladka.data.tytul}</h2>
+                    <p class="okladka__zajawka">{s.okladka.data.zajawka}</p>
+                    <div class="okladka__stopka">
+                      <p class="okladka__meta">
+                        <span>{s.okladka.data.czas} min czytania</span>
+                        <time datetime={s.okladka.data.data}>{formatujDate(s.okladka.data.data)}</time>
+                      </p>
+                      <a class="link-podkreslony stretched-link" href={linkWpisu(s.okladka, base)}>
+                        Czytaj artykuł&nbsp;<span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Ostatnie wpisy + pasek boczny -->
+  <section class="blog-spis" aria-labelledby="spis-tytul">
+    <div class="container">
+      <div class="row gx-4 gy-5 gx-lg-5">
+        <div class="col-12 col-lg-8" data-blog-grupa>
+          <h2 class="naglowek-dzialu" id="spis-tytul">Ostatnie wpisy</h2>
+          <ol class="spis">
+            {strony.map((s) =>
+              s.spis.map((w) => (
+                <li
+                  class="spis__poz"
+                  data-kategoria={w.data.kategoria}
+                  data-strona={String(s.nr)}
+                  data-szukaj={tekstSzukania(w)}
+                  hidden={s.nr !== 1}
+                >
+                  <article class="card spis-wpis">
+                    <div class="spis-wpis__lewa">
+                      <time class="spis-wpis__data" datetime={w.data.data}>{formatujDate(w.data.data)}</time>
+                    </div>
+                    <h3 class="spis-wpis__tytul">
+                      <a class="stretched-link" href={linkWpisu(w, base)}>{w.data.tytul}</a>
+                    </h3>
+                    <span class="spis-wpis__kategoria">{nazwaKategorii(w.data.kategoria)} · {w.data.czas} min</span>
+                    <span class="spis-wpis__strzalka" aria-hidden="true">→</span>
+                  </article>
+                </li>
+              ))
+            )}
+          </ol>
+        </div>
+
+        <div class="col-12 col-lg-3 offset-lg-1">
+          <aside class="blog-boczny" aria-label="Pasek boczny bloga">
+            <div class="blog-boczny__blok">
+              <form class="wyszukiwarka" role="search" action={base + 'blog.html'} method="get" data-blog-szukaj>
+                <label class="blog-boczny__etykieta" for="szukaj-wpisu">Szukaj na blogu</label>
+                <input
+                  class="form-control"
+                  id="szukaj-wpisu"
+                  name="szukaj"
+                  type="search"
+                  placeholder="np. crema, V60, Gedeo"
+                  autocomplete="off"
+                />
+              </form>
+            </div>
+
+            <div class="blog-boczny__blok">
+              <h2 class="blog-boczny__etykieta">Kategorie</h2>
+              <ul class="dzialy">
+                {KATEGORIE.map((k) => (
+                  <li>
+                    <button class="dzialy__przycisk" type="button" data-filtr={k.id} aria-pressed="false">
+                      <span>{k.nazwa}</span>
+                      <span class="dzialy__licznik">{String(licznik(k.id)).padStart(2, '0')}</span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div class="blog-boczny__blok">
+              <h2 class="blog-boczny__etykieta">O blogu</h2>
+              <p class="blog-boczny__tekst">
+                Piszemy z palarni przy Zabłociu 19. Każdy tekst sprawdzamy na żywym wypale i w cuppingu, zanim trafi na blog.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poradniki i rozmowy – asymetryczna para w stylu BLVD -->
+  <section class="blog-para" aria-labelledby="para-tytul" data-blog-grupa>
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h2 class="naglowek-dzialu" id="para-tytul">Poradniki i rozmowy</h2>
+        </div>
+      </div>
+      <div class="row gx-4 gy-5 gx-lg-5 align-items-start">
+        {strony.map((s) =>
+          s.para.map(({ wpis, wariant }) => (
+            <div
+              class={wariant === 'pion' ? 'col-12 col-lg-5' : 'col-12 col-lg-6 offset-lg-1'}
+              data-kategoria={wpis.data.kategoria}
+              data-strona={String(s.nr)}
+              data-szukaj={tekstSzukania(wpis)}
+              hidden={s.nr !== 1}
+            >
+              <article class={`card para-wpis para-wpis--${wariant}`}>
+                <figure class="para-wpis__media mb-0">
+                  <img
+                    class="card-img-top para-wpis__zdjecie"
+                    src={base + 'img/' + wpis.data.zdjecie}
+                    alt={wpis.data.alt}
+                    loading="lazy"
+                    width="1200"
+                    height="800"
+                  />
+                </figure>
+                <div class="card-body para-wpis__tresc">
+                  <p class="para-wpis__numer">
+                    <span>{nazwaKategorii(wpis.data.kategoria)}</span>
+                    <time datetime={wpis.data.data}>{formatujDate(wpis.data.data)}</time>
+                  </p>
+                  <h3 class="para-wpis__tytul">{wpis.data.tytul}</h3>
+                  <a class="link-podkreslony stretched-link" href={linkWpisu(wpis, base)}>
+                    Czytaj&nbsp;<span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          ))
+        )}
+      </div>
+    </div>
+  </section>
+
+  <!-- Komunikat pustego filtra + paginacja -->
+  <section class="blog-paginacja" aria-label="Strony bloga">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <p class="blog-pusto" data-blog-pusto hidden>
+            Brak wpisów pasujących do wybranej kategorii lub frazy.
+          </p>
+        </div>
+      </div>
+      <div class="row align-items-center g-3" data-blog-paginacja data-liczba-stron={String(liczbaStron)}>
+        <div class="col-12 col-md-4">
+          <p class="paginacja-opis mb-0" data-paginacja-opis>
+            Strona 01 z {String(liczbaStron).padStart(2, '0')}
+          </p>
+        </div>
+        <div class="col-12 col-md-8">
+          <nav aria-label="Paginacja bloga">
+            <ul class="pagination paginacja justify-content-md-end mb-0">
+              <li class="page-item disabled" data-paginacja-prev-li>
+                <a
+                  class="page-link"
+                  href={base + 'blog.html'}
+                  data-paginacja-prev
+                  aria-disabled="true"
+                  tabindex="-1"
+                >
+                  ←&nbsp;Nowsze
+                </a>
+              </li>
+              {strony.map((s) => (
+                <li
+                  class={s.nr === 1 ? 'page-item active' : 'page-item'}
+                  data-paginacja-nr-li={String(s.nr)}
+                  aria-current={s.nr === 1 ? 'page' : undefined}
+                >
+                  <a
+                    class="page-link"
+                    href={s.nr === 1 ? base + 'blog.html' : `${base}blog.html?strona=${s.nr}`}
+                    data-paginacja-nr={String(s.nr)}
+                  >
+                    {s.nr}
+                  </a>
+                </li>
+              ))}
+              <li class={liczbaStron > 1 ? 'page-item' : 'page-item disabled'} data-paginacja-next-li>
+                <a
+                  class="page-link"
+                  href={liczbaStron > 1 ? `${base}blog.html?strona=2` : base + 'blog.html'}
+                  data-paginacja-next
+                  aria-disabled={liczbaStron > 1 ? undefined : 'true'}
+                  tabindex={liczbaStron > 1 ? undefined : '-1'}
+                >
+                  Starsze&nbsp;→
+                </a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Filtry działów, wyszukiwarka i paginacja po wszystkich wpisach archiwum. */
+    (function () {
+      var wpisy = Array.prototype.slice.call(document.querySelectorAll('[data-kategoria]'));
+      var grupy = Array.prototype.slice.call(document.querySelectorAll('[data-blog-grupa]'));
+      var przyciski = Array.prototype.slice.call(document.querySelectorAll('[data-filtr]'));
+      var formularz = document.querySelector('[data-blog-szukaj]');
+      var pole = document.getElementById('szukaj-wpisu');
+      var pusto = document.querySelector('[data-blog-pusto]');
+      var licznik = document.querySelector('[data-blog-licznik]');
+      var paginacjaBlok = document.querySelector('[data-blog-paginacja]');
+      var paginacjaOpis = document.querySelector('[data-paginacja-opis]');
+      var prevLi = document.querySelector('[data-paginacja-prev-li]');
+      var prevLink = document.querySelector('[data-paginacja-prev]');
+      var nextLi = document.querySelector('[data-paginacja-next-li]');
+      var nextLink = document.querySelector('[data-paginacja-next]');
+      var numeryLi = Array.prototype.slice.call(document.querySelectorAll('[data-paginacja-nr-li]'));
+      var liczbaStron = paginacjaBlok ? parseInt(paginacjaBlok.getAttribute('data-liczba-stron') || '1', 10) : 1;
+
+      var aktywna = 'wszystkie';
+      var aktualnaStrona = 1;
+
+      function normalizuj(tekst) {
+        return tekst.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l');
+      }
+      function odmiana(n) {
+        if (n === 1) return 'wpis';
+        var r10 = n % 10, r100 = n % 100;
+        return r10 >= 2 && r10 <= 4 && (r100 < 12 || r100 > 14) ? 'wpisy' : 'wpisów';
+      }
+      function aktualizujUrl() {
+        if (!window.history || !window.history.replaceState) return;
+        var params = new URLSearchParams();
+        if (aktywna !== 'wszystkie') params.set('kategoria', aktywna);
+        if (pole && pole.value.trim()) params.set('szukaj', pole.value.trim());
+        if (aktywna === 'wszystkie' && (!pole || !pole.value.trim()) && aktualnaStrona > 1) {
+          params.set('strona', String(aktualnaStrona));
+        }
+        var qs = params.toString();
+        var cel = window.location.pathname + (qs ? '?' + qs : '');
+        window.history.replaceState(null, '', cel);
+      }
+      function aktualizujPaginacje(widoczna) {
+        if (!paginacjaBlok) return;
+        paginacjaBlok.hidden = !widoczna || liczbaStron <= 1;
+        if (!widoczna) return;
+        if (paginacjaOpis) {
+          paginacjaOpis.textContent =
+            'Strona ' + String(aktualnaStrona).padStart(2, '0') + ' z ' + String(liczbaStron).padStart(2, '0');
+        }
+        var maPrev = aktualnaStrona > 1;
+        var maNext = aktualnaStrona < liczbaStron;
+        if (prevLi && prevLink) {
+          prevLi.classList.toggle('disabled', !maPrev);
+          if (maPrev) {
+            prevLink.removeAttribute('aria-disabled');
+            prevLink.removeAttribute('tabindex');
+          } else {
+            prevLink.setAttribute('aria-disabled', 'true');
+            prevLink.setAttribute('tabindex', '-1');
+          }
+        }
+        if (nextLi && nextLink) {
+          nextLi.classList.toggle('disabled', !maNext);
+          if (maNext) {
+            nextLink.removeAttribute('aria-disabled');
+            nextLink.removeAttribute('tabindex');
+          } else {
+            nextLink.setAttribute('aria-disabled', 'true');
+            nextLink.setAttribute('tabindex', '-1');
+          }
+        }
+        numeryLi.forEach(function (li) {
+          var nr = parseInt(li.getAttribute('data-paginacja-nr-li') || '1', 10);
+          var jestAktywna = nr === aktualnaStrona;
+          li.classList.toggle('active', jestAktywna);
+          if (jestAktywna) li.setAttribute('aria-current', 'page');
+          else li.removeAttribute('aria-current');
+        });
+      }
+      function zastosuj() {
+        var fraza = pole ? normalizuj(pole.value.trim()) : '';
+        var filtrAktywny = aktywna !== 'wszystkie' || fraza.length > 0;
+        var widoczne = 0;
+
+        wpisy.forEach(function (el) {
+          var pasujeKat = aktywna === 'wszystkie' || el.getAttribute('data-kategoria') === aktywna;
+          var zrodlo = el.getAttribute('data-szukaj') || el.textContent || '';
+          var pasujeFraza = !fraza || normalizuj(zrodlo).indexOf(fraza) !== -1;
+          var pasujeStrona = filtrAktywny || el.getAttribute('data-strona') === String(aktualnaStrona);
+          var pokaz = pasujeKat && pasujeFraza && pasujeStrona;
+          el.hidden = !pokaz;
+          if (pokaz) widoczne++;
+        });
+
+        grupy.forEach(function (g) {
+          g.hidden = !g.querySelector('[data-kategoria]:not([hidden])');
+        });
+        przyciski.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b.getAttribute('data-filtr') === aktywna));
+        });
+        if (pusto) pusto.hidden = widoczne > 0;
+        if (licznik) {
+          var liczba = filtrAktywny ? widoczne : wpisy.length;
+          licznik.textContent = liczba + ' ' + odmiana(liczba);
+        }
+        aktualizujPaginacje(!filtrAktywny);
+        aktualizujUrl();
+      }
+      function przejdzNaStrone(nr) {
+        var docelowa = Math.max(1, Math.min(liczbaStron, nr));
+        if (docelowa === aktualnaStrona) return;
+        aktualnaStrona = docelowa;
+        zastosuj();
+        var zachowanie = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+        window.scrollTo({ top: 0, behavior: zachowanie });
+      }
+
+      przyciski.forEach(function (b) {
+        b.addEventListener('click', function () {
+          var filtr = b.getAttribute('data-filtr');
+          aktywna = aktywna === filtr ? 'wszystkie' : filtr;
+          aktualnaStrona = 1;
+          zastosuj();
+        });
+      });
+      if (pole) {
+        pole.addEventListener('input', function () {
+          aktualnaStrona = 1;
+          zastosuj();
+        });
+      }
+      if (formularz) {
+        formularz.addEventListener('submit', function (e) {
+          e.preventDefault();
+          aktualnaStrona = 1;
+          zastosuj();
+        });
+      }
+      if (prevLink) {
+        prevLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          przejdzNaStrone(aktualnaStrona - 1);
+        });
+      }
+      if (nextLink) {
+        nextLink.addEventListener('click', function (e) {
+          e.preventDefault();
+          przejdzNaStrone(aktualnaStrona + 1);
+        });
+      }
+      numeryLi.forEach(function (li) {
+        var link = li.querySelector('[data-paginacja-nr]');
+        if (!link) return;
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          przejdzNaStrone(parseInt(link.getAttribute('data-paginacja-nr') || '1', 10));
+        });
+      });
+
+      /* Odczyt parametrów URL przy starcie (?strona=2, ?kategoria=espresso, ?szukaj=V60) */
+      var startParams = new URLSearchParams(window.location.search);
+      var katParam = startParams.get('kategoria');
+      if (katParam && przyciski.some(function (b) { return b.getAttribute('data-filtr') === katParam; })) {
+        aktywna = katParam;
+      }
+      var szukajParam = startParams.get('szukaj');
+      if (szukajParam && pole) {
+        pole.value = szukajParam;
+      }
+      var stronaParam = parseInt(startParams.get('strona') || '1', 10);
+      if (!isNaN(stronaParam) && stronaParam >= 1 && stronaParam <= liczbaStron) {
+        aktualnaStrona = stronaParam;
+      }
+      zastosuj();
+    })();
+  </script>
+</Layout>

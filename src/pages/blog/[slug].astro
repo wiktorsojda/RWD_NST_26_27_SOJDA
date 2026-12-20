@@ -1,0 +1,22 @@
+---
+import WpisSzablon from '../../components/WpisSzablon.astro';
+import { GLOWNY_WPIS_ID, pobierzWpisy, type Wpis } from '../../lib/wpisy';
+
+export async function getStaticPaths() {
+  const wszystkie = await pobierzWpisy();
+  return wszystkie
+    .filter((wpis) => wpis.id !== GLOWNY_WPIS_ID)
+    .map((wpis) => ({
+      params: { slug: wpis.id },
+      props: { wpis, wszystkie },
+    }));
+}
+
+interface Props {
+  wpis: Wpis;
+  wszystkie: Wpis[];
+}
+
+const { wpis, wszystkie } = Astro.props;
+---
+<WpisSzablon wpis={wpis} wszystkie={wszystkie} />

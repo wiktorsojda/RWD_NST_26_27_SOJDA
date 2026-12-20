@@ -1,0 +1,8 @@
+---
+import WpisSzablon from '../components/WpisSzablon.astro';
+import { GLOWNY_WPIS_ID, pobierzWpisy } from '../lib/wpisy';
+
+const wszystkie = await pobierzWpisy();
+const glowny = wszystkie.find((w) => w.id === GLOWNY_WPIS_ID) ?? wszystkie[0];
+---
+<WpisSzablon wpis={glowny} wszystkie={wszystkie} />

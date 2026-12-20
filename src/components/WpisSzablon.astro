@@ -1,0 +1,237 @@
+---
+import { render } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import { formatujDate, linkWpisu, nazwaKategorii, type Wpis } from '../lib/wpisy';
+
+interface Props {
+  wpis: Wpis;
+  wszystkie: Wpis[];
+}
+
+const { wpis, wszystkie } = Astro.props;
+const { Content } = await render(wpis);
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/';
+const adresWpisu = linkWpisu(wpis, base);
+const kanonicznyUrl = new URL(adresWpisu, Astro.site).href;
+const kategoriaNazwa = nazwaKategorii(wpis.data.kategoria);
+const dataPl = formatujDate(wpis.data.data);
+
+const idx = wszystkie.findIndex((w) => w.id === wpis.id);
+const nowszy = idx > 0 ? wszystkie[idx - 1] : null;
+const starszy = idx >= 0 && idx < wszystkie.length - 1 ? wszystkie[idx + 1] : null;
+
+const zTejSamej = wszystkie.filter((w) => w.id !== wpis.id && w.data.kategoria === wpis.data.kategoria);
+const pozostale = wszystkie.filter((w) => w.id !== wpis.id && w.data.kategoria !== wpis.data.kategoria);
+const powiazane = [...zTejSamej, ...pozostale].slice(0, 3);
+
+const autorImie = wpis.data.autor.split('·')[0].trim();
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: wpis.data.tytul,
+  description: wpis.data.zajawka,
+  datePublished: wpis.data.data,
+  inLanguage: 'pl-PL',
+  url: kanonicznyUrl,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': kanonicznyUrl,
+  },
+  image: site + 'img/' + wpis.data.zdjecie,
+  author: {
+    '@type': 'Person',
+    name: autorImie,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Slow Burn Roastery',
+    url: site,
+  },
+};
+---
+<Layout
+  title={`${wpis.data.tytul} | Blog Slow Burn Roastery`}
+  description={wpis.data.zajawka}
+  jsonLd={jsonLd}
+  ogImage={'img/' + wpis.data.zdjecie}
+>
+  <article class="artykul">
+    <!-- Nagłówek artykułu -->
+    <header class="artykul-naglowek">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <nav aria-label="Ścieżka nawigacji">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href={base}>Start</a></li>
+                <li class="breadcrumb-item"><a href={base + 'blog.html'}>Blog</a></li>
+                <li class="breadcrumb-item active" aria-current="page">{kategoriaNazwa}</li>
+              </ol>
+            </nav>
+          </div>
+        </div>
+
+        <div class="row g-4 align-items-end">
+          <div class="col-12 col-lg-9">
+            <p class="artykul__meta">
+              <a class="artykul__kategoria" href={`${base}blog.html?kategoria=${wpis.data.kategoria}`}>
+                {kategoriaNazwa}
+              </a>
+              <span aria-hidden="true">·</span>
+              <time datetime={wpis.data.data}>{dataPl}</time>
+              <span aria-hidden="true">·</span>
+              <span>{wpis.data.czas} min czytania</span>
+            </p>
+            <h1 class="artykul__tytul">{wpis.data.tytul}</h1>
+            <p class="lead artykul__zajawka">{wpis.data.zajawka}</p>
+          </div>
+          <div class="col-12 col-lg-3">
+            <dl class="artykul__autor">
+              <div>
+                <dt>Autor</dt>
+                <dd>{wpis.data.autor}</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Zdjęcie główne -->
+    <section class="artykul-okladka" aria-label="Zdjęcie artykułu">
+      <div class="container">
+        <div class="row">
+          <div class="col-12">
+            <figure class="artykul__media mb-0">
+              <div class="artykul__kadr">
+                <img
+                  class="artykul__zdjecie"
+                  src={base + 'img/' + wpis.data.zdjecie}
+                  alt={wpis.data.alt}
+                  width="1200"
+                  height="800"
+                  fetchpriority="high"
+                />
+                <span class="metka-kategorii">{kategoriaNazwa}</span>
+              </div>
+              {wpis.data.podpis && (
+                <figcaption class="artykul__podpis">{wpis.data.podpis}</figcaption>
+              )}
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Treść wpisu + pasek boczny -->
+    <section class="artykul-tresc" aria-label="Treść artykułu">
+      <div class="container">
+        <div class="row gx-4 gy-5 gx-lg-5">
+          <div class="col-12 col-lg-7">
+            <div class="artykul__cialo">
+              <Content />
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-4 offset-lg-1">
+            <aside class="artykul-boczny" aria-label="Szczegóły i skróty artykułu">
+              {wpis.data.parametry && wpis.data.parametry.length > 0 && (
+                <div class="artykul-boczny__blok">
+                  <h2 class="blog-boczny__etykieta">Notatka techniczna</h2>
+                  <dl class="artykul-parametry mb-0">
+                    {wpis.data.parametry.map((p) => (
+                      <div class="artykul-parametry__poz">
+                        <dt>{p.etykieta}</dt>
+                        <dd>{p.wartosc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              )}
+
+              <div class="artykul-boczny__blok artykul-boczny__cta">
+                <p class="blog-boczny__etykieta">Z naszego pieca</p>
+                <p class="blog-boczny__tekst mb-3">
+                  Wypalamy w każdy wtorek przy Zabłociu 19. Sprawdź aktualne mikroloty pod przelew i espresso.
+                </p>
+                <a class="btn btn-primary" href={base + 'sklep.html'}>Zobacz aktualne ziarna</a>
+              </div>
+
+              <div class="artykul-boczny__blok">
+                <a class="link-podkreslony" href={base + 'blog.html'}>
+                  <span aria-hidden="true">←</span>&nbsp;Wszystkie notatki z palarni
+                </a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nawigacja poprzedni / następny -->
+    {(nowszy || starszy) && (
+      <nav class="artykul-nawigacja" aria-label="Nawigacja między wpisami">
+        <div class="container">
+          <div class="row g-4">
+            <div class="col-12 col-md-6">
+              {nowszy && (
+                <a class="artykul-sasiad" href={linkWpisu(nowszy, base)}>
+                  <span class="artykul-sasiad__etykieta">← Nowszy wpis</span>
+                  <span class="artykul-sasiad__tytul">{nowszy.data.tytul}</span>
+                </a>
+              )}
+            </div>
+            <div class="col-12 col-md-6">
+              {starszy && (
+                <a class="artykul-sasiad artykul-sasiad--prawy" href={linkWpisu(starszy, base)}>
+                  <span class="artykul-sasiad__etykieta">Starszy wpis →</span>
+                  <span class="artykul-sasiad__tytul">{starszy.data.tytul}</span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      </nav>
+    )}
+  </article>
+
+  <!-- Powiązane wpisy -->
+  <section class="artykul-powiazane" aria-labelledby="powiazane-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h2 class="naglowek-dzialu" id="powiazane-tytul">Czytaj dalej</h2>
+        </div>
+      </div>
+      <div class="row g-4 g-lg-5">
+        {powiazane.map((p) => (
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card karta-wpis h-100">
+              <img
+                class="card-img-top"
+                src={base + 'img/' + p.data.zdjecie}
+                alt={p.data.alt}
+                loading="lazy"
+                width="1200"
+                height="800"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="etykieta">
+                  {nazwaKategorii(p.data.kategoria)} · <time datetime={p.data.data}>{formatujDate(p.data.data)}</time>
+                </p>
+                <h3 class="h5 card-title">{p.data.tytul}</h3>
+                <p class="tekst-przygaszony flex-grow-1 mb-3">{p.data.zajawka}</p>
+                <a class="link-podkreslony stretched-link" href={linkWpisu(p, base)}>
+                  Czytaj artykuł&nbsp;<span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

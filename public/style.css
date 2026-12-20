@@ -105,11 +105,23 @@ img {
   background: transparent;
 }
 .naglowek__marka {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: .75rem var(--strefa-margines);
+}
+.naglowek__marka::before {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.25rem;
+  height: 1rem;
+  border-right: 3px solid var(--kolor-tekst);
+  border-bottom: 3px solid var(--kolor-tekst);
+  pointer-events: none;
 }
 .navbar-brand {
   display: inline-flex;
@@ -188,6 +200,12 @@ img {
   .naglowek__marka {
     background: var(--kolor-pomocniczy);
     padding-block: 1.75rem;
+  }
+  .naglowek__marka::before {
+    width: 3rem;
+    height: 1.75rem;
+    border-right-width: 4px;
+    border-bottom-width: 4px;
   }
   .naglowek__kolumny {
     height: 100%;
@@ -1434,15 +1452,22 @@ img {
 }
 .spis-wpis {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: 1fr auto;
   grid-template-areas:
-    "nr data strzalka"
-    "tytul tytul tytul"
-    "kat kat kat";
-  align-items: baseline;
+    "lewa strzalka"
+    "tytul tytul"
+    "kat kat";
+  align-items: start;
   gap: .6rem 1rem;
   padding-block: 1.5rem;
   transition: background-color .25s ease;
+}
+.spis-wpis__lewa {
+  grid-area: lewa;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem 1rem;
 }
 .spis-wpis__nr,
 .spis-wpis__data,
@@ -1453,8 +1478,7 @@ img {
   text-transform: uppercase;
   letter-spacing: .14em;
 }
-.spis-wpis__nr { grid-area: nr; }
-.spis-wpis__data { grid-area: data; opacity: .75; }
+.spis-wpis__data { opacity: .75; }
 .spis-wpis__kategoria { grid-area: kat; opacity: .75; }
 .spis-wpis__tytul {
   grid-area: tytul;
@@ -1513,17 +1537,18 @@ img {
   background: transparent;
   color: var(--kolor-tekst);
   border: 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--kolor-tekst) 45%, var(--kolor-wiodacy));
+  border-bottom: 1px solid color-mix(in srgb, var(--kolor-tekst) 60%, var(--kolor-wiodacy));
   border-radius: 0;
+  box-shadow: none;
 }
 .wyszukiwarka .form-control::placeholder {
-  color: color-mix(in srgb, var(--kolor-tekst) 70%, var(--kolor-wiodacy));
+  color: color-mix(in srgb, var(--kolor-tekst) 68%, var(--kolor-wiodacy));
 }
 .wyszukiwarka .form-control:focus {
   background: transparent;
   color: var(--kolor-tekst);
-  border-bottom-color: var(--kolor-tekst);
-  box-shadow: inset 0 -1px 0 var(--kolor-tekst);
+  border-bottom-color: var(--kolor-cta);
+  box-shadow: inset 0 -1px 0 var(--kolor-cta);
 }
 .dzialy {
   margin: 0;
@@ -1565,7 +1590,7 @@ img {
   padding-left: .85rem;
 }
 
-/* NO. 06–07 – asymetryczna para: kadr pionowy + poziomy */
+/* Poradniki i rozmowy – asymetryczna para w stylu BLVD (kadr pionowy + poziomy) */
 .blog-para {
   padding-block: 3.5rem 4.5rem;
   border-top: 1px solid var(--kolor-pomocniczy);
@@ -1582,30 +1607,47 @@ img {
 .para-wpis--pion .para-wpis__zdjecie { aspect-ratio: 4 / 5; }
 .para-wpis--poziom .para-wpis__zdjecie { aspect-ratio: 16 / 10; }
 .para-wpis__tresc {
+  position: relative;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  padding: 1.25rem 0 0;
+  padding: 1.5rem;
+  border-radius: 0;
 }
-.para-wpis__numer,
-.para-wpis__meta {
+.para-wpis--pion .para-wpis__tresc {
+  background: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+  --bs-card-color: var(--kolor-wiodacy);
+  --bs-heading-color: var(--kolor-wiodacy);
+}
+.para-wpis--poziom .para-wpis__tresc {
+  background: var(--kolor-pomocniczy);
+  color: var(--kolor-tekst);
+  --bs-card-color: var(--kolor-tekst);
+  --bs-heading-color: var(--kolor-tekst);
+  border: 1px solid color-mix(in srgb, var(--kolor-tekst) 24%, var(--kolor-pomocniczy));
+}
+.para-wpis__numer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem 1rem;
   font-family: var(--font-tekst);
   font-size: .75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: .14em;
-}
-.para-wpis__numer {
-  margin-bottom: .75rem;
+  margin-bottom: .85rem;
   padding-bottom: .75rem;
-  border-bottom: 1px solid var(--kolor-pomocniczy);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
-.para-wpis__meta {
-  margin-bottom: .25rem;
-  opacity: .75;
+.para-wpis__numer time {
+  opacity: .72;
 }
 .para-wpis__tytul {
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-  line-height: 1.08;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  line-height: 1.12;
   margin-bottom: .75rem;
 }
 
@@ -1686,24 +1728,41 @@ img {
   .spis-wpis {
     grid-template-columns: 7.5rem minmax(0, 1fr) 2rem;
     grid-template-areas:
-      "nr tytul strzalka"
-      "data kat strzalka";
-    gap: .75rem 2rem;
+      "lewa tytul strzalka"
+      "lewa kat strzalka";
+    align-items: start;
+    gap: .65rem 2rem;
     padding-block: 2rem;
   }
+  .spis-wpis__lewa {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+    padding-top: .25rem;
+  }
   .spis-wpis__strzalka {
-    align-self: center;
+    align-self: start;
+    padding-top: .15rem;
   }
   .blog-boczny {
     position: sticky;
     top: 2rem;
   }
   .blog-para {
-    padding-block: 5rem 7rem;
+    padding-block: 5rem 6.5rem;
   }
-  .para-wpis--pion .para-wpis__zdjecie { aspect-ratio: 3 / 4; }
+  .para-wpis--pion .para-wpis__zdjecie { aspect-ratio: 4 / 5; }
+  .para-wpis__tresc {
+    padding: 1.75rem 2rem;
+  }
+  .para-wpis--pion .para-wpis__tresc {
+    margin: -4.5rem 0 0 2rem;
+  }
   .para-wpis--poziom {
-    margin-top: 7rem;
+    margin-top: 4.5rem;
+  }
+  .para-wpis--poziom .para-wpis__tresc {
+    margin: -4.5rem 2.5rem 0 -1.75rem;
   }
   .paginacja {
     --bs-pagination-padding-x: 1.25rem;
@@ -1713,5 +1772,259 @@ img {
   .paginacja .page-link {
     min-height: 52px;
     min-width: 52px;
+  }
+}
+
+/* =========================================================
+   6. Wpis blogowy (single.html, blog/*.html) – układ editorial
+   ========================================================= */
+
+.artykul-naglowek {
+  padding-block: 1rem 2.5rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.artykul__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .25rem .75rem;
+  margin: 0 0 1rem;
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .85;
+}
+.artykul__kategoria {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+  box-shadow: inset 0 -2px 0 var(--kolor-cta);
+}
+.artykul__kategoria:hover,
+.artykul__kategoria:focus-visible {
+  box-shadow: inset 0 -2px 0 var(--kolor-tekst);
+}
+.artykul__tytul {
+  margin: 0 0 1.25rem;
+  font-size: clamp(2.1rem, 5.2vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+}
+.artykul__zajawka {
+  margin: 0;
+  max-width: 62ch;
+  line-height: 1.6;
+  opacity: .85;
+}
+.artykul__autor {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.artykul__autor dt {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .75;
+}
+.artykul__autor dd {
+  margin: .3rem 0 0;
+  font-weight: 600;
+  font-size: .9375rem;
+}
+
+.artykul-okladka {
+  padding-block: 2rem 2.5rem;
+}
+.artykul__kadr {
+  position: relative;
+  border: 1px solid var(--kolor-pomocniczy);
+}
+.artykul__zdjecie {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+.artykul__podpis {
+  margin-top: .75rem;
+  font-size: .8125rem;
+  line-height: 1.5;
+  opacity: .75;
+}
+
+.artykul-tresc {
+  padding-block: 1.5rem 4rem;
+}
+.artykul__cialo {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  max-width: 65ch;
+}
+.artykul__cialo > :first-child {
+  margin-top: 0;
+}
+.artykul__cialo p {
+  margin-bottom: 1.35rem;
+  opacity: .92;
+}
+.artykul__cialo h2 {
+  margin: 2.75rem 0 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  line-height: 1.15;
+}
+.artykul__cialo h3 {
+  margin: 2rem 0 .75rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  line-height: 1.2;
+}
+.artykul__cialo ul,
+.artykul__cialo ol {
+  margin: 0 0 1.5rem;
+  padding-left: 1.35rem;
+}
+.artykul__cialo li {
+  margin-bottom: .65rem;
+  opacity: .92;
+}
+.artykul__cialo li::marker {
+  font-weight: 700;
+}
+.artykul__cialo blockquote {
+  margin: 2.25rem 0;
+  padding: 1.25rem 1.5rem;
+  background: var(--kolor-pomocniczy);
+  border-left: 3px solid var(--kolor-cta);
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+.artykul__cialo blockquote p {
+  margin: 0;
+  opacity: 1;
+}
+.artykul__cialo strong {
+  color: var(--kolor-tekst);
+  font-weight: 700;
+}
+
+.artykul-boczny__blok + .artykul-boczny__blok {
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.artykul-parametry__poz {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.artykul-parametry__poz:first-child {
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.artykul-parametry dt {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  opacity: .75;
+}
+.artykul-parametry dd {
+  margin: 0;
+  font-size: .9375rem;
+  font-weight: 600;
+  text-align: right;
+}
+.artykul-boczny__cta {
+  padding: 1.5rem;
+  background: var(--kolor-pomocniczy);
+  border: 1px solid var(--linia-jasna);
+}
+.artykul-boczny__blok + .artykul-boczny__cta {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--linia-jasna);
+}
+
+.artykul-nawigacja {
+  padding-block: 2.5rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.artykul-sasiad {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  min-height: 44px;
+  padding: 1rem 0;
+  text-decoration: none;
+  border-top: 1px solid transparent;
+}
+.artykul-sasiad__etykieta {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .75;
+}
+.artykul-sasiad__tytul {
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.1rem, 2vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+.artykul-sasiad:hover .artykul-sasiad__tytul,
+.artykul-sasiad:focus-visible .artykul-sasiad__tytul {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+
+.artykul-powiazane {
+  padding-block: 3.5rem 5rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+
+@media (min-width: 768px) {
+  .artykul-sasiad--prawy {
+    text-align: right;
+    align-items: flex-end;
+  }
+}
+
+@media (min-width: 992px) {
+  .artykul-naglowek {
+    padding-block: 1.5rem 3.5rem;
+  }
+  .artykul__autor {
+    padding-top: 0;
+    border-top: 0;
+    text-align: right;
+  }
+  .artykul-okladka {
+    padding-block: 3rem 3.5rem;
+  }
+  .artykul__zdjecie {
+    aspect-ratio: 21 / 9;
+  }
+  .artykul-tresc {
+    padding-block: 2rem 5.5rem;
+  }
+  .artykul-boczny {
+    position: sticky;
+    top: 2rem;
+  }
+  .artykul-powiazane {
+    padding-block: 4.5rem 6rem;
   }
 }
