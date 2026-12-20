@@ -1,26 +1,680 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Store',
-  name: 'Palarnia',
+  name: 'Slow Burn Roastery',
+  description: 'Rzemieślnicza palarnia kawy speciality w Krakowie.',
   url: 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/',
+  image: 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/img/og.jpg',
+  telephone: '+48 999 999 999',
+  email: 'kontakt@slowburnroastery.pl',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'ul. Zabłocie 19',
+    postalCode: '30-701',
+    addressLocality: 'Kraków',
+    addressCountry: 'PL',
+  },
 };
+
+const liczby = [
+  {
+    etykieta: '01 · Pochodzenie',
+    wartosc: '12',
+    tytul: 'mikro-farm',
+    opis: 'Bezpośrednie relacje z producentami z Etiopii, Kolumbii i Gwatemali.',
+  },
+  {
+    etykieta: '02 · Jakość',
+    wartosc: '86+',
+    tytul: 'pkt SCA',
+    opis: 'Każdy zbiór oceniany w ślepych cuppingach przed zakupem zielonego ziarna.',
+  },
+  {
+    etykieta: '03 · Świeżość',
+    wartosc: '48h',
+    tytul: 'od wypału',
+    opis: 'Wysyłka świeżo palonej kawy bezpośrednio z naszego magazynu w Krakowie.',
+  },
+  {
+    etykieta: '04 · Standard',
+    wartosc: '100%',
+    tytul: 'specialty',
+    opis: 'Zero mieszanek przemysłowych. Wyłącznie czyste ziarna Single Origin.',
+  },
+];
+
+const etapy = [
+  {
+    nr: '01',
+    etykieta: 'Wysokość 1800–2200 m n.p.m.',
+    tytul: 'Zbiór i selekcja',
+    opis: 'Ręczny zbiór wyłącznie w pełni dojrzałych, czerwonych owoców kawowca, gwarantujący naturalną słodycz naparu.',
+    zdjecie: 'droga-1-zbior.jpg',
+    ikona: '<path pathLength="1" d="M12 3v4.5"/><path pathLength="1" d="M12 7.5c-1.8.8-3.4 2.4-4 4.6"/><path pathLength="1" d="M12 7.5c1.8.8 3.4 2.4 4 4.6"/><circle pathLength="1" cx="7.5" cy="15.5" r="3.2"/><circle pathLength="1" cx="16.5" cy="15.5" r="3.2"/><path pathLength="1" d="M12 5c1.6-2 4.2-2.6 6.5-2-.6 2.3-3 3.9-6.5 3.5"/>',
+    alt: 'Dojrzałe owoce i ziarna kawowca podczas selekcji na plantacji',
+  },
+  {
+    nr: '02',
+    etykieta: 'Washed · Natural · Honey',
+    tytul: 'Obróbka i suszenie',
+    opis: 'Kontrolowana fermentacja i powolne suszenie na podniesionych stołach afrykańskich przez 14 do 21 dni.',
+    zdjecie: 'droga-2-obrobka.jpg',
+    ikona: '<circle pathLength="1" cx="12" cy="7" r="2.6"/><path pathLength="1" d="M12 1.8V3M6.8 7H5.6M18.4 7h-1.2M8.3 3.3l.8.8M15.7 3.3l-.8.8"/><path pathLength="1" d="M3 15h18"/><path pathLength="1" d="M5 15v6M19 15v6"/><path pathLength="1" d="M7 12.6h2M11 12.6h2M15 12.6h2"/>',
+    alt: 'Ziarna kawy podczas obróbki i suszenia przed transportem',
+  },
+  {
+    nr: '03',
+    etykieta: 'Worki GrainPro',
+    tytul: 'Transport i odpoczynek',
+    opis: 'Hermetyczny transport morski chroniący wilgotność ziarna oraz aklimatyzacja w naszym krakowskim magazynie.',
+    zdjecie: 'droga-3-transport.jpg',
+    ikona: '<path pathLength="1" d="M8.5 7.5C6 10 4.5 13.5 4.5 16.5 4.5 19 6.5 21 9 21h6c2.5 0 4.5-2 4.5-4.5 0-3-1.5-6.5-4-9"/><path pathLength="1" d="M8 7.5h8"/><path pathLength="1" d="M9 7.5 8 3.5h8l-1 4"/><ellipse pathLength="1" cx="12" cy="15" rx="2.2" ry="3" transform="rotate(-25 12 15)"/><path pathLength="1" d="M11.2 12.3c1 1.6.6 3.6 1.6 5.4"/>',
+    alt: 'Kawa oczekująca na wypał w rzemieślniczej palarni',
+  },
+  {
+    nr: '04',
+    etykieta: 'Partie po 12 kg',
+    tytul: 'Małoseryjny wypał',
+    opis: 'Precyzyjne profilowanie krzywej temperaturowej dla wydobycia czystości kwasowości i głębi karmelu.',
+    zdjecie: 'droga-4-wypal.jpg',
+    ikona: '<path pathLength="1" d="M12 21c-3.9 0-7-2.8-7-6.6 0-3.4 2.4-5.4 4-8.4.6 2 1.6 3.2 2.6 3.6C11.8 6.4 13 4.4 14.2 3c1 3.6 4.8 6 4.8 11.4 0 3.8-3.1 6.6-7 6.6z"/><path pathLength="1" d="M12 21c-1.7 0-3-1.3-3-3 0-1.7 1.4-2.8 3-4.6 1.6 1.8 3 2.9 3 4.6 0 1.7-1.3 3-3 3z"/>',
+    alt: 'Świeżo wypalane ziarna kawy speciality w ciemnym świetle',
+  },
+  {
+    nr: '05',
+    etykieta: 'Agtron & Cupping',
+    tytul: 'Kontrola i paczkowanie',
+    opis: 'Pomiar stopnia wypału, test sensoryczny oraz pakowanie z zaworem jednokierunkowym i datą palenia.',
+    zdjecie: 'droga-5-kontrola.jpg',
+    ikona: '<path pathLength="1" d="M8.5 3c-1 1.1 1 2.2 0 3.4M12.5 3c-1 1.1 1 2.2 0 3.4"/><path pathLength="1" d="M4 9.5h13V13a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path pathLength="1" d="M17 10.5h1.2a2.6 2.6 0 0 1 0 5.2h-1.6"/><path pathLength="1" d="M3 21.5h15"/>',
+    alt: 'Degustacja i kontrola sensoryczna wypalonej kawy w palarni',
+  },
+];
+
+const kawy = [
+  {
+    etykieta: 'Etiopia · Przelew',
+    nazwa: 'Yirgacheffe Worka',
+    profil: 'Bergamotka · Jaśmin · Biała brzoskwinia',
+    wysokosc: '2050 m n.p.m.',
+    obrobka: 'Washed',
+    sca: '88,5 pkt',
+    wypal: '18.12.2026',
+    cena: '68 zł / 250 g',
+    zdjecie: 'kawa-yirgacheffe.jpg',
+    alt: 'Paczka kawy ziarnistej Yirgacheffe Worka z Etiopii',
+  },
+  {
+    etykieta: 'Kolumbia · Espresso',
+    nazwa: 'Huila El Paraíso',
+    profil: 'Ciemna śliwka · Kakao · Palony karmel',
+    wysokosc: '1850 m n.p.m.',
+    obrobka: 'Natural',
+    sca: '87,0 pkt',
+    wypal: '18.12.2026',
+    cena: '74 zł / 250 g',
+    zdjecie: 'kawa-huila.jpg',
+    alt: 'Ziarna kawy Huila El Paraíso z Kolumbii o głębokim aromacie',
+  },
+  {
+    etykieta: 'Gwatemala · Omni',
+    nazwa: 'Huehuetenango Finca',
+    profil: 'Pieczone jabłko · Orzech laskowy · Miód',
+    wysokosc: '1900 m n.p.m.',
+    obrobka: 'Honey',
+    sca: '86,5 pkt',
+    wypal: '17.12.2026',
+    cena: '64 zł / 250 g',
+    zdjecie: 'kawa-huehuetenango.jpg',
+    alt: 'Kawa ziarnista Huehuetenango Finca z Gwatemali',
+  },
+];
+
+const wpisGlowny = {
+  kategoria: 'Parzenie',
+  data: '12.12.2026',
+  iso: '2026-12-12',
+  tytul: 'Woda ma znaczenie: mineralizacja pod V60',
+  zajawka: 'Dlaczego twardość węglanowa decyduje o kwasowości i słodyczy naparu bardziej niż sam młynek.',
+  zdjecie: 'blog-woda.jpg',
+  alt: 'Parzenie kawy metodą przelewową V60 z użyciem czajnika z wylewką',
+};
+
+const wpisyPozostale = [
+  {
+    kategoria: 'Palarnia',
+    data: '04.12.2026',
+    iso: '2026-12-04',
+    tytul: 'Pierwszy crack i rozwój ziarna po nim',
+    zajawka: 'Jak sekundy po pierwszym pęknięciu ziarna definiują balans między kwiatowością a strukturą espresso.',
+    zdjecie: 'blog-crack.jpg',
+    alt: 'Ziarna kawy oceniane podczas procesu wypału w palarni',
+  },
+  {
+    kategoria: 'Pochodzenie',
+    data: '21.11.2026',
+    iso: '2026-11-21',
+    tytul: 'Zbiory w Gedeo: raport z sezonu 2026',
+    zajawka: 'Relacja z naszej wizyty w stacjach mycia na południu Etiopii i zapowiedź nowych mikrolotów.',
+    zdjecie: 'blog-gedeo.jpg',
+    alt: 'Zaparzanie kawy przelewowej z nowych zbiorów z regionu Gedeo',
+  },
+];
 ---
 <Layout
-  title="Palarnia kawy | Strona główna"
-  description="Palarnia kawy speciality. Strona w budowie."
+  title="Slow Burn Roastery | Kawa speciality z małych wypałów"
+  description="Rzemieślnicza palarnia kawy speciality: ziarna single origin z Afryki i Ameryki Południowej, sprzedaż online i subskrypcje."
   jsonLd={jsonLd}
 >
-  <section class="py-5">
+  <section class="hero" aria-labelledby="hero-tytul">
     <div class="container">
-      <div class="row">
-        <div class="col-12 col-lg-8">
-          <h1>Palarnia kawy</h1>
-          <p class="lead">Strona w budowie.</p>
+      <div class="row align-items-stretch g-4 g-lg-5">
+        <div class="col-12 col-lg-5 d-flex flex-column justify-content-between hero__lewa">
+          <div class="hero__tresc">
+            <p class="etykieta">Manifest · Kraków</p>
+            <h1 class="mb-4" id="hero-tytul">Cierpliwość zamknięta w każdym ziarnie.</h1>
+            <p class="lead tekst-przygaszony mb-4">
+              Wypalamy krótkie, sezonowe serie kaw segmentu specialty. Bez pośpiechu, z pełnym szacunkiem dla pracy rolników i charakteru terroir.
+            </p>
+            <div class="d-flex flex-wrap align-items-center gap-4">
+              <a class="btn btn-primary btn-lg hero__cta" href={base + 'sklep.html'}>Zobacz ziarna</a>
+              <a class="btn btn-outline-light" href={base + 'blog.html'}>Notatki z palarni</a>
+            </div>
+          </div>
+
+          <dl class="hero__parametry mb-0">
+            <div>
+              <dt>Metoda</dt>
+              <dd>Piec bębnowy · Małe partie</dd>
+            </div>
+            <div class="hero__parametry-prawy">
+              <dt>Profil</dt>
+              <dd>Przelew &amp; Espresso</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="col-12 col-lg-7 hero__prawa">
+          <div class="hero__kompozycja">
+            <figure class="hero__kadr mb-0">
+              <img
+                class="img-fluid hero__zdjecie"
+                src={base + 'img/blog-gedeo.jpg'}
+                alt="Zaparzanie kawy speciality metodą przelewową w ciepłym świetle palarni"
+                width="1200"
+                height="800"
+                fetchpriority="high"
+              />
+              <figcaption class="hero__wypal">
+                <span class="hero__wypal-etykieta">Najbliższy wypał</span>
+                <span class="hero__wypal-termin">Wtorek · 08:00</span>
+              </figcaption>
+            </figure>
+            <p class="hero__pionowy d-none d-lg-block mb-0" aria-hidden="true">
+              Zabłocie 19 · Piec bębnowy · 2026
+            </p>
+          </div>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="sekcja sekcja--szeroka o-nas" id="o-nas">
+    <div class="container">
+      <div class="row g-4 g-lg-5 align-items-center o-nas__manifest">
+        <div class="col-12 col-lg-6">
+          <p class="etykieta">O nas · Manifest palarni</p>
+          <h2 class="o-nas__naglowek mb-4">
+            <span class="d-block">Powolny wypał to nie slogan.</span>
+            <span class="d-block">To metoda pracy.</span>
+          </h2>
+          <p class="lead tekst-przygaszony mb-3">
+            W Slow Burn Roastery wierzymy, że najlepsza kawa nie potrzebuje pośpiechu ani zbędnych ozdobników. Pracujemy wyłącznie z mikrolotami o punktacji powyżej 86 punktów SCA, które wypalamy na żeliwnym piecu bębnowym w sercu krakowskiego Zabłocia.
+          </p>
+          <p class="tekst-przygaszony mb-0">
+            Każda partia trafia do paczek w ciągu 48 godzin od zakończenia procesu chłodzenia, zachowując pełnię aromatów owoców pestkowych, gorzkiej czekolady i kwiatów.
+          </p>
+        </div>
+        <div class="col-12 col-lg-5 offset-lg-1">
+          <figure class="o-nas__media mb-0">
+            <img
+              class="img-fluid o-nas__zdjecie"
+              src={base + 'img/blog-crack.jpg'}
+              alt="Rzemieślnicze parzenie kawy speciality w ciemnym świetle palarni"
+              loading="lazy"
+              width="1200"
+              height="800"
+            />
+            <figcaption class="o-nas__pasek">Palone we wtorki · Zabłocie 19</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="o-nas__liczby">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-12 col-lg-5">
+            <article class="card karta-liczba karta-liczba--krem h-100">
+              <div class="card-body d-flex flex-column">
+                <div class="d-flex align-items-start justify-content-between gap-2 mb-3">
+                  <span class="etykieta mb-0">{liczby[1].etykieta}</span>
+                  <span class="karta-liczba__stempel" aria-hidden="true">
+                    <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1">
+                      <rect x="0.5" y="0.5" width="27" height="27" />
+                      <path d="M0.5 14h27M14 0.5v27" />
+                      <rect x="8.5" y="8.5" width="11" height="11" />
+                    </svg>
+                    <span>LAB / SCA</span>
+                  </span>
+                </div>
+                <p class="karta-liczba__wartosc">{liczby[1].wartosc}</p>
+                <h3 class="h4 mb-4">{liczby[1].tytul}</h3>
+                <div class="karta-liczba__stopka mt-auto">
+                  <p class="karta-liczba__opis mb-0">{liczby[1].opis}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="col-12 col-lg-7 d-flex flex-column gap-4">
+            <div class="row g-4 flex-grow-1">
+              <div class="col-12 col-md-6">
+                <article class="card karta-liczba karta-liczba--karmel h-100">
+                  <div class="card-body d-flex flex-column">
+                    <span class="etykieta mb-2">{liczby[0].etykieta}</span>
+                    <p class="karta-liczba__wartosc">{liczby[0].wartosc}</p>
+                    <h3 class="h5 mb-3">{liczby[0].tytul}</h3>
+                    <div class="karta-liczba__stopka mt-auto">
+                      <p class="karta-liczba__kody mb-2">ET · CO · GT</p>
+                      <p class="karta-liczba__opis mb-0">{liczby[0].opis}</p>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <article class="card karta-liczba karta-liczba--ciemna h-100">
+                  <div class="card-body d-flex flex-column">
+                    <span class="etykieta mb-2">{liczby[2].etykieta}</span>
+                    <p class="karta-liczba__wartosc">{liczby[2].wartosc}</p>
+                    <h3 class="h5 mb-3">{liczby[2].tytul}</h3>
+                    <div class="karta-liczba__os my-3" aria-hidden="true">
+                      <span class="karta-liczba__os-etykieta">0h</span>
+                      <span class="karta-liczba__os-linia"></span>
+                      <span class="karta-liczba__os-etykieta">48h</span>
+                    </div>
+                    <p class="karta-liczba__opis mt-auto mb-0">{liczby[2].opis}</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <article class="card karta-liczba karta-liczba--ciemna karta-liczba--pozioma">
+              <div class="card-body karta-liczba__strefy">
+                <div class="karta-liczba__strefa karta-liczba__strefa--etykieta">
+                  <span class="etykieta mb-0">{liczby[3].etykieta}</span>
+                </div>
+                <div class="karta-liczba__strefa karta-liczba__strefa--wynik">
+                  <p class="karta-liczba__wartosc">{liczby[3].wartosc}</p>
+                  <h3 class="h5 mb-0">{liczby[3].tytul}</h3>
+                </div>
+                <div class="karta-liczba__strefa karta-liczba__strefa--opis">
+                  <p class="karta-liczba__opis mb-0">{liczby[3].opis}</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--szeroka droga" id="droga-kawy">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-7">
+          <p class="etykieta">Proces · Od krzewu do filiżanki</p>
+          <h2>Droga naszej kawy</h2>
+          <p class="lead tekst-przygaszony mb-0">Pięć etapów, zanim ziarno trafi do Twojej paczki.</p>
+        </div>
+      </div>
+
+      <div class="droga__kontener" data-droga-timeline>
+        <div class="droga__os" aria-hidden="true">
+          <div class="droga__tor"></div>
+          <div class="droga__maska">
+            <div class="droga__postep"></div>
+          </div>
+        </div>
+
+        <ol class="droga__lista list-unstyled">
+          {etapy.map((etap, idx) => (
+            <li class="droga__etap">
+              <span class="droga__wezel" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                  <Fragment set:html={etap.ikona} />
+                </svg>
+              </span>
+              <div class="row align-items-center g-4 g-lg-5">
+                <div class={`col-12 ${idx % 2 === 1 ? 'col-lg-7 order-lg-2 droga__media--szerokie' : 'col-lg-5'} droga__media`}>
+                  <img
+                    class="img-fluid droga__zdjecie"
+                    src={base + 'img/' + etap.zdjecie}
+                    alt={etap.alt}
+                    loading="lazy"
+                    width="1200"
+                    height="800"
+                  />
+                </div>
+                <div class={`col-12 ${idx % 2 === 1 ? 'col-lg-5 order-lg-1' : 'col-lg-7'} droga__tresc`}>
+                  <span class="droga__numer" aria-hidden="true">{etap.nr}</span>
+                  <p class="etykieta">{etap.etykieta}</p>
+                  <h3>{etap.tytul}</h3>
+                  <p class="tekst-przygaszony mb-0">{etap.opis}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div class="mt-5">
+        <a class="btn btn-primary btn-lg" href={base + 'sklep.html'}>Wybierz swoją kawę</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--zwarta">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-lg-5">
+          <div class="kadr-editorial">
+            <p class="napis-pionowy" aria-hidden="true">Palone w każdy wtorek · Zabłocie 19</p>
+            <div class="kadr-editorial__ramka">
+              <img
+                class="img-fluid kadr-editorial__zdjecie"
+                src={base + 'img/droga-4-wypal.jpg'}
+                alt="Świeżo palone ziarna kawy speciality w palarni Slow Burn Roastery"
+                loading="lazy"
+                width="1200"
+                height="800"
+              />
+              <span class="kadr-editorial__metka">Małe partie · 12 kg</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-12 col-lg-6 offset-lg-1">
+          <p class="etykieta">Subskrypcja &amp; Współpraca B2B</p>
+          <h2 class="mb-3">Stałe dostawy świeżego ziarna dla domu, kawiarni i biura.</h2>
+          <p class="tekst-przygaszony mb-4">
+            Prowadzisz lokal gastronomiczny lub szukasz kawy specialty dla zespołu? Oferujemy elastyczne plany subskrypcyjne, indywidualne profile wypału oraz szkolenia baristyczne na terenie całej Polski.
+          </p>
+          <ul class="list-group list-group-flush lista-oferta mb-4">
+            <li class="list-group-item">
+              <span>Subskrypcja domowa (250 g / 1 kg)</span>
+              <span class="badge">-15% co miesiąc</span>
+            </li>
+            <li class="list-group-item">
+              <span>Kawiarnie i gastronomia (HoReCa)</span>
+              <span class="badge">Wsparcie baristyczne</span>
+            </li>
+            <li class="list-group-item">
+              <span>Biura i studia projektowe</span>
+              <span class="badge">Stały abonament</span>
+            </li>
+          </ul>
+          <div class="d-flex flex-wrap gap-3">
+            <a class="btn btn-primary" href={base + 'sklep.html'}>Wybierz subskrypcję</a>
+            <a class="btn btn-outline-light" href={base + 'kontakt.html'}>Poznaj ofertę B2B</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja">
+    <div class="container">
+      <div class="row align-items-end g-3 mb-5">
+        <div class="col-12 col-md-8">
+          <p class="etykieta">Sklep · Aktualny wypał</p>
+          <h2 class="mb-0">
+            <span class="d-block">Wybrane ziarna</span>
+            <span class="d-block">Single Origin</span>
+          </h2>
+        </div>
+        <div class="col-12 col-md-4 text-md-end">
+          <a class="btn btn-outline-light" href={base + 'sklep.html'}>
+            Wszystkie kawy&nbsp;<span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        {kawy.map((kawa) => (
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="card karta-produkt h-100">
+              <img
+                class="card-img-top"
+                src={base + 'img/' + kawa.zdjecie}
+                alt={kawa.alt}
+                loading="lazy"
+                width="1200"
+                height="800"
+              />
+              <div class="card-body d-flex flex-column">
+                <p class="etykieta">{kawa.etykieta}</p>
+                <h3 class="h4 card-title">{kawa.nazwa}</h3>
+                <p class="tekst-przygaszony mb-0">{kawa.profil}</p>
+                <dl class="parametry-kawy mt-auto">
+                  <div class="parametry-kawy__poz">
+                    <dt>Wysokość</dt>
+                    <dd>{kawa.wysokosc}</dd>
+                  </div>
+                  <div class="parametry-kawy__poz">
+                    <dt>Obróbka</dt>
+                    <dd>{kawa.obrobka}</dd>
+                  </div>
+                  <div class="parametry-kawy__poz">
+                    <dt>Punktacja SCA</dt>
+                    <dd>{kawa.sca}</dd>
+                  </div>
+                  <div class="parametry-kawy__poz">
+                    <dt>Data palenia</dt>
+                    <dd>{kawa.wypal}</dd>
+                  </div>
+                </dl>
+              </div>
+              <div class="card-footer d-flex justify-content-between align-items-center gap-2">
+                <span class="fw-semibold">{kawa.cena}</span>
+                <a class="btn btn-primary" href={base + 'produkt.html'}>Zobacz kawę</a>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sekcja sekcja--szeroka">
+    <div class="container">
+      <div class="row align-items-end g-3 mb-5">
+        <div class="col-12 col-md-8">
+          <p class="etykieta">Dziennik palarni</p>
+          <h2 class="mb-0">Wiedza i notatki z cuppingów</h2>
+        </div>
+        <div class="col-12 col-md-4 text-md-end">
+          <a class="btn btn-outline-light" href={base + 'blog.html'}>
+            Przejdź do bloga&nbsp;<span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="row g-5">
+        <div class="col-12 col-lg-7">
+          <article class="card karta-wpis karta-wpis--glowny h-100">
+            <img
+              class="card-img-top"
+              src={base + 'img/' + wpisGlowny.zdjecie}
+              alt={wpisGlowny.alt}
+              loading="lazy"
+              width="1200"
+              height="800"
+            />
+            <div class="card-body d-flex flex-column">
+              <p class="etykieta">
+                {wpisGlowny.kategoria} · <time datetime={wpisGlowny.iso}>{wpisGlowny.data}</time>
+              </p>
+              <h3 class="h3 card-title">{wpisGlowny.tytul}</h3>
+              <p class="tekst-przygaszony flex-grow-1">{wpisGlowny.zajawka}</p>
+              <a class="stretched-link mt-2" href={base + 'single.html'}>
+                Czytaj dalej&nbsp;<span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="col-12 col-lg-4 offset-lg-1">
+          <div class="row g-5">
+            {wpisyPozostale.map((wpis) => (
+              <div class="col-12">
+                <article class="card karta-wpis">
+                  <img
+                    class="card-img-top"
+                    src={base + 'img/' + wpis.zdjecie}
+                    alt={wpis.alt}
+                    loading="lazy"
+                    width="1200"
+                    height="800"
+                  />
+                  <div class="card-body d-flex flex-column">
+                    <p class="etykieta">
+                      {wpis.kategoria} · <time datetime={wpis.iso}>{wpis.data}</time>
+                    </p>
+                    <h3 class="h5 card-title">{wpis.tytul}</h3>
+                    <p class="tekst-przygaszony mb-2">{wpis.zajawka}</p>
+                    <a class="stretched-link" href={base + 'single.html'}>
+                      Czytaj dalej&nbsp;<span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Droga naszej kawy: żarząca się oś postępu.
+       Cel liczony ze scrolla, a widoczna linia dogania go płynnie (wygładzanie
+       wykładnicze niezależne od liczby klatek). Czubek osi zapala kolejne etapy. */
+    (function () {
+      var kontener = document.querySelector('[data-droga-timeline]');
+      if (!kontener) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      var postep = kontener.querySelector('.droga__postep');
+      var etapy = Array.prototype.slice.call(kontener.querySelectorAll('.droga__etap'));
+      var wezly = etapy.map(function (el) { return el.querySelector('.droga__wezel'); });
+      if (!postep || !etapy.length || wezly.indexOf(null) !== -1) return;
+
+      kontener.classList.add('droga--ruch');
+
+      var KOTWICA = 0.6;      // linia czytania: 60% wysokości okna
+      var BEZWLADNOSC = 8;    // im mniej, tym łagodniej linia dogania scroll
+      var pomiar = null;
+      var obecny = 0;
+      var biezacy = -2;
+      var pierwszaKlatka = true;
+      var raf = 0;
+      var poprzedniCzas = 0;
+
+      function zmierz() {
+        var sy = window.scrollY;
+        var k = kontener.getBoundingClientRect();
+        var srodki = wezly.map(function (w) {
+          var r = w.getBoundingClientRect();
+          return r.top + r.height / 2 + sy;
+        });
+        var pierwszy = srodki[0];
+        var ostatni = srodki[srodki.length - 1];
+        var ogon = Math.round(Math.min(180, Math.max(72, k.bottom + sy - ostatni)));
+        pomiar = {
+          srodki: srodki,
+          pierwszy: pierwszy,
+          rozpietosc: Math.max(1, ostatni - pierwszy),
+          ogon: ogon,
+          calosc: ostatni - pierwszy + ogon
+        };
+        kontener.style.setProperty('--os-top', Math.round(pierwszy - (k.top + sy)) + 'px');
+        kontener.style.setProperty('--os-wys', Math.round(pomiar.calosc) + 'px');
+        kontener.style.setProperty('--os-ogon', ogon + 'px');
+        zaplanuj();
+      }
+
+      function rysuj() {
+        var p = Math.max(0, obecny);
+        var czubek = pomiar.rozpietosc * p;
+        var ogonWidoczny = pomiar.ogon * Math.min(1, p * 10);
+        var przesuniecie = -(pomiar.calosc - czubek - ogonWidoczny);
+        postep.style.transform = 'translate3d(0,' + przesuniecie.toFixed(1) + 'px,0)';
+
+        var idx = -1;
+        if (obecny >= 0) {
+          for (var i = 0; i < pomiar.srodki.length; i++) {
+            if (pomiar.srodki[i] <= pomiar.pierwszy + czubek + 4) idx = i;
+          }
+        }
+        if (idx !== biezacy) {
+          biezacy = idx;
+          etapy.forEach(function (el, j) {
+            el.classList.toggle('is-osiagniety', j <= idx);
+            el.classList.toggle('is-biezacy', j === idx);
+          });
+        }
+      }
+
+      function klatka(czas) {
+        raf = 0;
+        if (!pomiar) return;
+        var dt = poprzedniCzas ? Math.min(0.05, (czas - poprzedniCzas) / 1000) : 1 / 60;
+        poprzedniCzas = czas;
+
+        var kotwica = window.scrollY + window.innerHeight * KOTWICA;
+        var cel = (kotwica - pomiar.pierwszy) / pomiar.rozpietosc;
+        cel = Math.max(-0.02, Math.min(1, cel));
+
+        if (pierwszaKlatka) {
+          obecny = cel;
+          pierwszaKlatka = false;
+        } else {
+          var roznica = cel - obecny;
+          if (Math.abs(roznica) < 0.0005) {
+            obecny = cel;
+          } else {
+            obecny += roznica * (1 - Math.exp(-dt * BEZWLADNOSC));
+            raf = window.requestAnimationFrame(klatka);
+          }
+        }
+        if (!raf) poprzedniCzas = 0;
+        rysuj();
+      }
+
+      function zaplanuj() {
+        if (!raf) raf = window.requestAnimationFrame(klatka);
+      }
+
+      window.addEventListener('scroll', zaplanuj, { passive: true });
+      window.addEventListener('resize', zmierz, { passive: true });
+      window.addEventListener('load', zmierz);
+      if ('ResizeObserver' in window) new ResizeObserver(zmierz).observe(kontener);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(zmierz);
+      zmierz();
+    })();
+  </script>
 </Layout>

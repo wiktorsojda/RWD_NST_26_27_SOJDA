@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Slow Burn Roastery — Mobile (360px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <!-- 1. SMART-STICKY MOBILE HEADER -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-40 transition-colors duration-surface-enter bg-transparent border-b border-transparent">
+    <div class="w-full px-gutter-md h-[64px] flex items-center justify-between">
+      <a href="#hero" class="font-display text-headline-sm text-on-surface tracking-tight">
+        Slow Burn
+      </a>
+
+      <div class="flex items-center gap-gutter-xs">
+        <button
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Konto klienta"
+          class="relative inline-flex items-center justify-center w-[44px] h-[44px] border border-outline-subtle bg-surface/70 text-on-surface rounded-none"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        </button>
+
+        <button
+          id="cart-button"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Koszyk, 2 produkty"
+          class="relative inline-flex items-center justify-center w-[44px] h-[44px] border border-outline-subtle bg-surface/70 text-on-surface rounded-none"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+          <span
+            id="cart-badge"
+            data-component-id="badge-numeric"
+            data-component-type="badge"
+            data-component-variant="numeric"
+            aria-hidden="true"
+            class="absolute -top-[1px] -right-[1px] inline-flex items-center justify-center min-w-[20px] h-[20px] px-gutter-xs bg-primary text-on-primary rounded-none font-label text-label-sm tabular-nums"
+          >
+            <span data-design-text-token="label-sm">2</span>
+          </span>
+        </button>
+
+        <button
+          id="menu-open-btn"
+          data-component-id="button-icon"
+          data-component-type="button"
+          data-component-variant="icon"
+          type="button"
+          aria-label="Otwórz menu"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+          class="inline-flex items-center justify-center w-[44px] h-[44px] border border-outline-subtle bg-surface/70 text-on-surface rounded-none"
+        >
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- OFFCANVAS DRAWER FROM RIGHT -->
+  <div id="mobile-drawer" hidden class="fixed inset-0 z-50 flex justify-end bg-surface/80">
+    <nav class="w-[300px] max-w-full h-full bg-surface border-l border-outline-subtle p-gutter-lg flex flex-col justify-between" aria-label="Menu mobilne">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between pb-gutter-md border-b border-outline-subtle">
+          <span class="font-display text-headline-sm text-on-surface">Slow Burn</span>
+          <button id="menu-close-btn" type="button" aria-label="Zamknij menu" class="inline-flex items-center justify-center w-[44px] h-[44px] border border-outline-subtle text-on-surface rounded-none">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col divide-y divide-outline-subtle border-b border-outline-subtle">
+          <a href="#sklep" class="drawer-link py-gutter-md font-headline text-headline-sm text-on-surface">Sklep</a>
+          <a href="#o-nas" class="drawer-link py-gutter-md font-headline text-headline-sm text-on-surface">O nas</a>
+          <a href="#blog" class="drawer-link py-gutter-md font-headline text-headline-sm text-on-surface">Blog</a>
+          <a href="#kontakt" class="drawer-link py-gutter-md font-headline text-headline-sm text-on-surface">Kontakt</a>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-gutter-xs border-t border-outline-subtle pt-gutter-md text-body-md text-on-surface-muted">
+        <span>ul. Zabłocie 19, 30-701 Kraków</span>
+        <span class="tabular-nums">999-999-999</span>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <!-- 2. FULL-HEIGHT HERO (100vh) -->
+    <section id="hero" class="relative min-h-screen flex items-end border-b border-surface-container overflow-hidden">
+      <img
+        src="../../images/hero_espresso.jpg"
+        alt="Świeżo wypalone ziarna kawy specialty i filiżanka espresso"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-surface via-surface/80 to-surface/55"></div>
+
+      <div class="relative z-10 w-full px-gutter-md pb-section-sm pt-[120px] flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">
+          Kraków · Zabłocie 19
+        </span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">
+          Cierpliwość zamknięta w każdym ziarnie.
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+          Wypalamy krótkie, sezonowe serie kaw segmentu specialty. Bez pośpiechu, z szacunkiem dla terroir.
+        </p>
+        <div class="pt-gutter-xs">
+          <a
+            href="#sklep"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="inline-flex items-center justify-center w-full min-h-[48px] px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-none font-label text-label-lg uppercase tracking-widest"
+          >
+            <span data-design-text-token="label-lg">Zobacz ziarna</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION "O NAS" -->
+    <section id="o-nas" class="border-b border-surface-container bg-surface">
+      <!-- Top: Manifest + 4 Stat Blocks -->
+      <div class="px-gutter-md py-section-sm border-b border-surface-container flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">O nas · Manifest</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">
+            Powolny wypał to nie slogan. To metoda pracy.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+            Pracujemy wyłącznie z mikrolotami o punktacji 86+ SCA, wypalanymi na żeliwnym piecu bębnowym na krakowskim Zabłociu.
+          </p>
+        </div>
+
+        <img
+          src="../../images/roastery_craft.jpg"
+          alt="Żeliwny piec bębnowy w palarni Slow Burn Roastery"
+          class="w-full aspect-[4/3] object-cover border border-outline-subtle rounded-none"
+        />
+
+        <div class="grid grid-cols-2 border-t border-l border-outline-subtle">
+          <article class="bg-surface-container border-r border-b border-outline-subtle p-gutter-md flex flex-col gap-gutter-xs rounded-none">
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">12</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-widest">mikro-farm</span>
+          </article>
+          <article class="bg-surface border-r border-b border-outline-subtle p-gutter-md flex flex-col gap-gutter-xs rounded-none">
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">86+</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-widest">pkt SCA</span>
+          </article>
+          <article class="bg-surface border-r border-b border-outline-subtle p-gutter-md flex flex-col gap-gutter-xs rounded-none">
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">48h</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-widest">od wypału</span>
+          </article>
+          <article class="bg-surface-container border-r border-b border-outline-subtle p-gutter-md flex flex-col gap-gutter-xs rounded-none">
+            <span data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface tabular-nums">100%</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted uppercase tracking-widest">specialty</span>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bottom: Timeline "Droga naszej kawy" -->
+      <div class="px-gutter-md py-section-sm flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs border-b border-outline-subtle pb-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Proces palarni</span>
+          <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Droga naszej kawy</h2>
+        </div>
+
+        <div class="relative pl-8">
+          <div class="absolute left-3 top-0 bottom-0 w-px bg-primary" aria-hidden="true"></div>
+          <div class="absolute left-0 top-4 w-6 h-6 bg-surface border border-primary flex items-center justify-center" aria-hidden="true">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#C5805A" stroke-width="1.5">
+              <ellipse cx="12" cy="12" rx="7" ry="10" transform="rotate(-25 12 12)" />
+              <path d="M9.5 4.5C12.5 9 11.5 15 14.5 19.5" />
+            </svg>
+          </div>
+
+          <div class="flex flex-col border-t border-outline-subtle">
+            <div class="p-gutter-md border-b border-r border-l border-outline-subtle bg-surface-container">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-gutter-xs">01 Zbiór i selekcja</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Ręczny zbiór dojrzałych owoców na wysokości 1800–2200 m n.p.m.</p>
+            </div>
+            <div class="p-gutter-md border-b border-r border-l border-outline-subtle bg-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-gutter-xs">02 Obróbka i suszenie</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Kontrolowana fermentacja i powolne suszenie na stołach afrykańskich.</p>
+            </div>
+            <div class="p-gutter-md border-b border-r border-l border-outline-subtle bg-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-gutter-xs">03 Transport i odpoczynek</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Worki GrainPro i aklimatyzacja zielonego ziarna w Krakowie.</p>
+            </div>
+            <div class="p-gutter-md border-b border-r border-l border-outline-subtle bg-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-gutter-xs">04 Małoseryjny wypał</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Partie po 12 kg z precyzyjnym profilem temperaturowym.</p>
+            </div>
+            <div class="p-gutter-md border-b border-r border-l border-outline-subtle bg-surface">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface mb-gutter-xs">05 Kontrola i paczkowanie</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Ślepy cupping i wysyłka w 48h od zakończenia chłodzenia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. OFFER SECTION (STACKED 50/50) -->
+    <section id="oferta" class="border-b border-surface-container bg-surface-container">
+      <img
+        src="../../images/offer_b2b.jpg"
+        alt="Minimalistyczny bar kawowy z ekspresem i zaparzaczami"
+        class="w-full aspect-[4/3] object-cover border-b border-outline-subtle"
+      />
+      <div class="px-gutter-md py-section-sm flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Subskrypcja &amp; B2B</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface text-balance">
+          Stałe dostawy dla domu, kawiarni i biura.
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted text-pretty">
+          Elastyczne plany subskrypcyjne, indywidualne profile wypału oraz szkolenia baristyczne w całej Polsce.
+        </p>
+        <a
+          href="#kontakt"
+          data-component-id="button-primary"
+          data-component-type="button"
+          data-component-variant="primary"
+          class="inline-flex items-center justify-center w-full min-h-[48px] px-gutter-lg py-gutter-md bg-primary text-on-primary rounded-none font-label text-label-lg uppercase tracking-widest"
+        >
+          <span data-design-text-token="label-lg">Poznaj ofertę B2B</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 5. FEATURED SINGLE ORIGIN BEANS (1 COLUMN) -->
+    <section id="sklep" class="border-b border-surface-container bg-surface px-gutter-md py-section-sm">
+      <div class="mb-gutter-lg flex flex-col gap-gutter-xs border-b border-outline-subtle pb-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Sklep · Aktualny wypał</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Wybrane ziarna Single Origin</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-lg">
+        <!-- Bean 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-subtle rounded-none flex flex-col">
+          <div class="aspect-square w-full overflow-hidden border-b border-outline-subtle bg-surface-container">
+            <img src="../../images/bean_ethiopia.jpg" alt="Etiopia Yirgacheffe Worka" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Etiopia · Washed · Przelew</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Yirgacheffe Worka</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Bergamotka · Jaśmin · Biała brzoskwinia</p>
+            <footer class="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">68 zł</span>
+              <button type="button" class="add-to-cart inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-none font-label text-label-lg uppercase tracking-widest">
+                <span data-design-text-token="label-lg">Do koszyka</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Bean 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-subtle rounded-none flex flex-col">
+          <div class="aspect-square w-full overflow-hidden border-b border-outline-subtle bg-surface-container">
+            <img src="../../images/bean_colombia.jpg" alt="Kolumbia Huila El Paraíso" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Kolumbia · Natural · Espresso</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Huila El Paraíso</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Ciemna śliwka · Kakao · Palony karmel</p>
+            <footer class="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">74 zł</span>
+              <button type="button" class="add-to-cart inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-none font-label text-label-lg uppercase tracking-widest">
+                <span data-design-text-token="label-lg">Do koszyka</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+
+        <!-- Bean 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline-subtle rounded-none flex flex-col">
+          <div class="aspect-square w-full overflow-hidden border-b border-outline-subtle bg-surface-container">
+            <img src="../../images/bean_guatemala.jpg" alt="Gwatemala Huehuetenango Finca" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-md">
+            <header class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Gwatemala · Honey · Omni</span>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Huehuetenango Finca</h3>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Pieczone jabłko · Orzech laskowy · Miód</p>
+            <footer class="pt-gutter-md border-t border-outline-subtle flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface tabular-nums">64 zł</span>
+              <button type="button" class="add-to-cart inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm bg-primary text-on-primary rounded-none font-label text-label-lg uppercase tracking-widest">
+                <span data-design-text-token="label-lg">Do koszyka</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. BLOG PREVIEW SECTION (1 COLUMN) -->
+    <section id="blog" class="border-b border-surface-container bg-surface px-gutter-md py-section-sm">
+      <div class="mb-gutter-lg flex flex-col gap-gutter-xs border-b border-outline-subtle pb-gutter-md">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Dziennik palarni</span>
+        <h2 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Wiedza i notatki z cuppingów</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-gutter-lg">
+        <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-subtle rounded-none flex flex-col">
+          <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+            <img src="../../images/blog_water.jpg" alt="Parzenie kawy metodą przelewową V60" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface border border-outline-subtle font-label text-label-sm text-on-surface uppercase tracking-widest">Parzenie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">12.12.2026</span>
+            </header>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Woda ma znaczenie: mineralizacja pod V60</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Dlaczego twardość węglanowa decyduje o kwasowości i słodyczy naparu.</p>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase tracking-widest pt-gutter-sm border-t border-outline-subtle">Czytaj dalej →</span>
+          </div>
+        </a>
+
+        <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-subtle rounded-none flex flex-col">
+          <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+            <img src="../../images/blog_roast.jpg" alt="Łyżka kontrolna z ziarnami kawy podczas wypału" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface border border-outline-subtle font-label text-label-sm text-on-surface uppercase tracking-widest">Palarnia</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">04.12.2026</span>
+            </header>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Pierwszy crack i rozwój ziarna po nim</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Jak sekundy po pierwszym pęknięciu ziarna definiują balans espresso.</p>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase tracking-widest pt-gutter-sm border-t border-outline-subtle">Czytaj dalej →</span>
+          </div>
+        </a>
+
+        <a href="#blog" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container border border-outline-subtle rounded-none flex flex-col">
+          <div class="aspect-video w-full overflow-hidden border-b border-outline-subtle bg-surface">
+            <img src="../../images/blog_harvest.jpg" alt="Suszenie kawy na stołach afrykańskich" class="w-full h-full object-cover" />
+          </div>
+          <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+            <header class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="px-gutter-sm py-gutter-xs bg-surface border border-outline-subtle font-label text-label-sm text-on-surface uppercase tracking-widest">Pochodzenie</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-muted tabular-nums">21.11.2026</span>
+            </header>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Zbiory w Gedeo: raport z sezonu 2026</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Relacja z naszej wizyty w stacjach mycia na południu Etiopii.</p>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface uppercase tracking-widest pt-gutter-sm border-t border-outline-subtle">Czytaj dalej →</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="mt-gutter-lg">
+        <a
+          href="#blog"
+          data-component-id="button-secondary"
+          data-component-type="button"
+          data-component-variant="secondary"
+          class="inline-flex items-center justify-center w-full min-h-[48px] px-gutter-lg py-gutter-md bg-transparent border border-outline text-on-surface rounded-none font-label text-label-lg uppercase tracking-widest"
+        >
+          <span data-design-text-token="label-lg">Przejdź do bloga</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. MINIMALIST ARCHITECTURAL FOOTER -->
+  <footer id="kontakt" class="bg-surface px-gutter-md py-section-sm">
+    <div class="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-outline-subtle">
+      <div class="flex flex-col gap-gutter-sm">
+        <span data-design-text-token="headline-lg-mobile" class="font-display text-headline-lg-mobile text-on-surface">Slow Burn Roastery</span>
+        <div class="flex flex-col gap-gutter-xs text-body-md text-on-surface-muted">
+          <span>ul. Zabłocie 19, 30-701 Kraków</span>
+          <span class="tabular-nums">999-999-999</span>
+          <a href="mailto:kontakt@slowburnroastery.pl" class="text-on-surface">kontakt@slowburnroastery.pl</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Sklep</span>
+          <a href="#sklep" class="font-body text-body-md text-on-surface-muted">Single Origin</a>
+          <a href="#oferta" class="font-body text-body-md text-on-surface-muted">Subskrypcja</a>
+          <a href="#oferta" class="font-body text-body-md text-on-surface-muted">Oferta B2B</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-tint uppercase tracking-widest">Palarnia</span>
+          <a href="#o-nas" class="font-body text-body-md text-on-surface-muted">O nas</a>
+          <a href="#blog" class="font-body text-body-md text-on-surface-muted">Blog</a>
+          <a href="#kontakt" class="font-body text-body-md text-on-surface-muted">Regulamin</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="pt-gutter-md flex items-center justify-between text-label-sm text-on-surface-muted">
+      <span>© 2026 Slow Burn Roastery</span>
+      <span class="uppercase tracking-widest">Kraków</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      function updateHeader() {
+        if (window.scrollY > 40) {
+          header.classList.remove('bg-transparent', 'border-transparent');
+          header.classList.add('bg-surface', 'border-surface-container');
+        } else {
+          header.classList.add('bg-transparent', 'border-transparent');
+          header.classList.remove('bg-surface', 'border-surface-container');
+        }
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      var drawer = document.getElementById('mobile-drawer');
+      var openBtn = document.getElementById('menu-open-btn');
+      var closeBtn = document.getElementById('menu-close-btn');
+      function toggleDrawer(show) {
+        drawer.hidden = !show;
+        openBtn.setAttribute('aria-expanded', String(show));
+      }
+      openBtn.addEventListener('click', function () { toggleDrawer(true); });
+      closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+      document.querySelectorAll('.drawer-link').forEach(function (link) {
+        link.addEventListener('click', function () { toggleDrawer(false); });
+      });
+
+      var cartCount = 2;
+      var cartBadge = document.getElementById('cart-badge');
+      var cartBtn = document.getElementById('cart-button');
+      document.querySelectorAll('.add-to-cart').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          cartCount += 1;
+          cartBadge.querySelector('span').textContent = String(cartCount);
+          cartBtn.setAttribute('aria-label', 'Koszyk, ' + cartCount + ' produkty');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

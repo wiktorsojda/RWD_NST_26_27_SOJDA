@@ -1,12 +1,51 @@
 ---
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
+  <div class="container-fluid px-3 px-lg-5">
+    <p class="site-footer__logo">Slow Burn Roastery</p>
+  </div>
+
   <div class="container">
-    <div class="row">
-      <div class="col-12">
-        <p class="mb-0">© {year} Palarnia. Projekt RWD NST.</p>
+    <div class="row g-4">
+      <div class="col-12 col-lg-5">
+        <p class="etykieta">Palarnia · Kraków</p>
+        <p class="tekst-przygaszony mb-1">ul. Zabłocie 19, 30-701 Kraków</p>
+        <p class="tekst-przygaszony mb-1">tel. 999-999-999</p>
+        <p class="mb-0">
+          <a href="mailto:kontakt@slowburnroastery.pl">kontakt@slowburnroastery.pl</a>
+        </p>
       </div>
+
+      <div class="col-6 col-lg-2">
+        <p class="etykieta">Sklep</p>
+        <ul class="list-unstyled mb-0">
+          <li><a href={base + 'sklep.html'}>Sklep</a></li>
+          <li><a href={base + 'koszyk.html'}>Koszyk</a></li>
+          <li><a href={base + 'konto.html'}>Moje konto</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <p class="etykieta">Palarnia</p>
+        <ul class="list-unstyled mb-0">
+          <li><a href={base + 'blog.html'}>Blog</a></li>
+          <li><a href={base + 'kontakt.html'}>Kontakt</a></li>
+        </ul>
+      </div>
+
+      <div class="col-12 col-lg-3">
+        <p class="etykieta">Informacje</p>
+        <ul class="list-unstyled mb-0">
+          <li><a href={base + 'polityka-prywatnosci.html'}>Polityka prywatności</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__dol d-flex flex-wrap justify-content-between gap-2 small tekst-przygaszony">
+      <span>© {year} Slow Burn Roastery · Kraków</span>
+      <span>100% Specialty Coffee</span>
     </div>
   </div>
 </footer>

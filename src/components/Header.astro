@@ -6,20 +6,50 @@ const menu = [
   { href: 'blog.html', label: 'Blog' },
   { href: 'kontakt.html', label: 'Kontakt' },
 ];
+const sciezka = Astro.url.pathname.replace(/index\.html$/, '');
+const aktywny = (href: string) => (sciezka === base + href ? 'page' : undefined);
 ---
-<header>
-  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
-    <div class="container">
-      <a class="navbar-brand" href={base}>Palarnia</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Pokaż menu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="menu">
-        <ul class="navbar-nav ms-auto">
-          {menu.map((item) => (
-            <li class="nav-item"><a class="nav-link" href={base + item.href}>{item.label}</a></li>
-          ))}
-        </ul>
+<header class="naglowek">
+  <nav class="navbar navbar-expand-lg p-0" aria-label="Menu główne">
+    <div class="container-fluid px-0">
+      <div class="row g-0 w-100 align-items-stretch">
+        <div class="col-12 col-lg-5 strefa-lewa naglowek__marka">
+          <a class="navbar-brand" href={base}>
+            <img
+              class="naglowek__logo"
+              src={base + 'img/logo.png'}
+              alt="Logo Slow Burn Roastery"
+              width="122"
+              height="160"
+            />
+            Slow Burn Roastery
+          </a>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Pokaż menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+        <div class="col-12 col-lg-7 strefa-prawa">
+          <div class="collapse navbar-collapse naglowek__kolumny" id="menu">
+            <ul class="navbar-nav naglowek__menu">
+              {menu.map((item, i) => (
+                <li class="nav-item">
+                  <a class="nav-link" href={base + item.href} aria-current={aktywny(item.href)}>
+                    <span class="naglowek__nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+              <li class="nav-item naglowek__ikony">
+                <a class="nav-link naglowek__ikona" href={base + 'konto.html'} aria-label="Konto">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+                </a>
+                <a class="nav-link naglowek__ikona" href={base + 'koszyk.html'} aria-label="Koszyk">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </nav>
