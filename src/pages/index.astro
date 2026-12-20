@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Store',
+  name: 'Palarnia',
+  url: 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/',
+};
+---
+<Layout
+  title="Palarnia kawy | Strona główna"
+  description="Palarnia kawy speciality. Strona w budowie."
+  jsonLd={jsonLd}
+>
+  <section class="py-5">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 col-lg-8">
+          <h1>Palarnia kawy</h1>
+          <p class="lead">Strona w budowie.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

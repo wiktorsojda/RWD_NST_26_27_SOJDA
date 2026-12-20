@@ -1,0 +1,55 @@
+/* =========================================================
+   1. Marka: kolory i kroje (TYLKO tutaj, reszta przez var())
+   ========================================================= */
+:root {
+  --kolor-wiodacy: #2B1D16;
+  --kolor-pomocniczy: #F3EDE4;
+  --kolor-cta: #A4471E;
+  --kolor-tekst: #1E1A17;
+
+  --font-naglowki: "Space Grotesk", system-ui, sans-serif;
+  --font-tekst: "Inter", system-ui, sans-serif;
+
+  --bs-primary: var(--kolor-wiodacy);
+  --bs-primary-rgb: 43, 29, 22;
+  --bs-body-color: var(--kolor-tekst);
+  --bs-body-font-family: var(--font-tekst);
+}
+
+/* =========================================================
+   2. Typografia
+   ========================================================= */
+body { font-family: var(--font-tekst); color: var(--kolor-tekst); }
+h1, h2, h3, h4, h5, h6, .navbar-brand { font-family: var(--font-naglowki); }
+
+/* =========================================================
+   3. Obszar dotyku 44 x 44 px (K7) – nie usuwać
+   ========================================================= */
+.btn,
+.nav-link,
+.navbar-toggler,
+.page-link {
+  min-height: 44px;
+  min-width: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.nav-link { justify-content: flex-start; }
+
+/* =========================================================
+   4. Własne komponenty
+   ========================================================= */
+.btn-primary {
+  --bs-btn-bg: var(--kolor-cta);
+  --bs-btn-border-color: var(--kolor-cta);
+  --bs-btn-hover-bg: var(--kolor-wiodacy);
+  --bs-btn-hover-border-color: var(--kolor-wiodacy);
+  border-radius: 0;
+}
+
+.site-footer {
+  background: var(--kolor-wiodacy);
+  color: var(--kolor-pomocniczy);
+  padding: 2rem 0;
+}
