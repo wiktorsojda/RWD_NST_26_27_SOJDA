@@ -144,11 +144,59 @@ img {
   display: block;
 }
 .navbar-toggler {
+  padding: 0;
   border: 1px solid var(--linia-jasna);
   border-radius: 0;
+  color: var(--kolor-tekst);
 }
 .navbar-toggler:focus {
   box-shadow: 0 0 0 2px var(--kolor-cta);
+}
+.navbar-toggler[aria-expanded="true"] {
+  border-color: var(--kolor-cta);
+}
+.burger {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 20px;
+}
+.burger__linia {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 1.5px;
+  margin-top: -.75px;
+  margin-left: -9px;
+  background: currentColor;
+  transform-origin: center;
+}
+.burger__linia:nth-child(1) {
+  transform: translateY(-6px);
+}
+.burger__linia:nth-child(2) {
+  transform: translateY(0);
+}
+.burger__linia:nth-child(3) {
+  transform: translateY(6px);
+}
+.navbar-toggler[aria-expanded="true"] .burger__linia:nth-child(1) {
+  transform: translate(-4.5px, 0) rotate(-48deg) scaleX(.75);
+}
+.navbar-toggler[aria-expanded="true"] .burger__linia:nth-child(2) {
+  transform: translate(4.5px, 0) rotate(48deg) scaleX(.75);
+}
+.navbar-toggler[aria-expanded="true"] .burger__linia:nth-child(3) {
+  transform: translateY(5px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .navbar-toggler {
+    transition: border-color .25s ease;
+  }
+  .burger__linia {
+    transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+  }
 }
 .naglowek__menu {
   border-top: 1px solid var(--linia-jasna);
@@ -2828,398 +2876,6 @@ img {
 }
 
 /* =========================================================
-   9. Produkt (produkt.html) – karta kawy i buy-box
-   ========================================================= */
-
-.produkt-sciezka {
-  padding-block: .75rem;
-  border-bottom: 1px solid var(--kolor-pomocniczy);
-}
-
-.produkt-glowna {
-  padding-block: 2rem 3.5rem;
-  border-bottom: 1px solid var(--kolor-pomocniczy);
-}
-
-/* Galeria produktu: ostre 4/5 + 3 miniatury */
-.produkt-galeria__kadr {
-  position: relative;
-  border: 1px solid var(--kolor-pomocniczy);
-  overflow: hidden;
-}
-.produkt-galeria__zdjecie {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-}
-.produkt-miniatury {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
-  margin-top: .75rem;
-}
-.produkt-miniatura {
-  display: flex;
-  flex-direction: column;
-  min-height: 44px;
-  padding: 0;
-  background: transparent;
-  border: 1px solid var(--kolor-pomocniczy);
-  border-radius: 0;
-  color: var(--kolor-tekst);
-  text-align: left;
-  opacity: .72;
-  transition: border-color .2s ease, opacity .2s ease;
-}
-.produkt-miniatura:hover,
-.produkt-miniatura:focus-visible {
-  opacity: 1;
-  border-color: var(--linia-jasna);
-}
-.produkt-miniatura[aria-pressed="true"] {
-  opacity: 1;
-  border-color: var(--kolor-tekst);
-}
-.produkt-miniatura__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-}
-.produkt-miniatura__podpis {
-  display: block;
-  padding: .45rem .6rem;
-  font-family: var(--font-tekst);
-  font-size: .6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-}
-
-/* Buy-box */
-.produkt-buybox__tytul {
-  margin: 0 0 .65rem;
-  font-size: clamp(2rem, 4.2vw, 3.15rem);
-  line-height: 1.04;
-  letter-spacing: -.02em;
-}
-.produkt-buybox__nuty {
-  margin: 0 0 1.75rem;
-  font-size: 1rem;
-  line-height: 1.5;
-  opacity: .88;
-}
-
-/* Siatka parametrów 2x2 z cienkimi liniami 1px */
-.produkt-spec {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0 0 2rem;
-  border-top: 1px solid var(--linia-jasna);
-  border-left: 1px solid var(--linia-jasna);
-}
-.produkt-spec__poz {
-  padding: .85rem 1rem;
-  border-right: 1px solid var(--linia-jasna);
-  border-bottom: 1px solid var(--linia-jasna);
-}
-.produkt-spec__poz dt {
-  font-family: var(--font-tekst);
-  font-size: .6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  opacity: .72;
-}
-.produkt-spec__poz dd {
-  margin: .25rem 0 0;
-  font-size: .9375rem;
-  font-weight: 600;
-}
-
-/* Konfigurator: ostre przyciski bez <select> */
-.produkt-konfig {
-  margin-bottom: 1.5rem;
-}
-.produkt-konfig__etykieta {
-  margin: 0 0 .55rem;
-  font-family: var(--font-tekst);
-  font-size: .6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .16em;
-  opacity: .8;
-}
-.produkt-opcje {
-  display: grid;
-  gap: .5rem;
-}
-.produkt-opcje--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.produkt-opcje--4 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.produkt-opcja {
-  min-width: 44px;
-  min-height: 44px;
-  padding: .6rem .75rem;
-  background: transparent;
-  border: 1px solid var(--linia-jasna);
-  border-radius: 0;
-  color: var(--kolor-tekst);
-  font-family: var(--font-tekst);
-  font-size: .75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .1em;
-  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
-}
-.produkt-opcja:hover,
-.produkt-opcja:focus-visible {
-  border-color: var(--kolor-tekst);
-}
-.produkt-opcja[aria-pressed="true"] {
-  background: var(--kolor-tekst);
-  border-color: var(--kolor-tekst);
-  color: var(--kolor-wiodacy);
-}
-
-/* Cena + przycisk CTA + trust-bar */
-.produkt-akcja {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 1rem;
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--kolor-pomocniczy);
-}
-.produkt-akcja__cena {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 7.5rem;
-}
-.produkt-akcja__kwota {
-  font-family: var(--font-naglowki);
-  font-size: clamp(1.85rem, 3vw, 2.35rem);
-  font-weight: 700;
-  line-height: 1;
-}
-.produkt-akcja__wariant {
-  margin-top: .35rem;
-  font-family: var(--font-tekst);
-  font-size: .6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  opacity: .75;
-}
-.produkt-akcja__cta {
-  flex: 1 1 13rem;
-  min-height: 54px;
-}
-.produkt-trust {
-  margin-top: 1.15rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--kolor-pomocniczy);
-  font-size: .8125rem;
-  line-height: 1.55;
-  opacity: .8;
-}
-
-/* Sekcja: W filiżance (opis sensoryczny + 3 paski 2px) */
-.produkt-sensoryka {
-  padding-block: 3.5rem 4rem;
-  border-bottom: 1px solid var(--kolor-pomocniczy);
-}
-.produkt-sekcja-tytul {
-  margin: 0 0 1.25rem;
-  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
-  line-height: 1.08;
-}
-.produkt-opis {
-  margin: 0 0 1.15rem;
-  max-width: 58ch;
-  font-size: 1rem;
-  line-height: 1.7;
-  opacity: .88;
-}
-.skala {
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-}
-.skala__naglowek {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: .35rem 1rem;
-  margin-bottom: .65rem;
-}
-.skala__naglowek dt {
-  font-family: var(--font-tekst);
-  font-size: .75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-}
-.skala__naglowek dd {
-  margin: 0;
-  font-size: .875rem;
-  opacity: .82;
-}
-.skala__tor {
-  width: 100%;
-  height: 2px;
-  background: var(--linia-jasna);
-}
-.skala__wypelnienie {
-  display: block;
-  height: 100%;
-  background: var(--kolor-tekst);
-}
-.skala__wypelnienie--kwasowosc {
-  width: 90%;
-}
-.skala__wypelnienie--slodycz {
-  width: 80%;
-}
-.skala__wypelnienie--body {
-  width: 40%;
-}
-
-/* Kremowy boks: Jak parzymy w palarni + pas subskrypcji */
-.produkt-przepis-sekcja {
-  padding-block: 3.5rem 4rem;
-  border-bottom: 1px solid var(--kolor-pomocniczy);
-}
-.produkt-przepis {
-  background: var(--kolor-tekst);
-  color: var(--kolor-wiodacy);
-  --bs-card-color: var(--kolor-wiodacy);
-  --bs-heading-color: var(--kolor-wiodacy);
-}
-.produkt-przepis__cialo {
-  padding: 2rem 1.5rem;
-}
-.produkt-przepis__etykieta {
-  color: var(--kolor-wiodacy);
-  opacity: .85;
-  border-left-color: var(--kolor-cta);
-}
-.produkt-przepis__tytul {
-  margin: 0 0 1rem;
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.08;
-}
-.produkt-przepis__wskazowka {
-  font-size: .9375rem;
-  line-height: 1.65;
-  opacity: .86;
-}
-.produkt-przepis__siatka {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
-  border-left: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
-}
-.produkt-przepis__poz {
-  padding: 1.15rem 1rem;
-  border-right: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
-}
-.produkt-przepis__poz dt {
-  font-family: var(--font-tekst);
-  font-size: .6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .14em;
-  opacity: .75;
-}
-.produkt-przepis__poz dd {
-  margin: .4rem 0 0;
-  font-family: var(--font-naglowki);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 700;
-  line-height: 1;
-}
-
-/* Subtelny pas subskrypcji w #2E211B z ramką 1px */
-.produkt-subskrypcja {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-  margin-top: 2rem;
-  padding: 1.5rem 1.75rem;
-  background: var(--kolor-pomocniczy);
-  border: 1px solid var(--linia-jasna);
-}
-.produkt-subskrypcja__etykieta {
-  font-family: var(--font-tekst);
-  font-size: .6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .16em;
-  opacity: .8;
-}
-.produkt-subskrypcja__tekst {
-  font-size: .9375rem;
-  line-height: 1.55;
-  opacity: .92;
-}
-
-/* Inne ziarna z palarni */
-.produkt-powiazane {
-  padding-block: 3.5rem 5rem;
-}
-
-@media (min-width: 576px) {
-  .produkt-opcje--4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 992px) {
-  .produkt-glowna {
-    padding-block: 3rem 5rem;
-  }
-  .row > .produkt-kol-lewa {
-    width: 55%;
-  }
-  .row > .produkt-kol-prawa {
-    width: 45%;
-    padding-left: 2.5rem;
-  }
-  .produkt-buybox {
-    position: sticky;
-    top: 7rem;
-  }
-  .produkt-sensoryka {
-    padding-block: 5rem 5.5rem;
-  }
-  .produkt-przepis-sekcja {
-    padding-block: 5rem 5.5rem;
-  }
-  .produkt-przepis__cialo {
-    padding: 3rem;
-  }
-  .produkt-przepis__poz {
-    padding: 1.5rem 1.35rem;
-  }
-  .produkt-powiazane {
-    padding-block: 5rem 6rem;
-  }
-}
-
-/* =========================================================
    8. Subtelne animacje wejść (tylko transform + opacity, bez zmian układu – K9)
    ========================================================= */
 @media (prefers-reduced-motion: no-preference) {
@@ -3301,60 +2957,258 @@ img {
   border-bottom: 1px solid var(--kolor-pomocniczy);
 }
 
-/* Galeria produktu: ostre 4/5 + 3 miniatury */
-.produkt-galeria__kadr {
+/* Asymetryczna galeria bento (insp. Kavunero, w ostrej estetyce Slow Burn) */
+.produkt-bento {
+  display: flex;
+  flex-direction: column;
+  gap: .35rem;
+}
+.produkt-bento__gora {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: .35rem;
+}
+.produkt-bento__scena {
   position: relative;
+  display: flex;
+  flex-direction: column;
   border: 1px solid var(--kolor-pomocniczy);
+  background: var(--kolor-pomocniczy);
   overflow: hidden;
 }
-.produkt-galeria__zdjecie {
+.produkt-bento__otworz {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+.produkt-bento__zdjecie {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
-.produkt-miniatury {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .75rem;
-  margin-top: .75rem;
+.produkt-bento__sterowanie {
+  position: absolute;
+  right: .65rem;
+  bottom: .65rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--linia-jasna);
+  background: color-mix(in srgb, var(--kolor-wiodacy) 90%, transparent);
 }
-.produkt-miniatura {
-  display: flex;
-  flex-direction: column;
+.produkt-bento__strzalka {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   padding: 0;
   background: transparent;
-  border: 1px solid var(--kolor-pomocniczy);
+  border: 0;
   border-radius: 0;
   color: var(--kolor-tekst);
-  text-align: left;
-  opacity: .72;
-  transition: border-color .2s ease, opacity .2s ease;
+  font-size: .9375rem;
+  transition: background-color .2s ease, color .2s ease;
 }
-.produkt-miniatura:hover,
-.produkt-miniatura:focus-visible {
-  opacity: 1;
-  border-color: var(--linia-jasna);
+.produkt-bento__strzalka + .produkt-bento__strzalka {
+  border-left: 1px solid var(--linia-jasna);
 }
-.produkt-miniatura[aria-pressed="true"] {
-  opacity: 1;
-  border-color: var(--kolor-tekst);
+.produkt-bento__strzalka svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
-.produkt-miniatura__img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
+.produkt-bento__strzalka:hover,
+.produkt-bento__strzalka:focus-visible {
+  background: var(--kolor-cta);
+  color: var(--kolor-tekst);
 }
-.produkt-miniatura__podpis {
-  display: block;
-  padding: .45rem .6rem;
+.produkt-bento__licznik {
+  padding-inline: .6rem;
   font-family: var(--font-tekst);
   font-size: .6875rem;
   font-weight: 700;
-  text-transform: uppercase;
   letter-spacing: .12em;
+  border-left: 1px solid var(--linia-jasna);
+  border-right: 1px solid var(--linia-jasna);
+  line-height: 44px;
+  white-space: nowrap;
+}
+
+.produkt-bento__prawa {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+.produkt-bento__dol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .35rem;
+}
+.produkt-bento__kafel {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 0;
+  background: var(--kolor-pomocniczy);
+  border: 1px solid var(--kolor-pomocniczy);
+  border-radius: 0;
+  color: var(--kolor-tekst);
+  overflow: hidden;
+  transition: border-color .2s ease;
+}
+.produkt-bento__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  opacity: .76;
+}
+.produkt-bento__kafel:hover,
+.produkt-bento__kafel:focus-visible {
+  border-color: var(--linia-jasna);
+}
+.produkt-bento__kafel:hover .produkt-bento__img,
+.produkt-bento__kafel:focus-visible .produkt-bento__img {
+  opacity: 1;
+}
+.produkt-bento__kafel[aria-pressed="true"] {
+  border-color: var(--kolor-tekst);
+}
+.produkt-bento__kafel[aria-pressed="true"] .produkt-bento__img {
+  opacity: 1;
+}
+.produkt-bento__kafel[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--kolor-cta);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Lightbox powiększenia zdjęcia */
+.produkt-lightbox {
+  width: min(94vw, 68rem);
+  max-width: 100%;
+  max-height: 94vh;
+  margin: auto;
+  padding: 0;
+  background: var(--kolor-wiodacy);
+  color: var(--kolor-tekst);
+  border: 1px solid var(--linia-jasna);
+  border-radius: 0;
+  overflow: hidden;
+}
+.produkt-lightbox::backdrop {
+  background: color-mix(in srgb, var(--kolor-wiodacy) 92%, transparent);
+}
+.produkt-lightbox__rama {
+  display: flex;
+  flex-direction: column;
+}
+.produkt-lightbox__gora {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 1rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-lightbox__licznik {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.produkt-lightbox__scena {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: var(--kolor-wiodacy);
+}
+.produkt-lightbox__img {
+  display: block;
+  max-width: 100%;
+  max-height: 72vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+.produkt-lightbox__dol {
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-lightbox__przycisk {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--kolor-pomocniczy);
+  border-radius: 0;
+  color: var(--kolor-tekst);
+  font-size: 1rem;
+  transition: background-color .2s ease;
+}
+.produkt-lightbox__przycisk:hover,
+.produkt-lightbox__przycisk:focus-visible {
+  background: var(--kolor-cta);
+  color: var(--kolor-tekst);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .produkt-bento__img {
+    transition: transform .5s ease, opacity .25s ease;
+  }
+  .produkt-bento__kafel:hover .produkt-bento__img {
+    transform: scale(1.04);
+  }
+}
+
+@media (min-width: 576px) {
+  .produkt-bento__gora {
+    grid-template-columns: 1.32fr 1fr;
+    align-items: stretch;
+  }
+  .produkt-bento__scena {
+    height: 100%;
+  }
+  .produkt-bento__zdjecie {
+    height: 100%;
+    aspect-ratio: auto;
+    min-height: 22rem;
+  }
+  .produkt-bento__prawa {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .produkt-bento__kafel--szeroki {
+    grid-column: 1 / -1;
+  }
+  .produkt-bento__kafel--szeroki .produkt-bento__img {
+    aspect-ratio: 4 / 3;
+  }
+  .produkt-bento__kafel--kwadrat .produkt-bento__img {
+    aspect-ratio: 1 / 1;
+  }
 }
 
 /* Buy-box */

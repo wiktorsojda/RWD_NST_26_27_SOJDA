@@ -24,8 +24,12 @@ const aktywny = (href: string) => (sciezka === base + href ? 'page' : undefined)
             />
             Slow Burn Roastery
           </a>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Pokaż menu">
-            <span class="navbar-toggler-icon"></span>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Przełącz menu">
+            <span class="burger" aria-hidden="true">
+              <span class="burger__linia"></span>
+              <span class="burger__linia"></span>
+              <span class="burger__linia"></span>
+            </span>
           </button>
         </div>
         <div class="col-12 col-lg-7 strefa-prawa">

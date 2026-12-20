@@ -12,21 +12,52 @@ const powiazane = KAWY.slice(0, 3);
 
 const galeria = [
   {
+    nr: '01',
     plik: kawa.zdjecie,
     etykieta: 'Paczka',
+    podpis: 'Paczka 250 g · Yirgacheffe Worka Sakaro',
     alt: kawa.alt,
   },
   {
+    nr: '02',
     plik: 'droga-4-wypal.jpg',
-    etykieta: 'Ziarna',
+    etykieta: 'Wypał',
+    podpis: 'Jasny wypał z bębna palarki',
     alt: 'Jasno wypalone ziarna kawy Yirgacheffe Worka Sakaro wysypywane z bębna palarki',
   },
   {
+    nr: '03',
     plik: 'blog-woda.jpg',
     etykieta: 'Napar',
+    podpis: 'Przelew w Hario V60 · 93°C',
     alt: 'Przelewowy napar z kawy Yirgacheffe Worka Sakaro parzony w dripperze V60',
   },
+  {
+    nr: '04',
+    plik: 'droga-1-zbior.jpg',
+    etykieta: 'Zbiór',
+    podpis: 'Ręczny zbiór · Gedeb 2100 m n.p.m.',
+    alt: 'Dojrzałe owoce kawowca z wysokogórskiego zbioru w Etiopii',
+  },
+  {
+    nr: '05',
+    plik: 'droga-2-obrobka.jpg',
+    etykieta: 'Obróbka',
+    podpis: 'Stacja myjąca · obróbka Washed',
+    alt: 'Suszenie ziaren na afrykańskich łóżkach po obróbce mytej',
+  },
+  {
+    nr: '06',
+    plik: 'droga-5-kontrola.jpg',
+    etykieta: 'Cupping',
+    podpis: 'Ocena jakości · 88.5 pkt SCA',
+    alt: 'Cupping kontrolny w palarni Slow Burn Roastery przed wysyłką partii',
+  },
 ];
+
+const kafelPrawyGorny = galeria[1];
+const kaflePraweDolne = [galeria[2], galeria[3]];
+const kafleDolne = [galeria[0], galeria[4], galeria[5]];
 
 const mielenia = [
   { id: 'ziarnista', nazwa: 'Ziarnista' },
@@ -91,52 +122,195 @@ const jsonLd = {
   <section class="produkt-glowna" aria-labelledby="produkt-tytul">
     <div class="container">
       <div class="row gy-5 align-items-start">
-        <!-- Lewa kolumna: galeria -->
+        <!-- Lewa kolumna: asymetryczna galeria bento bez zbędnych podpisów + powiększenie -->
         <div class="col-12 col-lg-7 produkt-kol-lewa">
-          <div class="produkt-galeria" data-galeria>
-            <figure class="produkt-galeria__kadr mb-0">
-              <img
-                class="produkt-galeria__zdjecie"
-                src={base + 'img/' + galeria[0].plik}
-                srcset={srcsetObrazu(galeria[0].plik, base)}
-                sizes="(max-width: 991px) 100vw, 55vw"
-                alt={galeria[0].alt}
-                width="1200"
-                height="1500"
-                fetchpriority="high"
-                data-galeria-glowne
-              />
-              <figcaption class="metka-kategorii">
-                {formatujSca(kawa.sca)} SCA · {nazwaPrzeznaczenia(kawa.przeznaczenie)}
-              </figcaption>
-            </figure>
-
-            <div class="produkt-miniatury" role="group" aria-label="Zdjęcia kawy">
-              {galeria.map((item, i) => (
+          <div class="produkt-bento" data-galeria>
+            <div class="produkt-bento__gora">
+              <!-- Główny kadr aktywny + kompaktowy pasek sterowania i powiększenia -->
+              <figure class="produkt-bento__scena mb-0">
                 <button
-                  class="produkt-miniatura"
+                  class="produkt-bento__otworz"
                   type="button"
-                  aria-pressed={i === 0 ? 'true' : 'false'}
-                  data-miniatura
-                  data-src={base + 'img/' + item.plik}
-                  data-srcset={srcsetObrazu(item.plik, base)}
-                  data-alt={item.alt}
+                  data-galeria-zoom
+                  aria-label="Powiększ aktywne zdjęcie"
                 >
                   <img
-                    class="produkt-miniatura__img"
-                    src={base + 'img/' + item.plik}
-                    srcset={srcsetObrazu(item.plik, base)}
-                    sizes="(max-width: 991px) 32vw, 18vw"
-                    alt={item.etykieta}
-                    loading="lazy"
-                    width="400"
-                    height="300"
+                    class="produkt-bento__zdjecie"
+                    src={base + 'img/' + galeria[0].plik}
+                    srcset={srcsetObrazu(galeria[0].plik, base)}
+                    sizes="(max-width: 991px) 100vw, 34vw"
+                    alt={galeria[0].alt}
+                    width="1200"
+                    height="1500"
+                    fetchpriority="high"
+                    data-galeria-glowne
                   />
-                  <span class="produkt-miniatura__podpis">{item.etykieta}</span>
                 </button>
-              ))}
+                <span class="metka-kategorii">
+                  {formatujSca(kawa.sca)} SCA · {nazwaPrzeznaczenia(kawa.przeznaczenie)}
+                </span>
+                <div class="produkt-bento__sterowanie" role="group" aria-label="Sterowanie galerią">
+                  <button
+                    class="produkt-bento__strzalka"
+                    type="button"
+                    data-galeria-zoom
+                    aria-label="Powiększ zdjęcie"
+                  >
+                    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="M20 20l-3.8-3.8M11 8v6M8 11h6" />
+                    </svg>
+                  </button>
+                  <button
+                    class="produkt-bento__strzalka"
+                    type="button"
+                    data-galeria-prev
+                    aria-label="Poprzednie zdjęcie"
+                  >
+                    <span aria-hidden="true">←</span>
+                  </button>
+                  <span class="produkt-bento__licznik" aria-live="polite" data-galeria-licznik>
+                    01 / 06
+                  </span>
+                  <button
+                    class="produkt-bento__strzalka"
+                    type="button"
+                    data-galeria-next
+                    aria-label="Następne zdjęcie"
+                  >
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
+              </figure>
+
+              <!-- Prawa strefa bento: 1 szeroki kafel + 2 kwadratowe pod spodem -->
+              <div class="produkt-bento__prawa" role="group" aria-label="Podgląd ujęć kawy">
+                <button
+                  class="produkt-bento__kafel produkt-bento__kafel--szeroki"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label={`Zdjęcie 2 z 6: ${kafelPrawyGorny.etykieta}`}
+                  data-miniatura
+                  data-indeks="1"
+                  data-src={base + 'img/' + kafelPrawyGorny.plik}
+                  data-srcset={srcsetObrazu(kafelPrawyGorny.plik, base)}
+                  data-alt={kafelPrawyGorny.alt}
+                >
+                  <img
+                    class="produkt-bento__img"
+                    src={base + 'img/' + kafelPrawyGorny.plik}
+                    srcset={srcsetObrazu(kafelPrawyGorny.plik, base)}
+                    sizes="(max-width: 575px) 32vw, (max-width: 991px) 42vw, 24vw"
+                    alt={kafelPrawyGorny.alt}
+                    loading="lazy"
+                    width="600"
+                    height="450"
+                  />
+                </button>
+
+                {kaflePraweDolne.map((item, idx) => (
+                  <button
+                    class="produkt-bento__kafel produkt-bento__kafel--kwadrat"
+                    type="button"
+                    aria-pressed="false"
+                    aria-label={`Zdjęcie ${idx + 3} z 6: ${item.etykieta}`}
+                    data-miniatura
+                    data-indeks={String(idx + 2)}
+                    data-src={base + 'img/' + item.plik}
+                    data-srcset={srcsetObrazu(item.plik, base)}
+                    data-alt={item.alt}
+                  >
+                    <img
+                      class="produkt-bento__img"
+                      src={base + 'img/' + item.plik}
+                      srcset={srcsetObrazu(item.plik, base)}
+                      sizes="(max-width: 575px) 32vw, (max-width: 991px) 21vw, 12vw"
+                      alt={item.alt}
+                      loading="lazy"
+                      width="600"
+                      height="600"
+                    />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Dolny rząd bento: 3 równe kafle (w tym 01 Paczka jako aktywny startowy) -->
+            <div class="produkt-bento__dol" role="group" aria-label="Pozostałe zdjęcia kawy">
+              {kafleDolne.map((item) => {
+                const indeks = galeria.indexOf(item);
+                return (
+                  <button
+                    class="produkt-bento__kafel produkt-bento__kafel--dolny"
+                    type="button"
+                    aria-pressed={indeks === 0 ? 'true' : 'false'}
+                    aria-label={`Zdjęcie ${indeks + 1} z 6: ${item.etykieta}`}
+                    data-miniatura
+                    data-indeks={String(indeks)}
+                    data-src={base + 'img/' + item.plik}
+                    data-srcset={srcsetObrazu(item.plik, base)}
+                    data-alt={item.alt}
+                  >
+                    <img
+                      class="produkt-bento__img"
+                      src={base + 'img/' + item.plik}
+                      srcset={srcsetObrazu(item.plik, base)}
+                      sizes="(max-width: 991px) 32vw, 18vw"
+                      alt={item.alt}
+                      loading="lazy"
+                      width="600"
+                      height="450"
+                    />
+                  </button>
+                );
+              })}
             </div>
           </div>
+
+          <!-- Lightbox powiększenia zdjęcia -->
+          <dialog class="produkt-lightbox" aria-label="Powiększone zdjęcie produktu" data-lightbox>
+            <div class="produkt-lightbox__rama">
+              <div class="produkt-lightbox__gora">
+                <span class="produkt-lightbox__licznik" data-lightbox-licznik>01 / 06</span>
+                <button
+                  class="produkt-lightbox__przycisk"
+                  type="button"
+                  data-lightbox-zamknij
+                  aria-label="Zamknij powiększenie"
+                >
+                  <span aria-hidden="true">✕</span>
+                </button>
+              </div>
+              <div class="produkt-lightbox__scena">
+                <img
+                  class="produkt-lightbox__img"
+                  src={base + 'img/' + galeria[0].plik}
+                  srcset={srcsetObrazu(galeria[0].plik, base)}
+                  sizes="92vw"
+                  alt={galeria[0].alt}
+                  data-lightbox-img
+                />
+              </div>
+              <div class="produkt-lightbox__dol">
+                <button
+                  class="produkt-lightbox__przycisk"
+                  type="button"
+                  data-lightbox-prev
+                  aria-label="Poprzednie zdjęcie"
+                >
+                  <span aria-hidden="true">←</span>
+                </button>
+                <button
+                  class="produkt-lightbox__przycisk"
+                  type="button"
+                  data-lightbox-next
+                  aria-label="Następne zdjęcie"
+                >
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </dialog>
         </div>
 
         <!-- Prawa kolumna: sticky buy-box -->
@@ -364,23 +538,83 @@ const jsonLd = {
   </section>
 
   <script is:inline>
-    /* Galeria miniaturek + konfigurator gramatury i mielenia w buy-boxie */
+    /* Galeria bento (kafle, strzałki, powiększenie lightbox) oraz konfigurator gramatury i mielenia */
     (function () {
       var galeria = document.querySelector('[data-galeria]');
       if (galeria) {
         var glowne = galeria.querySelector('[data-galeria-glowne]');
-        var miniatury = Array.prototype.slice.call(galeria.querySelectorAll('[data-miniatura]'));
-        miniatury.forEach(function (btn) {
+        var licznikEl = galeria.querySelector('[data-galeria-licznik]');
+        var prevBtn = galeria.querySelector('[data-galeria-prev]');
+        var nextBtn = galeria.querySelector('[data-galeria-next]');
+        var zoomBtns = Array.prototype.slice.call(galeria.querySelectorAll('[data-galeria-zoom]'));
+        var lightbox = document.querySelector('[data-lightbox]');
+        var lightboxImg = lightbox ? lightbox.querySelector('[data-lightbox-img]') : null;
+        var lightboxLicznik = lightbox ? lightbox.querySelector('[data-lightbox-licznik]') : null;
+        var lightboxZamknij = lightbox ? lightbox.querySelector('[data-lightbox-zamknij]') : null;
+        var lightboxPrev = lightbox ? lightbox.querySelector('[data-lightbox-prev]') : null;
+        var lightboxNext = lightbox ? lightbox.querySelector('[data-lightbox-next]') : null;
+
+        var kafle = Array.prototype.slice
+          .call(galeria.querySelectorAll('[data-miniatura]'))
+          .sort(function (a, b) {
+            return parseInt(a.getAttribute('data-indeks') || '0', 10) - parseInt(b.getAttribute('data-indeks') || '0', 10);
+          });
+        var aktywny = 0;
+
+        function pokaz(idx) {
+          if (!glowne || !kafle.length) return;
+          aktywny = (idx + kafle.length) % kafle.length;
+          var btn = kafle[aktywny];
+          var src = btn.getAttribute('data-src') || '';
+          var srcset = btn.getAttribute('data-srcset') || '';
+          var alt = btn.getAttribute('data-alt') || '';
+          var licznik = String(aktywny + 1).padStart(2, '0') + ' / ' + String(kafle.length).padStart(2, '0');
+
+          glowne.setAttribute('src', src);
+          glowne.setAttribute('srcset', srcset);
+          glowne.setAttribute('alt', alt);
+          if (licznikEl) licznikEl.textContent = licznik;
+          if (lightboxImg) {
+            lightboxImg.setAttribute('src', src);
+            lightboxImg.setAttribute('srcset', srcset);
+            lightboxImg.setAttribute('alt', alt);
+          }
+          if (lightboxLicznik) lightboxLicznik.textContent = licznik;
+
+          kafle.forEach(function (k, i) {
+            k.setAttribute('aria-pressed', String(i === aktywny));
+          });
+        }
+
+        function otworzLightbox() {
+          if (!lightbox || typeof lightbox.showModal !== 'function') return;
+          pokaz(aktywny);
+          lightbox.showModal();
+        }
+
+        kafle.forEach(function (btn, i) {
           btn.addEventListener('click', function () {
-            if (!glowne) return;
-            glowne.setAttribute('src', btn.getAttribute('data-src') || '');
-            glowne.setAttribute('srcset', btn.getAttribute('data-srcset') || '');
-            glowne.setAttribute('alt', btn.getAttribute('data-alt') || '');
-            miniatury.forEach(function (m) {
-              m.setAttribute('aria-pressed', String(m === btn));
-            });
+            pokaz(i);
           });
         });
+        if (prevBtn) prevBtn.addEventListener('click', function () { pokaz(aktywny - 1); });
+        if (nextBtn) nextBtn.addEventListener('click', function () { pokaz(aktywny + 1); });
+        zoomBtns.forEach(function (btn) {
+          btn.addEventListener('click', otworzLightbox);
+        });
+
+        if (lightbox) {
+          if (lightboxZamknij) lightboxZamknij.addEventListener('click', function () { lightbox.close(); });
+          if (lightboxPrev) lightboxPrev.addEventListener('click', function () { pokaz(aktywny - 1); });
+          if (lightboxNext) lightboxNext.addEventListener('click', function () { pokaz(aktywny + 1); });
+          lightbox.addEventListener('click', function (e) {
+            if (e.target === lightbox) lightbox.close();
+          });
+          lightbox.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowLeft') { e.preventDefault(); pokaz(aktywny - 1); }
+            if (e.key === 'ArrowRight') { e.preventDefault(); pokaz(aktywny + 1); }
+          });
+        }
       }
 
       var buybox = document.querySelector('[data-buybox]');
