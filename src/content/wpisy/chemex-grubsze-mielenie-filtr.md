@@ -5,8 +5,8 @@ kategoria: "przelew"
 data: "2026-11-02"
 czas: 7
 autor: "Marta Nowak · Baristka i trenerka"
-zdjecie: "kawa-yirgacheffe.jpg"
-alt: "Kawa ziarnista Yirgacheffe Worka przeznaczona do metod przelewowych"
+zdjecie: "blog-gedeo.jpg"
+alt: "Parzenie kawy przelewowej w Chemexie z papierowym filtrem"
 podpis: "Gruby filtr Chemexa daje wyjątkowo krystaliczny, herbaciany napar."
 parametry:
   - etykieta: "Doza / woda"

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import KartaKawy from '../components/KartaKawy.astro';
 import { srcsetObrazu } from '../lib/obrazy';
 import {
   KAWY,
@@ -166,7 +167,7 @@ const jsonLd = {
                         <button class="gramatura__opcja" type="button" aria-pressed="false" data-cena-opcji={String(wyr.cena1000)}>1 kg</button>
                       </div>
                     </div>
-                    <a class="btn btn-jasny" href={base + 'koszyk.html'}>Do koszyka</a>
+                    <a class="btn btn-primary hero__cta" href={base + 'koszyk.html'}>Do koszyka</a>
                   </div>
                 </div>
               </div>
@@ -239,42 +240,7 @@ const jsonLd = {
                 data-cena={String(k.cena250)}
                 data-sca={String(k.sca)}
               >
-                <article class="card karta-kawy h-100" data-produkt>
-                  <figure class="karta-kawy__media mb-0">
-                    <img
-                      class="card-img-top karta-kawy__zdjecie"
-                      src={base + 'img/' + k.zdjecie}
-                      srcset={srcsetObrazu(k.zdjecie, base)}
-                      sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 25vw"
-                      alt={k.alt}
-                      loading="lazy"
-                      width="1200"
-                      height="800"
-                    />
-                    <figcaption class="metka-kategorii">{nazwaPrzeznaczenia(k.przeznaczenie)}</figcaption>
-                  </figure>
-                  <div class="card-body karta-kawy__tresc">
-                    <p class="karta-kawy__meta">
-                      {k.kraj} · {k.obrobkaNazwa} · {formatujSca(k.sca)} SCA
-                    </p>
-                    <h3 class="karta-kawy__tytul">
-                      <a href={base + 'produkt.html'}>{k.nazwa}</a>
-                    </h3>
-                    <p class="karta-kawy__nuty">{k.nuty.join(' · ')}</p>
-                    <div class="karta-kawy__stopka">
-                      <div class="d-flex align-items-center gap-2">
-                        <p class="karta-kawy__cena mb-0" aria-live="polite">
-                          <span data-cena>{k.cena250}</span>&nbsp;zł
-                        </p>
-                        <div class="gramatura" role="group" aria-label={`Wybierz opakowanie: ${k.nazwa}`}>
-                          <button class="gramatura__opcja" type="button" aria-pressed="true" data-cena-opcji={String(k.cena250)}>250 g</button>
-                          <button class="gramatura__opcja" type="button" aria-pressed="false" data-cena-opcji={String(k.cena1000)}>1 kg</button>
-                        </div>
-                      </div>
-                      <a class="btn btn-ramka" href={base + 'koszyk.html'} aria-label={`Dodaj do koszyka: ${k.nazwa}`}>Do koszyka</a>
-                    </div>
-                  </div>
-                </article>
+                <KartaKawy kawa={k} />
               </div>
             ))}
 
@@ -296,18 +262,6 @@ const jsonLd = {
   </section>
 
   <script is:inline>
-    /* Wybór opakowania (250 g / 1 kg) – podmiana ceny w karcie */
-    document.querySelectorAll('[data-produkt]').forEach(function (karta) {
-      var cena = karta.querySelector('[data-cena]');
-      var opcje = karta.querySelectorAll('[data-cena-opcji]');
-      opcje.forEach(function (opcja) {
-        opcja.addEventListener('click', function () {
-          opcje.forEach(function (o) { o.setAttribute('aria-pressed', String(o === opcja)); });
-          if (cena) cena.textContent = opcja.getAttribute('data-cena-opcji');
-        });
-      });
-    });
-
     /* Filtry katalogu: przeznaczenie (zakładki), obróbka i pochodzenie (pasek boczny), sortowanie */
     (function () {
       var siatka = document.querySelector('[data-sklep-siatka]');

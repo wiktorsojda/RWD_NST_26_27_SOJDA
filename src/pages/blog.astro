@@ -21,22 +21,32 @@ interface StronaDanych {
   nr: number;
   okladka: Wpis;
   spis: Wpis[];
-  para: { wpis: Wpis; styl: 'krem' | 'ciemny'; kolumna: string }[];
+  para: { wpis: Wpis; strona: 'lewa' | 'prawa'; styl: 'krem' | 'ciemny'; kolumna: string; sizes: string }[];
 }
 
-const ukladPary: { styl: 'krem' | 'ciemny'; kolumna: string }[] = [
-  { styl: 'krem', kolumna: 'col-12 col-md-6 col-lg-5' },
-  { styl: 'ciemny', kolumna: 'col-12 col-md-6 col-lg-4' },
-  { styl: 'krem', kolumna: 'col-12 col-md-12 col-lg-3' },
+const ukladPary: { strona: 'lewa' | 'prawa'; styl: 'krem' | 'ciemny'; kolumna: string; sizes: string }[] = [
+  { strona: 'lewa', styl: 'krem', kolumna: 'col-12 col-lg-7', sizes: '(max-width: 991px) 100vw, 58vw' },
+  { strona: 'prawa', styl: 'ciemny', kolumna: 'col-12 col-lg-4 offset-lg-1', sizes: '(max-width: 991px) 100vw, 33vw' },
 ];
 
 const strony: StronaDanych[] = Array.from({ length: liczbaStron }, (_, i) => {
   const paczka = wszystkie.slice(i * NA_STRONE, (i + 1) * NA_STRONE);
+  const reszta = paczka.slice(1);
+  const wybrane: Wpis[] = [];
+  const poradnik = [...reszta].reverse().find((w) => w.data.kategoria === 'przelew');
+  if (poradnik) wybrane.push(poradnik);
+  const rozmowa = [...reszta].reverse().find((w) => w.data.kategoria === 'wywiady' && !wybrane.includes(w));
+  if (rozmowa) wybrane.push(rozmowa);
+  for (const w of [...reszta].reverse()) {
+    if (wybrane.length >= 2) break;
+    if (!wybrane.includes(w)) wybrane.push(w);
+  }
+  const spis = reszta.filter((w) => !wybrane.includes(w));
   return {
     nr: i + 1,
     okladka: paczka[0],
-    spis: paczka.slice(1, 4),
-    para: paczka.slice(4, 7).map((wpis, idx) => ({
+    spis,
+    para: wybrane.map((wpis, idx) => ({
       wpis,
       ...ukladPary[idx % ukladPary.length],
     })),
@@ -247,7 +257,7 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Poradniki i rozmowy – zwarty asymetryczny rząd w stylu BLVD -->
+  <!-- Poradniki i rozmowy – asymetryczny układ dwóch kart z odwrotnym overlapem -->
   <section class="blog-para" aria-labelledby="para-tytul" data-blog-grupa>
     <div class="container">
       <div class="row">
@@ -255,9 +265,9 @@ const jsonLd = {
           <h2 class="naglowek-dzialu" id="para-tytul">Poradniki i rozmowy</h2>
         </div>
       </div>
-      <div class="row g-4 align-items-stretch">
+      <div class="row g-4 g-lg-5 align-items-start">
         {strony.map((s) =>
-          s.para.map(({ wpis, styl, kolumna }) => (
+          s.para.map(({ wpis, strona, styl, kolumna, sizes }) => (
             <div
               class={kolumna}
               data-kategoria={wpis.data.kategoria}
@@ -265,13 +275,13 @@ const jsonLd = {
               data-szukaj={tekstSzukania(wpis)}
               hidden={s.nr !== 1}
             >
-              <article class={`card para-wpis para-wpis--${styl} h-100`}>
+              <article class={`card para-wpis para-wpis--${strona} para-wpis--${styl}`}>
                 <figure class="para-wpis__media mb-0">
                   <img
                     class="card-img-top para-wpis__zdjecie"
                     src={base + 'img/' + wpis.data.zdjecie}
                     srcset={srcsetObrazu(wpis.data.zdjecie, base)}
-                    sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 38vw"
+                    sizes={sizes}
                     alt={wpis.data.alt}
                     loading="lazy"
                     width="1200"
@@ -281,11 +291,12 @@ const jsonLd = {
                 <div class="card-body para-wpis__tresc">
                   <p class="para-wpis__numer">
                     <span>{nazwaKategorii(wpis.data.kategoria)}</span>
+                    <span aria-hidden="true">·</span>
                     <time datetime={wpis.data.data}>{formatujDate(wpis.data.data)}</time>
                   </p>
                   <h3 class="para-wpis__tytul">{wpis.data.tytul}</h3>
                   <a class="link-podkreslony stretched-link" href={linkWpisu(wpis, base)}>
-                    Czytaj&nbsp;<span aria-hidden="true">→</span>
+                    Czytaj artykuł&nbsp;<span aria-hidden="true">→</span>
                   </a>
                 </div>
               </article>

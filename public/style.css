@@ -1086,17 +1086,14 @@ img {
 }
 
 /* Karty produktów i wpisów – editorial bez pudełek (T6, T7) */
-.karta-produkt,
 .karta-wpis {
   border-top: 1px solid var(--kolor-pomocniczy);
   padding-top: 1.25rem;
   transition: border-color .2s;
 }
-.karta-produkt:hover,
 .karta-wpis:hover {
   border-color: var(--kolor-cta);
 }
-.karta-produkt .card-img-top,
 .karta-wpis .card-img-top {
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -1105,14 +1102,8 @@ img {
 .karta-wpis--glowny .card-img-top {
   aspect-ratio: 16 / 10;
 }
-.karta-produkt .card-body,
 .karta-wpis .card-body {
   padding: 1.25rem 0;
-}
-.karta-produkt .card-footer {
-  background: transparent;
-  border-top: 1px solid var(--kolor-pomocniczy);
-  padding: 1rem 0 0;
 }
 
 /* Parametry techniczne w stylu etykiety palarni */
@@ -1590,7 +1581,7 @@ img {
   padding-left: .85rem;
 }
 
-/* Poradniki i rozmowy – zwarty asymetryczny rząd w stylu BLVD */
+/* Poradniki i rozmowy – asymetryczny układ dwóch kart z odwrotnym overlapem */
 .blog-para {
   padding-block: 2.5rem 3.5rem;
   border-top: 1px solid var(--kolor-pomocniczy);
@@ -1601,21 +1592,22 @@ img {
 .para-wpis__zdjecie {
   display: block;
   width: 100%;
-  height: 220px;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
-  border: 1px solid var(--kolor-pomocniczy);
+  border: 1px solid var(--linia-jasna);
+}
+.para-wpis--prawa .para-wpis__zdjecie {
+  aspect-ratio: 1 / 1;
 }
 .para-wpis__tresc {
   position: relative;
   z-index: 2;
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
-  padding: .875rem 1rem;
+  flex: 0 0 auto;
+  padding: 1.25rem 1.35rem 1.1rem;
   border-radius: 0;
-}
-.para-wpis__tresc .link-podkreslony {
-  margin-top: auto;
 }
 .para-wpis--krem .para-wpis__tresc {
   background: var(--kolor-tekst);
@@ -1628,30 +1620,27 @@ img {
   color: var(--kolor-tekst);
   --bs-card-color: var(--kolor-tekst);
   --bs-heading-color: var(--kolor-tekst);
-  border: 1px solid color-mix(in srgb, var(--kolor-tekst) 24%, var(--kolor-pomocniczy));
+  border: 1px solid var(--linia-jasna);
 }
 .para-wpis__numer {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: baseline;
-  gap: .25rem .75rem;
+  gap: .25rem .55rem;
   font-family: var(--font-tekst);
   font-size: .6875rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .14em;
-  margin-bottom: .5rem;
-  padding-bottom: .5rem;
-  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  letter-spacing: .12em;
+  margin-bottom: .65rem;
 }
 .para-wpis__numer time {
-  opacity: .72;
+  opacity: .78;
 }
 .para-wpis__tytul {
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
+  font-size: 1.1875rem;
   line-height: 1.25;
-  margin-bottom: .35rem;
+  margin-bottom: .75rem;
 }
 
 /* Paginacja: ostre kafle, aktywna strona na tle CTA */
@@ -1752,16 +1741,21 @@ img {
     top: 2rem;
   }
   .blog-para {
-    padding-block: 3rem 4rem;
+    padding-block: 3.5rem 5rem;
   }
-  .para-wpis__zdjecie {
-    height: 230px;
+  .para-wpis--lewa .para-wpis__tresc {
+    width: 48%;
+    margin: -6.75rem 1.5rem 0 auto;
+    padding: 1.5rem 1.5rem 1.25rem;
   }
-  .para-wpis--krem .para-wpis__tresc {
-    margin: -2rem 0 0 1rem;
+  .para-wpis--prawa {
+    margin-top: 5.5rem;
+    flex-direction: column-reverse;
   }
-  .para-wpis--ciemny .para-wpis__tresc {
-    margin: -2rem 1rem 0 0;
+  .para-wpis--prawa .para-wpis__tresc {
+    width: 85%;
+    margin: 0 auto -3rem;
+    padding: 1.35rem 1.5rem 1.15rem;
   }
   .paginacja {
     --bs-pagination-padding-x: 1.25rem;
@@ -2097,61 +2091,19 @@ img {
   font-weight: 700;
   letter-spacing: .08em;
   text-transform: uppercase;
-  opacity: .8;
-  transition: background-color .2s ease, color .2s ease, opacity .2s ease;
+  transition: background-color .2s ease, color .2s ease;
 }
 .gramatura__opcja + .gramatura__opcja {
   border-left: 0;
 }
 .gramatura__opcja:hover,
 .gramatura__opcja:focus-visible {
-  opacity: 1;
+  border-color: currentColor;
 }
 .gramatura__opcja[aria-pressed="true"] {
-  opacity: 1;
   background: var(--kolor-tekst);
   border-color: var(--kolor-tekst);
   color: var(--kolor-wiodacy);
-}
-
-/* Przyciski sklepu: jasny (na tle CTA) i z ramką (na ciemnym tle) */
-.btn-jasny,
-.btn-ramka {
-  padding: .75rem 1.5rem;
-  border-radius: 0;
-  font-size: .75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .12em;
-  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
-}
-.btn-jasny {
-  --bs-btn-color: var(--kolor-wiodacy);
-  --bs-btn-bg: var(--kolor-tekst);
-  --bs-btn-border-color: var(--kolor-tekst);
-  --bs-btn-hover-color: var(--kolor-tekst);
-  --bs-btn-hover-bg: var(--kolor-wiodacy);
-  --bs-btn-hover-border-color: var(--kolor-wiodacy);
-  --bs-btn-active-color: var(--kolor-tekst);
-  --bs-btn-active-bg: var(--kolor-wiodacy);
-  --bs-btn-active-border-color: var(--kolor-wiodacy);
-}
-.btn-jasny::after {
-  content: "\2192";
-  margin-left: .65rem;
-}
-.btn-ramka {
-  --bs-btn-color: var(--kolor-tekst);
-  --bs-btn-bg: transparent;
-  --bs-btn-border-color: var(--linia-jasna);
-  --bs-btn-hover-color: var(--kolor-tekst);
-  --bs-btn-hover-bg: var(--kolor-cta);
-  --bs-btn-hover-border-color: var(--kolor-cta);
-  --bs-btn-active-color: var(--kolor-tekst);
-  --bs-btn-active-bg: var(--kolor-cta);
-  --bs-btn-active-border-color: var(--kolor-cta);
-  padding-inline: 1rem;
-  white-space: nowrap;
 }
 
 /* Wyróżniony mikro-lot: zdjęcie + blok na tle CTA (tekst #F2ECE6 = 5.5:1) */

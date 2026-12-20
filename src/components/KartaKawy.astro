@@ -1,0 +1,60 @@
+---
+// Wspólna karta kawy: sklep.html i sekcja „Wybrane ziarna” na stronie głównej (K16).
+import { formatujSca, nazwaPrzeznaczenia, type Kawa } from '../lib/kawy';
+import { srcsetObrazu } from '../lib/obrazy';
+
+interface Props {
+  kawa: Kawa;
+}
+
+const { kawa: k } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+<article class="card karta-kawy h-100" data-produkt>
+  <figure class="karta-kawy__media mb-0">
+    <img
+      class="card-img-top karta-kawy__zdjecie"
+      src={base + 'img/' + k.zdjecie}
+      srcset={srcsetObrazu(k.zdjecie, base)}
+      sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
+      alt={k.alt}
+      loading="lazy"
+      width="1200"
+      height="800"
+    />
+    <figcaption class="metka-kategorii">{nazwaPrzeznaczenia(k.przeznaczenie)}</figcaption>
+  </figure>
+  <div class="card-body karta-kawy__tresc">
+    <p class="karta-kawy__meta">{k.kraj} · {k.obrobkaNazwa} · {formatujSca(k.sca)} SCA</p>
+    <h3 class="karta-kawy__tytul">
+      <a href={base + 'produkt.html'}>{k.nazwa}</a>
+    </h3>
+    <p class="karta-kawy__nuty">{k.nuty.join(' · ')}</p>
+    <div class="karta-kawy__stopka">
+      <div class="d-flex align-items-center gap-2">
+        <p class="karta-kawy__cena mb-0" aria-live="polite">
+          <span data-cena>{k.cena250}</span>&nbsp;zł
+        </p>
+        <div class="gramatura" role="group" aria-label={`Wybierz opakowanie: ${k.nazwa}`}>
+          <button class="gramatura__opcja" type="button" aria-pressed="true" data-cena-opcji={String(k.cena250)}>250 g</button>
+          <button class="gramatura__opcja" type="button" aria-pressed="false" data-cena-opcji={String(k.cena1000)}>1 kg</button>
+        </div>
+      </div>
+      <a class="btn btn-primary" href={base + 'koszyk.html'} aria-label={`Dodaj do koszyka: ${k.nazwa}`}>Do koszyka</a>
+    </div>
+  </div>
+</article>
+
+<script>
+  /* Wybór opakowania (250 g / 1 kg) – podmiana ceny w karcie */
+  document.querySelectorAll<HTMLElement>('[data-produkt]').forEach((karta) => {
+    const cena = karta.querySelector('[data-cena]');
+    const opcje = karta.querySelectorAll<HTMLButtonElement>('[data-cena-opcji]');
+    opcje.forEach((opcja) => {
+      opcja.addEventListener('click', () => {
+        opcje.forEach((o) => o.setAttribute('aria-pressed', String(o === opcja)));
+        if (cena) cena.textContent = opcja.getAttribute('data-cena-opcji');
+      });
+    });
+  });
+</script>

@@ -1,5 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import KartaKawy from '../components/KartaKawy.astro';
+import { KAWY, WYROZNIONA } from '../lib/kawy';
 import { srcsetObrazu } from '../lib/obrazy';
 import { formatujDate, linkWpisu, nazwaKategorii, pobierzWpisy } from '../lib/wpisy';
 
@@ -98,44 +100,7 @@ const etapy = [
   },
 ];
 
-const kawy = [
-  {
-    etykieta: 'Etiopia · Przelew',
-    nazwa: 'Yirgacheffe Worka',
-    profil: 'Bergamotka · Jaśmin · Biała brzoskwinia',
-    wysokosc: '2050 m n.p.m.',
-    obrobka: 'Washed',
-    sca: '88,5 pkt',
-    wypal: '18.12.2026',
-    cena: '68 zł / 250 g',
-    zdjecie: 'kawa-yirgacheffe.jpg',
-    alt: 'Paczka kawy ziarnistej Yirgacheffe Worka z Etiopii',
-  },
-  {
-    etykieta: 'Kolumbia · Espresso',
-    nazwa: 'Huila El Paraíso',
-    profil: 'Ciemna śliwka · Kakao · Palony karmel',
-    wysokosc: '1850 m n.p.m.',
-    obrobka: 'Natural',
-    sca: '87,0 pkt',
-    wypal: '18.12.2026',
-    cena: '74 zł / 250 g',
-    zdjecie: 'kawa-huila.jpg',
-    alt: 'Ziarna kawy Huila El Paraíso z Kolumbii o głębokim aromacie',
-  },
-  {
-    etykieta: 'Gwatemala · Omni',
-    nazwa: 'Huehuetenango Finca',
-    profil: 'Pieczone jabłko · Orzech laskowy · Miód',
-    wysokosc: '1900 m n.p.m.',
-    obrobka: 'Honey',
-    sca: '86,5 pkt',
-    wypal: '17.12.2026',
-    cena: '64 zł / 250 g',
-    zdjecie: 'kawa-huehuetenango.jpg',
-    alt: 'Kawa ziarnista Huehuetenango Finca z Gwatemali',
-  },
-];
+const kawy = [WYROZNIONA, ...KAWY.slice(0, 2)];
 
 const [wpisGlowny, ...wpisyPozostale] = (await pobierzWpisy()).slice(0, 3);
 ---
@@ -434,48 +399,10 @@ const [wpisGlowny, ...wpisyPozostale] = (await pobierzWpisy()).slice(0, 3);
         </div>
       </div>
 
-      <div class="row g-5">
+      <div class="row g-0 siatka-kaw">
         {kawy.map((kawa) => (
-          <div class="col-12 col-md-6 col-lg-4">
-            <article class="card karta-produkt h-100">
-              <img
-                class="card-img-top"
-                src={base + 'img/' + kawa.zdjecie}
-                srcset={srcsetObrazu(kawa.zdjecie, base)}
-                sizes="(max-width: 767px) 100vw, (max-width: 991px) 50vw, 33vw"
-                alt={kawa.alt}
-                loading="lazy"
-                width="1200"
-                height="800"
-              />
-              <div class="card-body d-flex flex-column">
-                <p class="etykieta">{kawa.etykieta}</p>
-                <h3 class="h4 card-title">{kawa.nazwa}</h3>
-                <p class="tekst-przygaszony mb-0">{kawa.profil}</p>
-                <dl class="parametry-kawy mt-auto">
-                  <div class="parametry-kawy__poz">
-                    <dt>Wysokość</dt>
-                    <dd>{kawa.wysokosc}</dd>
-                  </div>
-                  <div class="parametry-kawy__poz">
-                    <dt>Obróbka</dt>
-                    <dd>{kawa.obrobka}</dd>
-                  </div>
-                  <div class="parametry-kawy__poz">
-                    <dt>Punktacja SCA</dt>
-                    <dd>{kawa.sca}</dd>
-                  </div>
-                  <div class="parametry-kawy__poz">
-                    <dt>Data palenia</dt>
-                    <dd>{kawa.wypal}</dd>
-                  </div>
-                </dl>
-              </div>
-              <div class="card-footer d-flex justify-content-between align-items-center gap-2">
-                <span class="fw-semibold">{kawa.cena}</span>
-                <a class="btn btn-primary" href={base + 'produkt.html'}>Zobacz kawę</a>
-              </div>
-            </article>
+          <div class="col-12 col-md-6 col-lg-4 siatka-kaw__kol">
+            <KartaKawy kawa={kawa} />
           </div>
         ))}
       </div>

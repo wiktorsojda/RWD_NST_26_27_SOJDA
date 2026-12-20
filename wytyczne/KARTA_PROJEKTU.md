@@ -23,7 +23,7 @@ Autor: Wiktor Sojda
 - Kolor tekstu (kontrast z tłem min. 4.5:1): `#F2ECE6`
 
 **Typografia (Google Fonts):**
-- Nagłówki: Syne (zmiana z Fraunces – do zgłoszenia mailem prowadzącemu)
+- Nagłówki: Syne
 - Tekst: Plus Jakarta Sans
 
 **Repozytorium GitHub:** https://github.com/wiktorsojda/RWD_NST_26_27_SOJDA
