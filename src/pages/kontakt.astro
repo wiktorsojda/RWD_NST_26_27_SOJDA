@@ -1,0 +1,402 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Slow Burn Roastery',
+      description: 'Rzemieślnicza palarnia kawy speciality w Krakowie przy ul. Zabłocie 19.',
+      url: site,
+      logo: site + 'img/logo.png',
+      email: 'kontakt@slowburnroastery.pl',
+      telephone: '+48 999 999 999',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'ul. Zabłocie 19',
+        postalCode: '30-701',
+        addressLocality: 'Kraków',
+        addressCountry: 'PL',
+      },
+      geo: {
+        '@type': 'GeoCoordinates',
+        latitude: 50.0497,
+        longitude: 19.9619,
+      },
+      openingHoursSpecification: [
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: ['Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+          opens: '09:00',
+          closes: '17:00',
+        },
+        {
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: 'Saturday',
+          opens: '11:00',
+          closes: '13:00',
+        },
+      ],
+    },
+    {
+      '@type': 'ContactPage',
+      name: 'Kontakt – Slow Burn Roastery',
+      url: site + 'kontakt.html',
+      inLanguage: 'pl-PL',
+    },
+  ],
+};
+
+const daneKontaktowe = [
+  {
+    nr: '01',
+    etykieta: 'Adres palarni',
+    wartosc: 'ul. Zabłocie 19, 30-701 Kraków',
+    dopisek: 'Wejście od industrialnego dziedzińca, parter po lewej stronie. Odbiór zamówień ze sklepu stacjonarnie.',
+  },
+  {
+    nr: '02',
+    etykieta: 'Poczta elektroniczna',
+    linkHref: 'mailto:kontakt@slowburnroastery.pl',
+    wartosc: 'kontakt@slowburnroastery.pl',
+    drugiLabel: 'Gastronomia i B2B:',
+    drugiHref: 'mailto:b2b@slowburnroastery.pl',
+    drugiTekst: 'b2b@slowburnroastery.pl',
+  },
+  {
+    nr: '03',
+    etykieta: 'Telefon i godziny',
+    linkHref: 'tel:+48999999999',
+    wartosc: '999-999-999',
+    dopisek: 'Wtorek – Piątek: 09:00 – 17:00 · Sobota (otwarty cupping): 11:00 – 13:00',
+  },
+];
+
+const praktyczne = [
+  {
+    nr: '01',
+    tytul: 'Odbiór zamówień na miejscu',
+    opis: 'Zamówienia złożone w sklepie możesz odebrać bez opłat od wtorku do piątku. Wyślemy wiadomość, gdy paczka wystygnie po wypale.',
+  },
+  {
+    nr: '02',
+    tytul: 'Próbki dla kawiarni i biur',
+    opis: 'Prowadzisz lokal albo szukasz stałych dostaw do biura? Przygotujemy zestaw próbek pod espresso i przelew oraz profile parzenia.',
+  },
+  {
+    nr: '03',
+    tytul: 'Subskrypcja i faktury',
+    opis: 'Obsługujemy stałe dostawy tygodniowe i miesięczne z fakturą zbiorczą. Napisz w formularzu, ile kilogramów miesięcznie parzysz.',
+  },
+];
+---
+<Layout
+  title="Kontakt: palarnia na Zabłociu | Slow Burn Roastery"
+  description="Odwiedź palarnię Slow Burn Roastery przy ul. Zabłocie 19 w Krakowie, napisz w sprawie świeżego wypału, subskrypcji lub współpracy B2B i wpadnij na sobotni cupping."
+  jsonLd={jsonLd}
+  ogImage="img/og.jpg"
+>
+  <!-- Winieta strony kontaktowej -->
+  <section class="kontakt-winieta" aria-labelledby="kontakt-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Kontakt · Kraków, Zabłocie 19</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+
+      <div class="row align-items-end g-4">
+        <div class="col-12 col-lg-8">
+          <p class="etykieta">Kraków · Zabłocie 19</p>
+          <h1 class="sklep-winieta__tytul" id="kontakt-tytul">Palarnia na&nbsp;Zabłociu</h1>
+        </div>
+        <div class="col-12 col-lg-4">
+          <dl class="sklep-winieta__info">
+            <dt>Współrzędne</dt>
+            <dd>50.0497° N · 19.9619° E</dd>
+            <dd class="sklep-winieta__dopisek">Odbiór zamówień, cuppingi i rozmowy o kawie</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Główna sekcja asymetryczna: dane + formularz (5 kol.) | mapa + cupping (6 kol. + offset 1) -->
+  <section class="kontakt-glowna" aria-label="Dane kontaktowe, formularz i mapa dojazdu">
+    <div class="container">
+      <div class="row gy-5 align-items-start">
+        <!-- Lewa kolumna: dane kontaktowe i formularz -->
+        <div class="col-12 col-lg-5">
+          <h2 class="naglowek-dzialu">Dane palarni</h2>
+
+          <ol class="kontakt-dane">
+            {daneKontaktowe.map((poz) => (
+              <li class="kontakt-dane__poz">
+                <p class="kontakt-dane__etykieta">
+                  <span aria-hidden="true">{poz.nr}</span>
+                  <span>{poz.etykieta}</span>
+                </p>
+                {poz.linkHref ? (
+                  <p class="kontakt-dane__wartosc">
+                    <a class="kontakt-dane__link" href={poz.linkHref}>{poz.wartosc}</a>
+                  </p>
+                ) : (
+                  <p class="kontakt-dane__wartosc">{poz.wartosc}</p>
+                )}
+                {poz.dopisek && <p class="kontakt-dane__opis">{poz.dopisek}</p>}
+                {poz.drugiHref && (
+                  <p class="kontakt-dane__opis">
+                    {poz.drugiLabel}{' '}
+                    <a class="kontakt-dane__sublink" href={poz.drugiHref}>{poz.drugiTekst}</a>
+                  </p>
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <!-- Formularz kontaktowy -->
+          <div class="kontakt-formularz" id="formularz-kontaktowy">
+            <div class="kontakt-formularz__naglowek">
+              <h2 class="kontakt-formularz__tytul">Napisz bezpośrednio</h2>
+              <p class="kontakt-formularz__czas mb-0">Odpowiedź do 24 h</p>
+            </div>
+
+            <form class="kontakt-form" action={base + 'kontakt.html'} method="post" data-kontakt-form novalidate>
+              <div class="row g-4">
+                <div class="col-12 col-sm-6">
+                  <label class="form-label kontakt-form__etykieta" for="kontakt-imie">Imię / kawiarnia</label>
+                  <input
+                    class="form-control"
+                    id="kontakt-imie"
+                    name="imie"
+                    type="text"
+                    placeholder="Jan Kowalski"
+                    autocomplete="name"
+                    required
+                  />
+                  <div class="invalid-feedback">Podaj swoje imię lub nazwę kawiarni.</div>
+                </div>
+
+                <div class="col-12 col-sm-6">
+                  <label class="form-label kontakt-form__etykieta" for="kontakt-email">Twój e-mail</label>
+                  <input
+                    class="form-control"
+                    id="kontakt-email"
+                    name="email"
+                    type="email"
+                    placeholder="jan@przyklad.pl"
+                    autocomplete="email"
+                    required
+                  />
+                  <div class="invalid-feedback">Wpisz poprawny adres e-mail.</div>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label kontakt-form__etykieta" for="kontakt-temat">Temat rozmowy</label>
+                  <select class="form-select" id="kontakt-temat" name="temat">
+                    <option value="zamowienie">Świeży wypał i zamówienia</option>
+                    <option value="subskrypcja">Subskrypcja kawy</option>
+                    <option value="b2b">Współpraca B2B (kawiarnia / biuro)</option>
+                    <option value="cupping">Otwarty cupping w sobotę</option>
+                    <option value="inne">Inne pytanie</option>
+                  </select>
+                </div>
+
+                <div class="col-12">
+                  <label class="form-label kontakt-form__etykieta" for="kontakt-wiadomosc">Wiadomość</label>
+                  <textarea
+                    class="form-control kontakt-form__textarea"
+                    id="kontakt-wiadomosc"
+                    name="wiadomosc"
+                    rows="4"
+                    placeholder="Pytanie o świeży wypał, degustację lub ofertę B2B..."
+                    required
+                  ></textarea>
+                  <div class="invalid-feedback">Napisz kilka słów w treści wiadomości.</div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-check sklep-check">
+                    <input class="form-check-input" id="kontakt-zgoda" name="zgoda" type="checkbox" required />
+                    <label class="form-check-label kontakt-form__zgoda" for="kontakt-zgoda">
+                      Wyrażam zgodę na kontakt w sprawie zapytania zgodnie z{' '}
+                      <a class="kontakt-dane__sublink" href={base + 'polityka-prywatnosci.html'}>polityką prywatności</a>.
+                    </label>
+                  </div>
+                  <div class="invalid-feedback" data-zgoda-blad>Zaznacz zgodę, abyśmy mogli odpisać na Twoją wiadomość.</div>
+                </div>
+
+                <div class="col-12">
+                  <button class="btn btn-primary hero__cta" type="submit">Wyślij wiadomość</button>
+                </div>
+              </div>
+
+              <p class="kontakt-status" role="status" aria-live="polite" data-kontakt-status hidden></p>
+            </form>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: mapa w .ratio + pasek dojazdu + kremowa karta cuppingu i B2B -->
+        <div class="col-12 col-lg-6 offset-lg-1">
+          <div class="kontakt-mapa-blok">
+            <div class="kontakt-mapa-kadr">
+              <p class="napis-pionowy kontakt-mapa__pion" aria-hidden="true">
+                Zabłocie 19 · 50.0497° N, 19.9619° E · Skala 1 : 2500
+              </p>
+
+              <div class="kontakt-mapa">
+                <div class="kontakt-mapa__gora">
+                  <span>Plan dzielnicy · Kraków Zabłocie</span>
+                  <span>ul. Zabłocie 19 · Dziedziniec</span>
+                </div>
+
+                <div class="ratio ratio-4x3 kontakt-mapa__ratio">
+                  <iframe
+                    class="kontakt-mapa__iframe"
+                    src="https://www.openstreetmap.org/export/embed.html?bbox=19.9545%2C50.0465%2C19.9695%2C50.0530&layer=mapnik&marker=50.0497%2C19.9619"
+                    title="Mapa dojazdu do palarni Slow Burn Roastery przy ul. Zabłocie 19 w Krakowie"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                  ></iframe>
+                </div>
+
+                <div class="kontakt-mapa__dojazd">
+                  <p class="kontakt-mapa__tramwaj mb-0">
+                    Dojazd: tramwaj 9, 20, 50 · przystanek Zabłocie
+                  </p>
+                  <a
+                    class="kontakt-mapa__link"
+                    href="https://www.openstreetmap.org/?mlat=50.0497&mlon=19.9619#map=17/50.0497/19.9619"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Otwórz mapę&nbsp;<span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Karta editorial (kremowa płaszczyzna, spójna z O nas / Blog / Sklep) -->
+          <article class="card kontakt-cupping">
+            <div class="card-body kontakt-cupping__cialo">
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-8">
+                  <p class="etykieta kontakt-cupping__etykieta">Degustacje i gastronomia</p>
+                  <h2 class="kontakt-cupping__tytul">Otwarte cuppingi — każda sobota</h2>
+                  <p class="kontakt-cupping__opis mb-0">
+                    Wpadnij w sobotę o 11:00 na wspólne parzenie nowych mikro-lotów albo umów spotkanie w sprawie dostaw świeżej kawy do Twojej kawiarni lub biura.
+                  </p>
+                </div>
+                <div class="col-12 col-md-4 kontakt-cupping__prawa">
+                  <p class="kontakt-cupping__godziny mb-2">Sobota · 11:00 – 13:00</p>
+                  <a class="link-podkreslony" href="#formularz-kontaktowy" data-wybierz-b2b>
+                    Współpraca B2B&nbsp;<span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Praktyczne informacje przed wizytą -->
+  <section class="kontakt-praktyczne" aria-labelledby="praktyczne-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <h2 class="naglowek-dzialu" id="praktyczne-tytul">Przed wizytą w palarni</h2>
+        </div>
+      </div>
+
+      <div class="row g-0 kontakt-siatka">
+        {praktyczne.map((p) => (
+          <div class="col-12 col-lg-4 kontakt-siatka__kol">
+            <article class="card kontakt-kafelek h-100">
+              <div class="card-body">
+                <p class="kontakt-kafelek__nr" aria-hidden="true">{p.nr}</p>
+                <h3 class="kontakt-kafelek__tytul">{p.tytul}</h3>
+                <p class="kontakt-kafelek__opis mb-0">{p.opis}</p>
+              </div>
+            </article>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Walidacja formularza kontaktowego i szybki wybór tematu B2B */
+    (function () {
+      var form = document.querySelector('[data-kontakt-form]');
+      var status = document.querySelector('[data-kontakt-status]');
+      var temat = document.getElementById('kontakt-temat');
+      var imie = document.getElementById('kontakt-imie');
+      var zgoda = document.getElementById('kontakt-zgoda');
+      var zgodaBlad = document.querySelector('[data-zgoda-blad]');
+      var linkB2b = document.querySelector('[data-wybierz-b2b]');
+
+      if (linkB2b && temat) {
+        linkB2b.addEventListener('click', function () {
+          temat.value = 'b2b';
+          if (imie) {
+            setTimeout(function () {
+              imie.focus();
+            }, 300);
+          }
+        });
+      }
+
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var zgodaOk = !zgoda || zgoda.checked;
+        if (zgodaBlad) {
+          zgodaBlad.classList.toggle('d-block', !zgodaOk);
+        }
+
+        if (!form.checkValidity()) {
+          form.classList.add('was-validated');
+          var pierwszyBlad = form.querySelector(':invalid');
+          if (pierwszyBlad) pierwszyBlad.focus();
+          if (status) {
+            status.hidden = true;
+            status.textContent = '';
+          }
+          return;
+        }
+
+        var nadawca = imie && imie.value.trim() ? imie.value.trim() : 'Cześć';
+        form.classList.remove('was-validated');
+        if (zgodaBlad) zgodaBlad.classList.remove('d-block');
+        form.reset();
+
+        if (status) {
+          status.textContent =
+            'Dziękujemy, ' +
+            nadawca +
+            ' — wiadomość została zapisana. Odezwiemy się z palarni przy Zabłociu 19 w ciągu 24 godzin.';
+          status.hidden = false;
+        }
+      });
+
+      if (zgoda && zgodaBlad) {
+        zgoda.addEventListener('change', function () {
+          if (zgoda.checked) zgodaBlad.classList.remove('d-block');
+        });
+      }
+    })();
+  </script>
+</Layout>

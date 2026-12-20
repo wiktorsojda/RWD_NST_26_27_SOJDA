@@ -1,0 +1,426 @@
+---
+import Layout from '../layouts/Layout.astro';
+import KartaKawy from '../components/KartaKawy.astro';
+import { srcsetObrazu } from '../lib/obrazy';
+import { KAWY, WYROZNIONA, formatujSca, nazwaPrzeznaczenia } from '../lib/kawy';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const site = 'https://wiktorsojda.github.io/RWD_NST_26_27_SOJDA/';
+
+const kawa = WYROZNIONA;
+const powiazane = KAWY.slice(0, 3);
+
+const galeria = [
+  {
+    plik: kawa.zdjecie,
+    etykieta: 'Paczka',
+    alt: kawa.alt,
+  },
+  {
+    plik: 'droga-4-wypal.jpg',
+    etykieta: 'Ziarna',
+    alt: 'Jasno wypalone ziarna kawy Yirgacheffe Worka Sakaro wysypywane z bębna palarki',
+  },
+  {
+    plik: 'blog-woda.jpg',
+    etykieta: 'Napar',
+    alt: 'Przelewowy napar z kawy Yirgacheffe Worka Sakaro parzony w dripperze V60',
+  },
+];
+
+const mielenia = [
+  { id: 'ziarnista', nazwa: 'Ziarnista' },
+  { id: 'przelew', nazwa: 'Przelew' },
+  { id: 'espresso', nazwa: 'Espresso' },
+  { id: 'kawiarka', nazwa: 'Kawiarka' },
+];
+
+const przepis = [
+  { etykieta: 'Dawka', wartosc: '18 g' },
+  { etykieta: 'Woda', wartosc: '300 ml' },
+  { etykieta: 'Temperatura', wartosc: '93°C' },
+  { etykieta: 'Czas parzenia', wartosc: '2:45' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: kawa.nazwa,
+  description: kawa.opis,
+  sku: 'SBR-YIRG-250',
+  image: galeria.map((g) => site + 'img/' + g.plik),
+  brand: {
+    '@type': 'Brand',
+    name: 'Slow Burn Roastery',
+  },
+  offers: {
+    '@type': 'AggregateOffer',
+    priceCurrency: 'PLN',
+    lowPrice: kawa.cena250,
+    highPrice: kawa.cena1000,
+    offerCount: 2,
+    availability: 'https://schema.org/InStock',
+    url: site + 'produkt.html',
+  },
+};
+---
+<Layout
+  title={`${kawa.nazwa} – kawa ziarnista | Slow Burn Roastery`}
+  description="Etiopia Yirgacheffe Worka Sakaro (88.5 SCA, Washed, 2100 m n.p.m.) – jasny wypał pod V60 i Chemex o nutach bergamotki, jaśminu i białej brzoskwini. Palona w Krakowie."
+  jsonLd={jsonLd}
+  ogImage={'img/' + kawa.zdjecie}
+>
+  <!-- Okruszki pod headerem -->
+  <section class="produkt-sciezka" aria-label="Ścieżka nawigacji">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb mb-0">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item"><a href={base + 'sklep.html'}>Sklep</a></li>
+              <li class="breadcrumb-item active" aria-current="page">{kawa.nazwa}</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sekcja główna Above the Fold: galeria (55%) + sticky buy-box (45%) -->
+  <section class="produkt-glowna" aria-labelledby="produkt-tytul">
+    <div class="container">
+      <div class="row gy-5 align-items-start">
+        <!-- Lewa kolumna: galeria -->
+        <div class="col-12 col-lg-7 produkt-kol-lewa">
+          <div class="produkt-galeria" data-galeria>
+            <figure class="produkt-galeria__kadr mb-0">
+              <img
+                class="produkt-galeria__zdjecie"
+                src={base + 'img/' + galeria[0].plik}
+                srcset={srcsetObrazu(galeria[0].plik, base)}
+                sizes="(max-width: 991px) 100vw, 55vw"
+                alt={galeria[0].alt}
+                width="1200"
+                height="1500"
+                fetchpriority="high"
+                data-galeria-glowne
+              />
+              <figcaption class="metka-kategorii">
+                {formatujSca(kawa.sca)} SCA · {nazwaPrzeznaczenia(kawa.przeznaczenie)}
+              </figcaption>
+            </figure>
+
+            <div class="produkt-miniatury" role="group" aria-label="Zdjęcia kawy">
+              {galeria.map((item, i) => (
+                <button
+                  class="produkt-miniatura"
+                  type="button"
+                  aria-pressed={i === 0 ? 'true' : 'false'}
+                  data-miniatura
+                  data-src={base + 'img/' + item.plik}
+                  data-srcset={srcsetObrazu(item.plik, base)}
+                  data-alt={item.alt}
+                >
+                  <img
+                    class="produkt-miniatura__img"
+                    src={base + 'img/' + item.plik}
+                    srcset={srcsetObrazu(item.plik, base)}
+                    sizes="(max-width: 991px) 32vw, 18vw"
+                    alt={item.etykieta}
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                  />
+                  <span class="produkt-miniatura__podpis">{item.etykieta}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <!-- Prawa kolumna: sticky buy-box -->
+        <div class="col-12 col-lg-5 produkt-kol-prawa">
+          <div class="produkt-buybox" data-buybox>
+            <p class="etykieta">{kawa.kraj} · {kawa.obrobkaNazwa} · {kawa.wysokosc}</p>
+            <h1 class="produkt-buybox__tytul" id="produkt-tytul">{kawa.nazwa}</h1>
+            <p class="produkt-buybox__nuty">{kawa.nuty.join(' · ')}</p>
+
+            <!-- Siatka parametrów 2x2 -->
+            <dl class="produkt-spec">
+              <div class="produkt-spec__poz">
+                <dt>Obróbka</dt>
+                <dd>Myta ({kawa.obrobkaNazwa})</dd>
+              </div>
+              <div class="produkt-spec__poz">
+                <dt>Wysokość</dt>
+                <dd>{kawa.wysokosc}</dd>
+              </div>
+              <div class="produkt-spec__poz">
+                <dt>Palenie</dt>
+                <dd>Jasny wypał</dd>
+              </div>
+              <div class="produkt-spec__poz">
+                <dt>Przeznaczenie</dt>
+                <dd>V60 / Chemex</dd>
+              </div>
+            </dl>
+
+            <!-- Konfigurator: Gramatura -->
+            <div class="produkt-konfig">
+              <p class="produkt-konfig__etykieta" id="etykieta-gramatura">Gramatura</p>
+              <div class="produkt-opcje produkt-opcje--2" role="group" aria-labelledby="etykieta-gramatura">
+                <button
+                  class="produkt-opcja"
+                  type="button"
+                  aria-pressed="true"
+                  data-gramatura="250 g"
+                  data-cena-wartosc={String(kawa.cena250)}
+                >
+                  250 g
+                </button>
+                <button
+                  class="produkt-opcja"
+                  type="button"
+                  aria-pressed="false"
+                  data-gramatura="1 kg"
+                  data-cena-wartosc={String(kawa.cena1000)}
+                >
+                  1 kg
+                </button>
+              </div>
+            </div>
+
+            <!-- Konfigurator: Mielenie -->
+            <div class="produkt-konfig">
+              <p class="produkt-konfig__etykieta" id="etykieta-mielenie">Mielenie</p>
+              <div class="produkt-opcje produkt-opcje--4" role="group" aria-labelledby="etykieta-mielenie">
+                {mielenia.map((m, i) => (
+                  <button
+                    class="produkt-opcja"
+                    type="button"
+                    aria-pressed={i === 0 ? 'true' : 'false'}
+                    data-mielenie={m.id}
+                  >
+                    {m.nazwa}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Cena + przycisk CTA -->
+            <div class="produkt-akcja">
+              <div class="produkt-akcja__cena" aria-live="polite">
+                <span class="produkt-akcja__kwota"><span data-produkt-cena>{kawa.cena250}</span>&nbsp;zł</span>
+                <span class="produkt-akcja__wariant" data-produkt-wariant>250 g · Ziarnista</span>
+              </div>
+              <a class="btn btn-primary produkt-akcja__cta" href={base + 'koszyk.html'}>
+                Dodaj do koszyka
+              </a>
+            </div>
+
+            <!-- Trust-bar -->
+            <p class="produkt-trust mb-0">
+              Najbliższy wypał: wtorek 08:00 · Wysyłka w 24&nbsp;h · Darmowa dostawa od 150&nbsp;zł
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Poniżej linii zgięcia: W filiżance (opis sensoryczny + 3 paski intensywności) -->
+  <section class="produkt-sensoryka" aria-labelledby="filizanka-tytul">
+    <div class="container">
+      <div class="row gy-5 align-items-start">
+        <div class="col-12 col-lg-6">
+          <p class="etykieta">Profil sensoryczny</p>
+          <h2 class="produkt-sekcja-tytul" id="filizanka-tytul">W&nbsp;filiżance</h2>
+          <p class="produkt-opis">
+            Worka Sakaro pochodzi ze stacji myjącej w regionie Gedeb na południu Etiopii, gdzie drobni rolnicy
+            zbierają lokalne odmiany heirloom na wysokości ponad 2000&nbsp;m&nbsp;n.p.m. Chłodne noce spowalniają
+            dojrzewanie owoców, budując wysoką złożoność aromatyczną.
+          </p>
+          <p class="produkt-opis mb-0">
+            Palimy ją jasno, z krótkim rozwinięciem po pierwszym cracku. Na gorąco otwiera się wyraźną herbatą
+            earl grey i kwiatem jaśminu, a w miarę stygnięcia nabiera soczystej słodyczy dojrzałej białej
+            brzoskwini oraz czystego, rześkiego finiszu.
+          </p>
+        </div>
+
+        <div class="col-12 col-lg-5 offset-lg-1">
+          <h3 class="naglowek-dzialu">Intensywność profilu</h3>
+          <dl class="skala">
+            <div class="skala__poz">
+              <div class="skala__naglowek">
+                <dt>Kwasowość</dt>
+                <dd>Wysoka · 4.5 / 5</dd>
+              </div>
+              <div class="skala__tor" aria-hidden="true">
+                <span class="skala__wypelnienie skala__wypelnienie--kwasowosc"></span>
+              </div>
+            </div>
+
+            <div class="skala__poz">
+              <div class="skala__naglowek">
+                <dt>Słodycz</dt>
+                <dd>Wyraźna · 4 / 5</dd>
+              </div>
+              <div class="skala__tor" aria-hidden="true">
+                <span class="skala__wypelnienie skala__wypelnienie--slodycz"></span>
+              </div>
+            </div>
+
+            <div class="skala__poz">
+              <div class="skala__naglowek">
+                <dt>Body</dt>
+                <dd>Lekkie, herbaciane · 2 / 5</dd>
+              </div>
+              <div class="skala__tor" aria-hidden="true">
+                <span class="skala__wypelnienie skala__wypelnienie--body"></span>
+              </div>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kremowy boks: Jak parzymy w palarni (przepis V60) + pas subskrypcji -->
+  <section class="produkt-przepis-sekcja" aria-labelledby="przepis-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <article class="card produkt-przepis">
+            <div class="card-body produkt-przepis__cialo">
+              <div class="row gy-4 align-items-end">
+                <div class="col-12 col-lg-5">
+                  <p class="etykieta produkt-przepis__etykieta">Przepis bazowy · Hario V60</p>
+                  <h2 class="produkt-przepis__tytul" id="przepis-tytul">Jak parzymy w&nbsp;palarni</h2>
+                  <p class="produkt-przepis__wskazowka mb-0">
+                    Zacznij od 45&nbsp;ml preinfuzji przez 35&nbsp;sekund, następnie wlej resztę wody w trzech
+                    równych porcjach po 85&nbsp;ml. Delikatny swirl po ostatnim zalaniu wyrówna ekstrakcję i
+                    podbije kwiatową słodycz.
+                  </p>
+                </div>
+
+                <div class="col-12 col-lg-7">
+                  <dl class="produkt-przepis__siatka">
+                    {przepis.map((p) => (
+                      <div class="produkt-przepis__poz">
+                        <dt>{p.etykieta}</dt>
+                        <dd>{p.wartosc}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Subtelny pas subskrypcji w #2E211B z ramką 1px -->
+      <div class="row">
+        <div class="col-12">
+          <div class="produkt-subskrypcja">
+            <div class="produkt-subskrypcja__tresc">
+              <p class="produkt-subskrypcja__etykieta mb-1">Subskrypcja palarni · −10%</p>
+              <p class="produkt-subskrypcja__tekst mb-0">
+                Pijesz regularnie? Zapisz tę kawę w subskrypcji (−10%) i dostawaj świeży wypał co 2 lub 4 tygodnie.
+              </p>
+            </div>
+            <a class="link-podkreslony" href={base + 'kontakt.html'}>
+              Zamów subskrypcję&nbsp;<span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Inne ziarna z palarni: 3 powiązane kafle w tym samym stylu co sklep.html -->
+  <section class="produkt-powiazane" aria-labelledby="powiazane-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <div class="sklep-katalog__naglowek">
+            <h2 class="naglowek-dzialu mb-0" id="powiazane-tytul">Inne ziarna z palarni</h2>
+            <a class="link-podkreslony" href={base + 'sklep.html'}>
+              Cała oferta&nbsp;<span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-0 siatka-kaw">
+        {powiazane.map((k) => (
+          <div class="col-12 col-md-6 col-xl-4 siatka-kaw__kol">
+            <KartaKawy kawa={k} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Galeria miniaturek + konfigurator gramatury i mielenia w buy-boxie */
+    (function () {
+      var galeria = document.querySelector('[data-galeria]');
+      if (galeria) {
+        var glowne = galeria.querySelector('[data-galeria-glowne]');
+        var miniatury = Array.prototype.slice.call(galeria.querySelectorAll('[data-miniatura]'));
+        miniatury.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            if (!glowne) return;
+            glowne.setAttribute('src', btn.getAttribute('data-src') || '');
+            glowne.setAttribute('srcset', btn.getAttribute('data-srcset') || '');
+            glowne.setAttribute('alt', btn.getAttribute('data-alt') || '');
+            miniatury.forEach(function (m) {
+              m.setAttribute('aria-pressed', String(m === btn));
+            });
+          });
+        });
+      }
+
+      var buybox = document.querySelector('[data-buybox]');
+      if (buybox) {
+        var gramatury = Array.prototype.slice.call(buybox.querySelectorAll('[data-gramatura]'));
+        var mielenia = Array.prototype.slice.call(buybox.querySelectorAll('[data-mielenie]'));
+        var cenaEl = buybox.querySelector('[data-produkt-cena]');
+        var wariantEl = buybox.querySelector('[data-produkt-wariant]');
+
+        var wybranaGramatura = '250 g';
+        var wybraneMielenie = 'Ziarnista';
+
+        function aktualizujWariant() {
+          if (wariantEl) {
+            wariantEl.textContent = wybranaGramatura + ' · ' + wybraneMielenie;
+          }
+        }
+
+        gramatury.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            wybranaGramatura = btn.getAttribute('data-gramatura') || '250 g';
+            var cena = btn.getAttribute('data-cena-wartosc');
+            if (cenaEl && cena) cenaEl.textContent = cena;
+            gramatury.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === btn));
+            });
+            aktualizujWariant();
+          });
+        });
+
+        mielenia.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            wybraneMielenie = (btn.textContent || '').trim();
+            mielenia.forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === btn));
+            });
+            aktualizujWariant();
+          });
+        });
+      }
+    })();
+  </script>
+</Layout>

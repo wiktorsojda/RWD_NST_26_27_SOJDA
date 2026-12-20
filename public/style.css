@@ -2462,3 +2462,1219 @@ img {
     padding-top: 3.25rem;
   }
 }
+
+/* =========================================================
+   8. Kontakt (kontakt.html) – palarnia, formularz, mapa
+   ========================================================= */
+
+.kontakt-winieta {
+  padding-block: 1rem 2.5rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+
+.kontakt-glowna {
+  padding-block: 3rem 4rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+
+/* Lista danych kontaktowych z cienkimi liniami 1px */
+.kontakt-dane {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.kontakt-dane__poz {
+  padding-block: 1.25rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.kontakt-dane__etykieta {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  margin: 0 0 .45rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .78;
+}
+.kontakt-dane__wartosc {
+  margin: 0 0 .35rem;
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+}
+.kontakt-dane__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+.kontakt-dane__link:hover,
+.kontakt-dane__link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.kontakt-dane__opis {
+  margin: 0;
+  font-size: .9375rem;
+  line-height: 1.55;
+  opacity: .82;
+}
+.kontakt-dane__sublink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.kontakt-dane__sublink:hover,
+.kontakt-dane__sublink:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+/* Formularz kontaktowy w stylu editorial */
+.kontakt-formularz {
+  margin-top: 3rem;
+}
+.kontakt-formularz__naglowek {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem 1.25rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.kontakt-formularz__tytul {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  line-height: 1.08;
+}
+.kontakt-formularz__czas {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .78;
+}
+.kontakt-form__etykieta {
+  display: block;
+  margin: 0 0 .35rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .85;
+}
+.kontakt-form .form-control,
+.kontakt-form .form-select {
+  min-height: 44px;
+  padding: .65rem 0;
+  background-color: transparent;
+  color: var(--kolor-tekst);
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--kolor-tekst) 45%, var(--kolor-wiodacy));
+  border-radius: 0;
+  box-shadow: none;
+  font-size: .9375rem;
+}
+.kontakt-form .form-control::placeholder {
+  color: color-mix(in srgb, var(--kolor-tekst) 68%, var(--kolor-wiodacy));
+}
+.kontakt-form .form-control:focus,
+.kontakt-form .form-select:focus {
+  background-color: transparent;
+  color: var(--kolor-tekst);
+  border-bottom-color: var(--kolor-cta);
+  box-shadow: inset 0 -1px 0 var(--kolor-cta);
+}
+.kontakt-form .form-select {
+  background-position: right .25rem center;
+}
+.kontakt-form .form-select option {
+  background: var(--kolor-pomocniczy);
+  color: var(--kolor-tekst);
+}
+.kontakt-form__textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+.kontakt-form__zgoda {
+  font-size: .875rem;
+  line-height: 1.5;
+  opacity: .88;
+}
+.kontakt-form .invalid-feedback {
+  color: var(--kolor-tekst);
+  font-size: .8125rem;
+  padding-left: .65rem;
+  border-left: 2px solid var(--kolor-cta);
+  margin-top: .5rem;
+}
+.kontakt-form.was-validated .form-control:invalid,
+.kontakt-form.was-validated .form-select:invalid {
+  border-bottom-color: var(--kolor-cta);
+  background-image: none;
+}
+.kontakt-form.was-validated .form-control:valid,
+.kontakt-form.was-validated .form-select:valid {
+  border-bottom-color: color-mix(in srgb, var(--kolor-tekst) 65%, var(--kolor-wiodacy));
+  background-image: none;
+}
+.kontakt-status {
+  margin: 1.5rem 0 0;
+  padding: 1.15rem 1.25rem;
+  background: var(--kolor-pomocniczy);
+  border-left: 3px solid var(--kolor-cta);
+  font-size: .9375rem;
+  line-height: 1.55;
+}
+
+/* Mapa w .ratio + pasek dojazdu */
+.kontakt-mapa__pion {
+  display: none;
+}
+.kontakt-mapa {
+  border: 1px solid var(--kolor-pomocniczy);
+  background: var(--kolor-pomocniczy);
+}
+.kontakt-mapa__gora {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  padding: .85rem 1.15rem;
+  border-bottom: 1px solid var(--linia-jasna);
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .82;
+}
+.kontakt-mapa__ratio {
+  background: var(--kolor-wiodacy);
+  overflow: hidden;
+}
+.kontakt-mapa__iframe {
+  border: 0;
+  filter: invert(92%) hue-rotate(180deg) sepia(24%) saturate(75%) brightness(88%) contrast(92%);
+  transition: filter .3s ease;
+}
+.kontakt-mapa__iframe:hover,
+.kontakt-mapa__iframe:focus-visible {
+  filter: invert(92%) hue-rotate(180deg) sepia(18%) saturate(85%) brightness(95%) contrast(96%);
+}
+.kontakt-mapa__dojazd {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem 1rem;
+  padding: .85rem 1.15rem;
+  background: var(--kolor-cta);
+  color: var(--kolor-tekst);
+}
+.kontakt-mapa__tramwaj {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.kontakt-mapa__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: .5rem 1.1rem;
+  background: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease;
+}
+.kontakt-mapa__link:hover,
+.kontakt-mapa__link:focus-visible {
+  background: var(--kolor-wiodacy);
+  color: var(--kolor-tekst);
+}
+
+/* Karta otwartego cuppingu i B2B – jasna kremowa płaszczyzna (#F2ECE6) */
+.kontakt-cupping {
+  margin-top: 2rem;
+  background: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+  --bs-card-color: var(--kolor-wiodacy);
+  --bs-heading-color: var(--kolor-wiodacy);
+}
+.kontakt-cupping__cialo {
+  padding: 2rem 1.5rem;
+}
+.kontakt-cupping__etykieta {
+  color: var(--kolor-wiodacy);
+  opacity: .85;
+  border-left-color: var(--kolor-cta);
+}
+.kontakt-cupping__tytul {
+  margin: 0 0 .85rem;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.1;
+}
+.kontakt-cupping__opis {
+  font-size: .9375rem;
+  line-height: 1.6;
+  opacity: .85;
+}
+.kontakt-cupping__godziny {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .82;
+}
+
+/* Sekcja praktyczna: 3 kolumny z cienkimi liniami 1px */
+.kontakt-praktyczne {
+  padding-block: 3.5rem 4.5rem;
+}
+.kontakt-siatka {
+  border-top: 1px solid var(--kolor-pomocniczy);
+  border-left: 1px solid var(--kolor-pomocniczy);
+}
+.kontakt-siatka__kol {
+  border-right: 1px solid var(--kolor-pomocniczy);
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.kontakt-kafelek .card-body {
+  padding: 1.75rem 1.5rem;
+}
+.kontakt-kafelek__nr {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding-left: .6rem;
+  border-left: 2px solid var(--kolor-cta);
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+.kontakt-kafelek__tytul {
+  margin: 0 0 .75rem;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+.kontakt-kafelek__opis {
+  font-size: .9375rem;
+  line-height: 1.6;
+  opacity: .82;
+}
+
+@media (min-width: 768px) {
+  .kontakt-cupping__prawa {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+@media (min-width: 992px) {
+  .kontakt-winieta {
+    padding-block: 1.5rem 3.5rem;
+  }
+  .kontakt-glowna {
+    padding-block: 4.5rem 5.5rem;
+  }
+  .kontakt-mapa-kadr {
+    display: flex;
+    align-items: stretch;
+    gap: .85rem;
+  }
+  .kontakt-mapa__pion {
+    display: block;
+    align-self: flex-end;
+    padding-bottom: .5rem;
+  }
+  .kontakt-mapa {
+    flex: 1 1 auto;
+  }
+  .kontakt-cupping__cialo {
+    padding: 2.25rem;
+  }
+  .kontakt-praktyczne {
+    padding-block: 4.5rem 6rem;
+  }
+  .kontakt-kafelek .card-body {
+    padding: 2rem;
+  }
+}
+
+/* =========================================================
+   9. Produkt (produkt.html) – karta kawy i buy-box
+   ========================================================= */
+
+.produkt-sciezka {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+
+.produkt-glowna {
+  padding-block: 2rem 3.5rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+
+/* Galeria produktu: ostre 4/5 + 3 miniatury */
+.produkt-galeria__kadr {
+  position: relative;
+  border: 1px solid var(--kolor-pomocniczy);
+  overflow: hidden;
+}
+.produkt-galeria__zdjecie {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.produkt-miniatury {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .75rem;
+}
+.produkt-miniatura {
+  display: flex;
+  flex-direction: column;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--kolor-pomocniczy);
+  border-radius: 0;
+  color: var(--kolor-tekst);
+  text-align: left;
+  opacity: .72;
+  transition: border-color .2s ease, opacity .2s ease;
+}
+.produkt-miniatura:hover,
+.produkt-miniatura:focus-visible {
+  opacity: 1;
+  border-color: var(--linia-jasna);
+}
+.produkt-miniatura[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--kolor-tekst);
+}
+.produkt-miniatura__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.produkt-miniatura__podpis {
+  display: block;
+  padding: .45rem .6rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Buy-box */
+.produkt-buybox__tytul {
+  margin: 0 0 .65rem;
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+}
+.produkt-buybox__nuty {
+  margin: 0 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: .88;
+}
+
+/* Siatka parametrów 2x2 z cienkimi liniami 1px */
+.produkt-spec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--linia-jasna);
+  border-left: 1px solid var(--linia-jasna);
+}
+.produkt-spec__poz {
+  padding: .85rem 1rem;
+  border-right: 1px solid var(--linia-jasna);
+  border-bottom: 1px solid var(--linia-jasna);
+}
+.produkt-spec__poz dt {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .72;
+}
+.produkt-spec__poz dd {
+  margin: .25rem 0 0;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+/* Konfigurator: ostre przyciski bez <select> */
+.produkt-konfig {
+  margin-bottom: 1.5rem;
+}
+.produkt-konfig__etykieta {
+  margin: 0 0 .55rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+.produkt-opcje {
+  display: grid;
+  gap: .5rem;
+}
+.produkt-opcje--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.produkt-opcje--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.produkt-opcja {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  background: transparent;
+  border: 1px solid var(--linia-jasna);
+  border-radius: 0;
+  color: var(--kolor-tekst);
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.produkt-opcja:hover,
+.produkt-opcja:focus-visible {
+  border-color: var(--kolor-tekst);
+}
+.produkt-opcja[aria-pressed="true"] {
+  background: var(--kolor-tekst);
+  border-color: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+}
+
+/* Cena + przycisk CTA + trust-bar */
+.produkt-akcja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-akcja__cena {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 7.5rem;
+}
+.produkt-akcja__kwota {
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.produkt-akcja__wariant {
+  margin-top: .35rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  opacity: .75;
+}
+.produkt-akcja__cta {
+  flex: 1 1 13rem;
+  min-height: 54px;
+}
+.produkt-trust {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+  font-size: .8125rem;
+  line-height: 1.55;
+  opacity: .8;
+}
+
+/* Sekcja: W filiżance (opis sensoryczny + 3 paski 2px) */
+.produkt-sensoryka {
+  padding-block: 3.5rem 4rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-sekcja-tytul {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  line-height: 1.08;
+}
+.produkt-opis {
+  margin: 0 0 1.15rem;
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: .88;
+}
+.skala {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.skala__naglowek {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem 1rem;
+  margin-bottom: .65rem;
+}
+.skala__naglowek dt {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.skala__naglowek dd {
+  margin: 0;
+  font-size: .875rem;
+  opacity: .82;
+}
+.skala__tor {
+  width: 100%;
+  height: 2px;
+  background: var(--linia-jasna);
+}
+.skala__wypelnienie {
+  display: block;
+  height: 100%;
+  background: var(--kolor-tekst);
+}
+.skala__wypelnienie--kwasowosc {
+  width: 90%;
+}
+.skala__wypelnienie--slodycz {
+  width: 80%;
+}
+.skala__wypelnienie--body {
+  width: 40%;
+}
+
+/* Kremowy boks: Jak parzymy w palarni + pas subskrypcji */
+.produkt-przepis-sekcja {
+  padding-block: 3.5rem 4rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-przepis {
+  background: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+  --bs-card-color: var(--kolor-wiodacy);
+  --bs-heading-color: var(--kolor-wiodacy);
+}
+.produkt-przepis__cialo {
+  padding: 2rem 1.5rem;
+}
+.produkt-przepis__etykieta {
+  color: var(--kolor-wiodacy);
+  opacity: .85;
+  border-left-color: var(--kolor-cta);
+}
+.produkt-przepis__tytul {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.08;
+}
+.produkt-przepis__wskazowka {
+  font-size: .9375rem;
+  line-height: 1.65;
+  opacity: .86;
+}
+.produkt-przepis__siatka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+}
+.produkt-przepis__poz {
+  padding: 1.15rem 1rem;
+  border-right: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+}
+.produkt-przepis__poz dt {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .75;
+}
+.produkt-przepis__poz dd {
+  margin: .4rem 0 0;
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Subtelny pas subskrypcji w #2E211B z ramką 1px */
+.produkt-subskrypcja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--kolor-pomocniczy);
+  border: 1px solid var(--linia-jasna);
+}
+.produkt-subskrypcja__etykieta {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+.produkt-subskrypcja__tekst {
+  font-size: .9375rem;
+  line-height: 1.55;
+  opacity: .92;
+}
+
+/* Inne ziarna z palarni */
+.produkt-powiazane {
+  padding-block: 3.5rem 5rem;
+}
+
+@media (min-width: 576px) {
+  .produkt-opcje--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .produkt-glowna {
+    padding-block: 3rem 5rem;
+  }
+  .row > .produkt-kol-lewa {
+    width: 55%;
+  }
+  .row > .produkt-kol-prawa {
+    width: 45%;
+    padding-left: 2.5rem;
+  }
+  .produkt-buybox {
+    position: sticky;
+    top: 7rem;
+  }
+  .produkt-sensoryka {
+    padding-block: 5rem 5.5rem;
+  }
+  .produkt-przepis-sekcja {
+    padding-block: 5rem 5.5rem;
+  }
+  .produkt-przepis__cialo {
+    padding: 3rem;
+  }
+  .produkt-przepis__poz {
+    padding: 1.5rem 1.35rem;
+  }
+  .produkt-powiazane {
+    padding-block: 5rem 6rem;
+  }
+}
+
+/* =========================================================
+   8. Subtelne animacje wejść (tylko transform + opacity, bez zmian układu – K9)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero: kolejne wejście treści przy załadowaniu; zdjęcie (LCP) bez animacji */
+  @keyframes wejscie-hero {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes wejscie-hero-tytul {
+    from { transform: translateY(12px); }
+    to { transform: none; }
+  }
+  .hero__tresc > *,
+  .hero__parametry {
+    animation: wejscie-hero .6s cubic-bezier(.2, .7, .2, 1) both;
+  }
+  .hero__tresc > h1 {
+    animation-name: wejscie-hero-tytul;
+  }
+  .hero__tresc > :nth-child(2) { animation-delay: .08s; }
+  .hero__tresc > :nth-child(3) { animation-delay: .16s; }
+  .hero__tresc > :nth-child(4) { animation-delay: .24s; }
+  .hero__parametry { animation-delay: .32s; }
+
+  /* Wejścia przy przewijaniu: klasa .wejscie dodawana przez skrypt w Layout.astro */
+  .wejscie {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1);
+  }
+  .wejscie.jest-widoczny {
+    opacity: 1;
+    transform: none;
+  }
+  /* Karty w jednym rzędzie wchodzą jedna po drugiej */
+  .siatka-kaw__kol.wejscie:nth-child(3n + 2),
+  .col-lg-4:nth-child(2) > .karta-liczba.wejscie { transition-delay: .08s; }
+  .siatka-kaw__kol.wejscie:nth-child(3n + 3) { transition-delay: .16s; }
+}
+
+/* Desktop: zdjęcia w kadrach editorial odsłaniane zasłoną, metka CTA chwilę później */
+@media (prefers-reduced-motion: no-preference) and (min-width: 992px) {
+  .kadr-editorial.wejscie,
+  .o-nas__media.wejscie {
+    opacity: 1;
+    transform: none;
+  }
+  .kadr-editorial.wejscie .kadr-editorial__zdjecie,
+  .o-nas__media.wejscie img {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path .9s cubic-bezier(.65, 0, .35, 1);
+  }
+  .kadr-editorial.wejscie.jest-widoczny .kadr-editorial__zdjecie,
+  .o-nas__media.wejscie.jest-widoczny img {
+    clip-path: inset(0);
+  }
+  .kadr-editorial.wejscie .kadr-editorial__metka {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity .5s ease .6s, transform .5s ease .6s;
+  }
+  .kadr-editorial.wejscie.jest-widoczny .kadr-editorial__metka {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* =========================================================
+   9. Produkt (produkt.html) – karta kawy i buy-box
+   ========================================================= */
+
+.produkt-sciezka {
+  padding-block: .75rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+
+.produkt-glowna {
+  padding-block: 2rem 3.5rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+
+/* Galeria produktu: ostre 4/5 + 3 miniatury */
+.produkt-galeria__kadr {
+  position: relative;
+  border: 1px solid var(--kolor-pomocniczy);
+  overflow: hidden;
+}
+.produkt-galeria__zdjecie {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+.produkt-miniatury {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  margin-top: .75rem;
+}
+.produkt-miniatura {
+  display: flex;
+  flex-direction: column;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--kolor-pomocniczy);
+  border-radius: 0;
+  color: var(--kolor-tekst);
+  text-align: left;
+  opacity: .72;
+  transition: border-color .2s ease, opacity .2s ease;
+}
+.produkt-miniatura:hover,
+.produkt-miniatura:focus-visible {
+  opacity: 1;
+  border-color: var(--linia-jasna);
+}
+.produkt-miniatura[aria-pressed="true"] {
+  opacity: 1;
+  border-color: var(--kolor-tekst);
+}
+.produkt-miniatura__img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.produkt-miniatura__podpis {
+  display: block;
+  padding: .45rem .6rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+
+/* Buy-box */
+.produkt-buybox__tytul {
+  margin: 0 0 .65rem;
+  font-size: clamp(2rem, 4.2vw, 3.15rem);
+  line-height: 1.04;
+  letter-spacing: -.02em;
+}
+.produkt-buybox__nuty {
+  margin: 0 0 1.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: .88;
+}
+
+/* Siatka parametrów 2x2 z cienkimi liniami 1px */
+.produkt-spec {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0 0 2rem;
+  border-top: 1px solid var(--linia-jasna);
+  border-left: 1px solid var(--linia-jasna);
+}
+.produkt-spec__poz {
+  padding: .85rem 1rem;
+  border-right: 1px solid var(--linia-jasna);
+  border-bottom: 1px solid var(--linia-jasna);
+}
+.produkt-spec__poz dt {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .72;
+}
+.produkt-spec__poz dd {
+  margin: .25rem 0 0;
+  font-size: .9375rem;
+  font-weight: 600;
+}
+
+/* Konfigurator: ostre przyciski bez <select> */
+.produkt-konfig {
+  margin-bottom: 1.5rem;
+}
+.produkt-konfig__etykieta {
+  margin: 0 0 .55rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+.produkt-opcje {
+  display: grid;
+  gap: .5rem;
+}
+.produkt-opcje--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.produkt-opcje--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.produkt-opcja {
+  min-width: 44px;
+  min-height: 44px;
+  padding: .6rem .75rem;
+  background: transparent;
+  border: 1px solid var(--linia-jasna);
+  border-radius: 0;
+  color: var(--kolor-tekst);
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.produkt-opcja:hover,
+.produkt-opcja:focus-visible {
+  border-color: var(--kolor-tekst);
+}
+.produkt-opcja[aria-pressed="true"] {
+  background: var(--kolor-tekst);
+  border-color: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+}
+
+/* Cena + przycisk CTA + trust-bar */
+.produkt-akcja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 1rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-akcja__cena {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 7.5rem;
+}
+.produkt-akcja__kwota {
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.85rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1;
+}
+.produkt-akcja__wariant {
+  margin-top: .35rem;
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  opacity: .75;
+}
+.produkt-akcja__cta {
+  flex: 1 1 13rem;
+  min-height: 54px;
+}
+.produkt-trust {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--kolor-pomocniczy);
+  font-size: .8125rem;
+  line-height: 1.55;
+  opacity: .8;
+}
+
+/* Sekcja: W filiżance (opis sensoryczny + 3 paski 2px) */
+.produkt-sensoryka {
+  padding-block: 3.5rem 4rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-sekcja-tytul {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.85rem, 3.6vw, 2.85rem);
+  line-height: 1.08;
+}
+.produkt-opis {
+  margin: 0 0 1.15rem;
+  max-width: 58ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: .88;
+}
+.skala {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+.skala__naglowek {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .35rem 1rem;
+  margin-bottom: .65rem;
+}
+.skala__naglowek dt {
+  font-family: var(--font-tekst);
+  font-size: .75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+}
+.skala__naglowek dd {
+  margin: 0;
+  font-size: .875rem;
+  opacity: .82;
+}
+.skala__tor {
+  width: 100%;
+  height: 2px;
+  background: var(--linia-jasna);
+}
+.skala__wypelnienie {
+  display: block;
+  height: 100%;
+  background: var(--kolor-tekst);
+}
+.skala__wypelnienie--kwasowosc {
+  width: 90%;
+}
+.skala__wypelnienie--slodycz {
+  width: 80%;
+}
+.skala__wypelnienie--body {
+  width: 40%;
+}
+
+/* Kremowy boks: Jak parzymy w palarni + pas subskrypcji */
+.produkt-przepis-sekcja {
+  padding-block: 3.5rem 4rem;
+  border-bottom: 1px solid var(--kolor-pomocniczy);
+}
+.produkt-przepis {
+  background: var(--kolor-tekst);
+  color: var(--kolor-wiodacy);
+  --bs-card-color: var(--kolor-wiodacy);
+  --bs-heading-color: var(--kolor-wiodacy);
+}
+.produkt-przepis__cialo {
+  padding: 2rem 1.5rem;
+}
+.produkt-przepis__etykieta {
+  color: var(--kolor-wiodacy);
+  opacity: .85;
+  border-left-color: var(--kolor-cta);
+}
+.produkt-przepis__tytul {
+  margin: 0 0 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.08;
+}
+.produkt-przepis__wskazowka {
+  font-size: .9375rem;
+  line-height: 1.65;
+  opacity: .86;
+}
+.produkt-przepis__siatka {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+}
+.produkt-przepis__poz {
+  padding: 1.15rem 1rem;
+  border-right: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--kolor-wiodacy) 20%, transparent);
+}
+.produkt-przepis__poz dt {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  opacity: .75;
+}
+.produkt-przepis__poz dd {
+  margin: .4rem 0 0;
+  font-family: var(--font-naglowki);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Subtelny pas subskrypcji w #2E211B z ramką 1px */
+.produkt-subskrypcja {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 2rem;
+  padding: 1.5rem 1.75rem;
+  background: var(--kolor-pomocniczy);
+  border: 1px solid var(--linia-jasna);
+}
+.produkt-subskrypcja__etykieta {
+  font-family: var(--font-tekst);
+  font-size: .6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  opacity: .8;
+}
+.produkt-subskrypcja__tekst {
+  font-size: .9375rem;
+  line-height: 1.55;
+  opacity: .92;
+}
+
+/* Inne ziarna z palarni */
+.produkt-powiazane {
+  padding-block: 3.5rem 5rem;
+}
+
+@media (min-width: 576px) {
+  .produkt-opcje--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .produkt-glowna {
+    padding-block: 3rem 5rem;
+  }
+  .row > .produkt-kol-lewa {
+    width: 55%;
+  }
+  .row > .produkt-kol-prawa {
+    width: 45%;
+    padding-left: 2.5rem;
+  }
+  .produkt-buybox {
+    position: sticky;
+    top: 7rem;
+  }
+  .produkt-sensoryka {
+    padding-block: 5rem 5.5rem;
+  }
+  .produkt-przepis-sekcja {
+    padding-block: 5rem 5.5rem;
+  }
+  .produkt-przepis__cialo {
+    padding: 3rem;
+  }
+  .produkt-przepis__poz {
+    padding: 1.5rem 1.35rem;
+  }
+  .produkt-powiazane {
+    padding-block: 5rem 6rem;
+  }
+}

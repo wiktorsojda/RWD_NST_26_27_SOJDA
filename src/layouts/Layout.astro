@@ -37,6 +37,32 @@ const ogImageUrl = new URL(base + ogImage, Astro.site).href;
       <slot />
     </main>
     <Footer />
+    <script>
+      /* Subtelne wejścia sekcji przy przewijaniu (tylko gdy użytkownik nie wyłączył animacji).
+         Bez JS albo przy reduced-motion treść jest od razu widoczna. */
+      const ruch = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+      if (ruch && 'IntersectionObserver' in window) {
+        const cele = document.querySelectorAll<HTMLElement>(
+          'main section h2:not(.naglowek-dzialu), .karta-liczba, .siatka-kaw__kol, .karta-wpis, .lista-oferta, .o-nas__media, .kadr-editorial'
+        );
+        const obserwator = new IntersectionObserver(
+          (wpisy) => {
+            wpisy.forEach((w) => {
+              if (!w.isIntersecting) return;
+              w.target.classList.add('jest-widoczny');
+              obserwator.unobserve(w.target);
+            });
+          },
+          { rootMargin: '0px 0px -10% 0px', threshold: 0.12 }
+        );
+        cele.forEach((el) => {
+          /* Elementy widoczne już przy wejściu na stronę nie znikają na moment */
+          if (el.getBoundingClientRect().top < window.innerHeight * 0.9) return;
+          el.classList.add('wejscie');
+          obserwator.observe(el);
+        });
+      }
+    </script>
     <script is:inline src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
   </body>
 </html>
