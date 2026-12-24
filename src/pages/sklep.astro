@@ -56,7 +56,8 @@ const jsonLd = {
   title="Sklep: kawa ziarnista speciality | Slow Burn Roastery"
   description="Kup świeżo paloną kawę speciality z palarni na Zabłociu: single origin z Etiopii, Kenii, Kolumbii i Brazylii na przelew, espresso i omni. Wysyłka w 24 h."
   jsonLd={jsonLd}
-  ogImage="img/kawa-yirgacheffe.jpg"
+  ogImage="img/blog-gedeo.jpg"
+  animacje={false}
 >
   <!-- Winieta sklepu -->
   <section class="sklep-winieta" aria-labelledby="sklep-tytul">
@@ -87,20 +88,23 @@ const jsonLd = {
       <div class="row">
         <div class="col-12">
           <div class="filtry-pasek sklep-filtry-pasek">
-            <ul class="filtry" aria-label="Filtruj kawy według przeznaczenia">
-              <li>
-                <button class="filtry__przycisk" type="button" data-przeznaczenie="wszystkie" aria-pressed="true">
-                  Wszystkie ({KAWY.length})
-                </button>
-              </li>
-              {PRZEZNACZENIA.map((p) => (
+            <div class="sklep-filtry-grupa">
+              <span class="sklep-filtry-grupa__etykieta" id="etykieta-metoda">Metoda:</span>
+              <ul class="filtry" aria-labelledby="etykieta-metoda">
                 <li>
-                  <button class="filtry__przycisk" type="button" data-przeznaczenie={p.id} aria-pressed="false">
-                    {p.nazwa} ({licznik(p.id)})
+                  <button class="filtry__przycisk" type="button" data-przeznaczenie="wszystkie" aria-pressed="true">
+                    Wszystkie ({KAWY.length})
                   </button>
                 </li>
-              ))}
-            </ul>
+                {PRZEZNACZENIA.map((p) => (
+                  <li>
+                    <button class="filtry__przycisk" type="button" data-przeznaczenie={p.id} aria-pressed="false">
+                      {p.nazwa} ({licznik(p.id)})
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <p class="sklep-filtry-pasek__jakosc">100% specialty · 86+ pkt SCA</p>
           </div>
         </div>
@@ -228,7 +232,7 @@ const jsonLd = {
             <p class="sklep-katalog__licznik mb-0" role="status" data-sklep-licznik>{KAWY.length} pozycji w palarni</p>
           </div>
 
-          <div class="row g-0 siatka-kaw" data-sklep-siatka>
+          <div class="row siatka-kaw" data-sklep-siatka>
             {KAWY.map((k, i) => (
               <div
                 class="col-12 col-md-6 col-xl-4 siatka-kaw__kol"
@@ -244,12 +248,14 @@ const jsonLd = {
               </div>
             ))}
 
-            <div class="col-12 subskrypcja-pasek" data-subskrypcja>
-              <p class="subskrypcja-pasek__etykieta mb-0">Subskrypcja palarni</p>
-              <p class="subskrypcja-pasek__tekst mb-0">Stała dostawa co miesiąc, oszczędzasz 15% na każdym wypale.</p>
-              <a class="subskrypcja-pasek__link" href={base + 'kontakt.html'}>
-                Wybierz subskrypcję&nbsp;<span aria-hidden="true">→</span>
-              </a>
+            <div class="col-12 subskrypcja-wiersz" data-subskrypcja>
+              <div class="subskrypcja-pasek">
+                <p class="subskrypcja-pasek__etykieta mb-0">Subskrypcja palarni</p>
+                <p class="subskrypcja-pasek__tekst mb-0">Stała dostawa co miesiąc, oszczędzasz 15% na każdym wypale.</p>
+                <a class="subskrypcja-pasek__link" href={base + 'kontakt.html'}>
+                  Wybierz subskrypcję&nbsp;<span aria-hidden="true">→</span>
+                </a>
+              </div>
             </div>
           </div>
 

@@ -1,0 +1,228 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Kroki from '../components/Kroki.astro';
+import { srcsetObrazu } from '../lib/obrazy';
+import { formatujSca, nazwaPrzeznaczenia } from '../lib/kawy';
+import { DARMOWA_DOSTAWA_OD, KOSZYK, cenaPozycji, sumaProduktow, zl } from '../lib/koszyk';
+import { jsonLdStrony } from '../lib/organizacja';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const opis =
+  'Twój koszyk w palarni Slow Burn Roastery: sprawdź wybrane kawy speciality, zmień ilość lub opakowanie i przejdź do zamówienia.';
+const jsonLd = jsonLdStrony('Koszyk – Slow Burn Roastery', 'koszyk.html', opis);
+const suma = sumaProduktow();
+const liczbaSztuk = KOSZYK.reduce((s, p) => s + p.ilosc, 0);
+---
+<Layout title="Koszyk | Slow Burn Roastery" description={opis} jsonLd={jsonLd}>
+  <section class="sklep-winieta" aria-labelledby="koszyk-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item"><a href={base + 'sklep.html'}>Sklep</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Koszyk</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="row align-items-end g-4">
+        <div class="col-12 col-lg-8">
+          <h1 class="sklep-winieta__tytul" id="koszyk-tytul">Twój koszyk</h1>
+        </div>
+        <div class="col-12 col-lg-4">
+          <dl class="sklep-winieta__info">
+            <dt>Najbliższy wypał</dt>
+            <dd>Wtorek · 08:00</dd>
+            <dd class="sklep-winieta__dopisek">Darmowa dostawa od {DARMOWA_DOSTAWA_OD} zł</dd>
+          </dl>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <Kroki aktywny={1} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zakup" aria-label="Zawartość koszyka i podsumowanie">
+    <div class="container">
+      <div class="row gx-4 gy-5 gx-xl-5">
+        <div class="col-12 col-lg-8">
+          <div class="sklep-katalog__naglowek">
+            <h2 class="naglowek-dzialu mb-0">Wybrane kawy</h2>
+            <p class="sklep-katalog__licznik mb-0" role="status" data-koszyk-licznik>{liczbaSztuk} szt.</p>
+          </div>
+
+          <div class="table-responsive" data-koszyk-tabela>
+            <table class="table tabela tabela--stos tabela--koszyk align-middle mb-0">
+              <caption class="visually-hidden">Produkty w koszyku z ceną, ilością i sumą</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Kawa</th>
+                  <th scope="col">Cena</th>
+                  <th scope="col">Ilość</th>
+                  <th scope="col" class="text-end">Suma</th>
+                  <th scope="col"><span class="visually-hidden">Usuń</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                {KOSZYK.map((p, i) => (
+                  <tr data-pozycja data-cena={String(cenaPozycji(p))}>
+                    <td>
+                      <div class="tabela-produkt">
+                        <img
+                          class="tabela-produkt__zdjecie d-none d-md-block"
+                          src={base + 'img/' + p.kawa.zdjecie}
+                          srcset={srcsetObrazu(p.kawa.zdjecie, base)}
+                          sizes="96px"
+                          alt={p.kawa.alt}
+                          width="1200"
+                          height="800"
+                          loading="lazy"
+                        />
+                        <div>
+                          <p class="karta-kawy__meta mb-1">
+                            {p.kawa.kraj} · {nazwaPrzeznaczenia(p.kawa.przeznaczenie)} · {formatujSca(p.kawa.sca)} SCA
+                          </p>
+                          <a class="tabela-produkt__nazwa" href={base + 'produkt.html'}>{p.kawa.nazwa}</a>
+                          <p class="tabela-produkt__wariant mb-0">Opakowanie {p.gramatura}<span class="d-md-none"> · {zl(cenaPozycji(p))}</span></p>
+                        </div>
+                      </div>
+                    </td>
+                    <td class="text-nowrap tabela__cena">{zl(cenaPozycji(p))}</td>
+                    <td>
+                      <label class="visually-hidden" for={`ilosc-${i}`}>Ilość: {p.kawa.nazwa}</label>
+                      <input
+                        class="form-control tabela__ilosc"
+                        id={`ilosc-${i}`}
+                        type="number"
+                        inputmode="numeric"
+                        min="1"
+                        max="20"
+                        value={String(p.ilosc)}
+                        data-ilosc
+                      />
+                    </td>
+                    <td class="text-end text-nowrap fw-semibold" data-suma-pozycji>{zl(cenaPozycji(p) * p.ilosc)}</td>
+                    <td class="text-end">
+                      <button class="tabela__usun" type="button" aria-label={`Usuń z koszyka: ${p.kawa.nazwa}`} data-usun>
+                        <span aria-hidden="true">×</span>
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <p class="blog-pusto mt-4" data-koszyk-pusto hidden>
+            Koszyk jest pusty. <a class="link-podkreslony" href={base + 'sklep.html'}>Wróć do sklepu</a>
+          </p>
+
+          <div class="zakup__pod-tabela">
+            <a class="btn btn-outline-light" href={base + 'sklep.html'}>
+              <span aria-hidden="true">←</span>&nbsp;Kontynuuj zakupy
+            </a>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-4">
+          <aside class="podsumowanie" aria-labelledby="podsumowanie-tytul">
+            <h2 class="podsumowanie__tytul" id="podsumowanie-tytul">Podsumowanie</h2>
+            <dl class="podsumowanie__lista">
+              <div>
+                <dt>Produkty</dt>
+                <dd data-suma-produktow>{zl(suma)}</dd>
+              </div>
+              <div>
+                <dt>Dostawa</dt>
+                <dd data-dostawa>{suma >= DARMOWA_DOSTAWA_OD ? 'Gratis' : 'od 12,99 zł'}</dd>
+              </div>
+              <div class="podsumowanie__razem">
+                <dt>Razem</dt>
+                <dd data-razem>{zl(suma)}</dd>
+              </div>
+            </dl>
+
+            <form class="kontakt-form podsumowanie__kod" action={base + 'koszyk.html'} method="get" data-kod-form>
+              <label class="form-label kontakt-form__etykieta" for="kod-rabatowy">Kod rabatowy</label>
+              <div class="d-flex gap-2">
+                <input class="form-control" id="kod-rabatowy" name="kod" type="text" autocomplete="off" placeholder="np. ZABLOCIE10" />
+                <button class="btn btn-outline-light" type="submit">Użyj</button>
+              </div>
+              <p class="podsumowanie__uwaga mb-0" role="status" data-kod-komunikat></p>
+            </form>
+
+            <a class="btn btn-primary hero__cta w-100" href={base + 'zamowienie.html'} data-do-zamowienia>
+              Przejdź do zamówienia
+            </a>
+            <p class="podsumowanie__uwaga mb-0">Kawę palimy pod Twoje zamówienie. Wysyłka w 24 h od zakończenia chłodzenia.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Koszyk: zmiana ilości, usuwanie pozycji, przeliczanie sum */
+    (function () {
+      var wiersze = Array.prototype.slice.call(document.querySelectorAll('[data-pozycja]'));
+      var tabela = document.querySelector('[data-koszyk-tabela]');
+      var pusto = document.querySelector('[data-koszyk-pusto]');
+      var licznik = document.querySelector('[data-koszyk-licznik]');
+      var sumaEl = document.querySelector('[data-suma-produktow]');
+      var dostawaEl = document.querySelector('[data-dostawa]');
+      var razemEl = document.querySelector('[data-razem]');
+      var dalej = document.querySelector('[data-do-zamowienia]');
+      var kodForm = document.querySelector('[data-kod-form]');
+      var kodKomunikat = document.querySelector('[data-kod-komunikat]');
+      var rabat = 0;
+      var DARMOWA = 150;
+
+      function zl(k) {
+        return k.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      }
+      function przelicz() {
+        var suma = 0, sztuk = 0;
+        wiersze.forEach(function (w) {
+          if (!w.isConnected) return;
+          var pole = w.querySelector('[data-ilosc]');
+          var ilosc = Math.max(1, Math.min(20, parseInt(pole.value, 10) || 1));
+          pole.value = ilosc;
+          var wartosc = parseFloat(w.getAttribute('data-cena')) * ilosc;
+          w.querySelector('[data-suma-pozycji]').textContent = zl(wartosc);
+          suma += wartosc;
+          sztuk += ilosc;
+        });
+        var poRabacie = suma * (1 - rabat);
+        sumaEl.textContent = zl(suma);
+        dostawaEl.textContent = poRabacie >= DARMOWA ? 'Gratis' : 'od 12,99 zł';
+        razemEl.textContent = zl(poRabacie);
+        licznik.textContent = sztuk + ' szt.';
+        var brak = sztuk === 0;
+        tabela.hidden = brak;
+        pusto.hidden = !brak;
+        dalej.classList.toggle('disabled', brak);
+        if (brak) dalej.setAttribute('aria-disabled', 'true');
+      }
+
+      wiersze.forEach(function (w) {
+        w.querySelector('[data-ilosc]').addEventListener('change', przelicz);
+        w.querySelector('[data-usun]').addEventListener('click', function () {
+          w.remove();
+          przelicz();
+        });
+      });
+      kodForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var kod = kodForm.querySelector('input').value.trim().toUpperCase();
+        rabat = kod === 'ZABLOCIE10' ? 0.1 : 0;
+        kodKomunikat.textContent = !kod ? '' : rabat ? 'Kod przyjęty: −10% na kawę.' : 'Nie znamy tego kodu.';
+        przelicz();
+      });
+    })();
+  </script>
+</Layout>

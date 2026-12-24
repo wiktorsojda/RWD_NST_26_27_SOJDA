@@ -31,16 +31,16 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     </h3>
     <p class="karta-kawy__nuty">{k.nuty.join(' · ')}</p>
     <div class="karta-kawy__stopka">
-      <div class="d-flex align-items-center gap-2">
-        <p class="karta-kawy__cena mb-0" aria-live="polite">
-          <span data-cena>{k.cena250}</span>&nbsp;zł
-        </p>
+      <div class="karta-kawy__wiersz">
         <div class="gramatura" role="group" aria-label={`Wybierz opakowanie: ${k.nazwa}`}>
           <button class="gramatura__opcja" type="button" aria-pressed="true" data-cena-opcji={String(k.cena250)}>250 g</button>
           <button class="gramatura__opcja" type="button" aria-pressed="false" data-cena-opcji={String(k.cena1000)}>1 kg</button>
         </div>
+        <p class="karta-kawy__cena mb-0" aria-live="polite">
+          <span data-cena>{k.cena250}</span>&nbsp;zł
+        </p>
       </div>
-      <a class="btn btn-primary" href={base + 'koszyk.html'} aria-label={`Dodaj do koszyka: ${k.nazwa}`}>Do koszyka</a>
+      <a class="btn btn-primary karta-kawy__cta" href={base + 'koszyk.html'} aria-label={`Dodaj do koszyka: ${k.nazwa}`}>Do koszyka</a>
     </div>
   </div>
 </article>

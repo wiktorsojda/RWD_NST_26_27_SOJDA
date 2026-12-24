@@ -55,8 +55,8 @@ export const WYROZNIONA: Kawa = {
   wypal: '2026-12-15',
   cena250: 68,
   cena1000: 236,
-  zdjecie: 'kawa-yirgacheffe.jpg',
-  alt: 'Papierowa paczka kawy Yirgacheffe Worka Sakaro na kamiennej desce z rozsypanymi ziarnami',
+  zdjecie: 'blog-gedeo.jpg',
+  alt: 'Przelewowe parzenie kawy Yirgacheffe Worka Sakaro w szklanym Chemexie na ciemnym tle',
   opis:
     'Jasny, niezwykle czysty wypał z południa Etiopii. W filiżance dominuje świeża bergamotka, kwiat jaśminu i soczysta biała brzoskwinia.',
 };

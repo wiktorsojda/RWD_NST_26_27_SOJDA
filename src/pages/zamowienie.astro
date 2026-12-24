@@ -1,0 +1,221 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Kroki from '../components/Kroki.astro';
+import { DARMOWA_DOSTAWA_OD, DOSTAWY, KOSZYK, cenaPozycji, sumaProduktow, zl } from '../lib/koszyk';
+import { jsonLdStrony } from '../lib/organizacja';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const opis =
+  'Złóż zamówienie w palarni Slow Burn Roastery: podaj dane, wybierz paczkomat, kuriera lub odbiór na Zabłociu i formę płatności.';
+const jsonLd = jsonLdStrony('Zamówienie – Slow Burn Roastery', 'zamowienie.html', opis);
+const suma = sumaProduktow();
+const gratis = suma >= DARMOWA_DOSTAWA_OD;
+const PLATNOSCI = [
+  { id: 'blik', nazwa: 'BLIK' },
+  { id: 'karta', nazwa: 'Karta płatnicza' },
+  { id: 'przelew', nazwa: 'Szybki przelew' },
+];
+---
+<Layout title="Zamówienie: dane i dostawa | Slow Burn Roastery" description={opis} jsonLd={jsonLd}>
+  <section class="sklep-winieta" aria-labelledby="zamowienie-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item"><a href={base + 'sklep.html'}>Sklep</a></li>
+              <li class="breadcrumb-item"><a href={base + 'koszyk.html'}>Koszyk</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Zamówienie</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="row align-items-end g-4">
+        <div class="col-12 col-lg-8">
+          <h1 class="sklep-winieta__tytul" id="zamowienie-tytul">Dane i&nbsp;dostawa</h1>
+        </div>
+        <div class="col-12 col-lg-4">
+          <dl class="sklep-winieta__info">
+            <dt>Bezpieczne zamówienie</dt>
+            <dd>Płatność po potwierdzeniu</dd>
+            <dd class="sklep-winieta__dopisek">Masz konto? <a href={base + 'konto.html'}>Przejdź do panelu</a></dd>
+          </dl>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-12">
+          <Kroki aktywny={2} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zakup" aria-label="Formularz zamówienia i podsumowanie">
+    <div class="container">
+      <div class="row gx-4 gy-5 gx-xl-5">
+        <div class="col-12 col-lg-7">
+          <form class="kontakt-form zamowienie-form" action={base + 'konto.html'} method="get" data-zamowienie-form>
+            <fieldset class="zamowienie-form__blok">
+              <legend class="naglowek-dzialu">01 · Dane kontaktowe</legend>
+              <div class="row g-4">
+                <div class="col-12 col-sm-6">
+                  <label class="form-label kontakt-form__etykieta" for="zam-imie">Imię</label>
+                  <input class="form-control" id="zam-imie" name="imie" type="text" autocomplete="given-name" required />
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="form-label kontakt-form__etykieta" for="zam-nazwisko">Nazwisko</label>
+                  <input class="form-control" id="zam-nazwisko" name="nazwisko" type="text" autocomplete="family-name" required />
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="form-label kontakt-form__etykieta" for="zam-email">E-mail</label>
+                  <input class="form-control" id="zam-email" name="email" type="email" autocomplete="email" required />
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="form-label kontakt-form__etykieta" for="zam-telefon">Telefon</label>
+                  <input class="form-control" id="zam-telefon" name="telefon" type="tel" autocomplete="tel" inputmode="tel" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="zamowienie-form__blok">
+              <legend class="naglowek-dzialu">02 · Adres dostawy</legend>
+              <div class="row g-4">
+                <div class="col-12">
+                  <label class="form-label kontakt-form__etykieta" for="zam-ulica">Ulica i numer</label>
+                  <input class="form-control" id="zam-ulica" name="ulica" type="text" autocomplete="street-address" required />
+                </div>
+                <div class="col-12 col-sm-4">
+                  <label class="form-label kontakt-form__etykieta" for="zam-kod">Kod pocztowy</label>
+                  <input class="form-control" id="zam-kod" name="kod" type="text" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{2}-[0-9]{3}" placeholder="30-701" required />
+                </div>
+                <div class="col-12 col-sm-8">
+                  <label class="form-label kontakt-form__etykieta" for="zam-miasto">Miasto</label>
+                  <input class="form-control" id="zam-miasto" name="miasto" type="text" autocomplete="address-level2" required />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="zamowienie-form__blok">
+              <legend class="naglowek-dzialu">03 · Sposób dostawy</legend>
+              <div class="opcje">
+                {DOSTAWY.map((d, i) => (
+                  <div class="form-check opcja">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      name="dostawa"
+                      id={`dostawa-${d.id}`}
+                      value={d.id}
+                      data-cena-dostawy={String(d.cena)}
+                      checked={i === 0}
+                    />
+                    <label class="form-check-label opcja__etykieta" for={`dostawa-${d.id}`}>
+                      <span class="opcja__nazwa">{d.nazwa}</span>
+                      <span class="opcja__opis">{d.opis}</span>
+                      <span class="opcja__cena">{d.cena === 0 || gratis ? 'Gratis' : zl(d.cena)}</span>
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="zamowienie-form__blok">
+              <legend class="naglowek-dzialu">04 · Płatność</legend>
+              <div class="opcje opcje--rzad">
+                {PLATNOSCI.map((p, i) => (
+                  <div class="form-check opcja">
+                    <input class="form-check-input" type="radio" name="platnosc" id={`platnosc-${p.id}`} value={p.id} checked={i === 0} />
+                    <label class="form-check-label opcja__etykieta" for={`platnosc-${p.id}`}>
+                      <span class="opcja__nazwa">{p.nazwa}</span>
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset class="zamowienie-form__blok">
+              <legend class="naglowek-dzialu">05 · Uwagi i zgody</legend>
+              <div class="row g-4">
+                <div class="col-12">
+                  <label class="form-label kontakt-form__etykieta" for="zam-uwagi">Uwagi do zamówienia (opcjonalnie)</label>
+                  <textarea class="form-control kontakt-form__textarea" id="zam-uwagi" name="uwagi" rows="3" placeholder="np. zmiel pod V60, zostaw paczkę u sąsiada"></textarea>
+                </div>
+                <div class="col-12">
+                  <div class="form-check sklep-check">
+                    <input class="form-check-input" id="zam-regulamin" name="regulamin" type="checkbox" required />
+                    <label class="form-check-label kontakt-form__zgoda" for="zam-regulamin">
+                      Akceptuję regulamin sklepu i <a href={base + 'polityka-prywatnosci.html'}>politykę prywatności</a>.
+                    </label>
+                  </div>
+                  <div class="form-check sklep-check">
+                    <input class="form-check-input" id="zam-newsletter" name="newsletter" type="checkbox" />
+                    <label class="form-check-label kontakt-form__zgoda" for="zam-newsletter">
+                      Chcę dostawać informację o nowych mikro-lotach (raz w miesiącu).
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="zamowienie-form__wyslij">
+              <button class="btn btn-primary hero__cta" type="submit">Zamawiam i płacę</button>
+              <a class="btn btn-outline-light" href={base + 'koszyk.html'}><span aria-hidden="true">←</span>&nbsp;Wróć do koszyka</a>
+            </div>
+          </form>
+        </div>
+
+        <div class="col-12 col-lg-4 offset-lg-1">
+          <aside class="podsumowanie" aria-labelledby="podsumowanie-tytul">
+            <h2 class="podsumowanie__tytul" id="podsumowanie-tytul">Twoje zamówienie</h2>
+            <ul class="podsumowanie__pozycje">
+              {KOSZYK.map((p) => (
+                <li>
+                  <span>
+                    <span class="podsumowanie__nazwa">{p.kawa.nazwa}</span>
+                    <span class="podsumowanie__wariant">{p.gramatura} × {p.ilosc}</span>
+                  </span>
+                  <span class="text-nowrap">{zl(cenaPozycji(p) * p.ilosc)}</span>
+                </li>
+              ))}
+            </ul>
+            <dl class="podsumowanie__lista">
+              <div>
+                <dt>Produkty</dt>
+                <dd>{zl(suma)}</dd>
+              </div>
+              <div>
+                <dt>Dostawa</dt>
+                <dd data-dostawa>{gratis ? 'Gratis' : zl(DOSTAWY[0].cena)}</dd>
+              </div>
+              <div class="podsumowanie__razem">
+                <dt>Do zapłaty</dt>
+                <dd data-razem data-suma={String(suma)}>{zl(gratis ? suma : suma + DOSTAWY[0].cena)}</dd>
+              </div>
+            </dl>
+            <p class="podsumowanie__uwaga mb-0">Darmowa dostawa od {DARMOWA_DOSTAWA_OD} zł. Kawę palimy we wtorek i wysyłamy w 24 h.</p>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    /* Zamówienie: koszt dostawy w podsumowaniu zależy od wybranej opcji */
+    (function () {
+      var razem = document.querySelector('[data-razem]');
+      var dostawa = document.querySelector('[data-dostawa]');
+      var suma = parseFloat(razem.getAttribute('data-suma'));
+      function zl(k) {
+        return k.toLocaleString('pl-PL', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' zł';
+      }
+      document.querySelectorAll('[data-cena-dostawy]').forEach(function (r) {
+        r.addEventListener('change', function () {
+          var koszt = suma >= 150 ? 0 : parseFloat(r.getAttribute('data-cena-dostawy'));
+          dostawa.textContent = koszt ? zl(koszt) : 'Gratis';
+          razem.textContent = zl(suma + koszt);
+        });
+      });
+    })();
+  </script>
+</Layout>

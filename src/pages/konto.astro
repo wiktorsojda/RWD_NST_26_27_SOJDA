@@ -1,0 +1,168 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { jsonLdStrony } from '../lib/organizacja';
+import { zl } from '../lib/koszyk';
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const opis =
+  'Panel klienta Slow Burn Roastery: ostatnie zamówienia, status subskrypcji kawy, adresy dostawy i dane konta w jednym miejscu.';
+const jsonLd = jsonLdStrony('Moje konto – Slow Burn Roastery', 'konto.html', opis);
+
+const menu = [
+  { href: '#przeglad', nazwa: 'Przegląd' },
+  { href: '#zamowienia', nazwa: 'Zamówienia' },
+  { href: '#subskrypcja', nazwa: 'Subskrypcja' },
+  { href: '#adresy', nazwa: 'Adresy i dane' },
+];
+
+const zamowienia = [
+  { nr: 'SB-2612-0418', data: '2026-12-15', kawy: 'Yirgacheffe Worka Sakaro, Huila El Paraíso', kwota: 326, status: 'W drodze', aktywny: true },
+  { nr: 'SB-2611-0377', data: '2026-11-17', kawy: 'Nyeri Karatina AA × 2', kwota: 156, status: 'Dostarczone', aktywny: false },
+  { nr: 'SB-2610-0291', data: '2026-10-20', kawy: 'Zabłocie House Omni 1 kg', kwota: 214, status: 'Dostarczone', aktywny: false },
+  { nr: 'SB-2609-0214', data: '2026-09-22', kawy: 'Guji Hambela, Cerrado Mineiro', kwota: 130, status: 'Dostarczone', aktywny: false },
+];
+
+const data = (iso: string) => iso.split('-').reverse().join('.');
+---
+<Layout title="Moje konto | Slow Burn Roastery" description={opis} jsonLd={jsonLd}>
+  <section class="sklep-winieta" aria-labelledby="konto-tytul">
+    <div class="container">
+      <div class="row">
+        <div class="col-12">
+          <nav aria-label="Ścieżka nawigacji">
+            <ol class="breadcrumb">
+              <li class="breadcrumb-item"><a href={base}>Start</a></li>
+              <li class="breadcrumb-item active" aria-current="page">Moje konto</li>
+            </ol>
+          </nav>
+        </div>
+      </div>
+      <div class="row align-items-end g-4">
+        <div class="col-12 col-lg-8">
+          <h1 class="sklep-winieta__tytul" id="konto-tytul">Dzień dobry, Aleksandra</h1>
+        </div>
+        <div class="col-12 col-lg-4">
+          <dl class="sklep-winieta__info">
+            <dt>Klientka palarni od</dt>
+            <dd>Marca 2025</dd>
+            <dd class="sklep-winieta__dopisek">Subskrypcja aktywna · następny wypał we wtorek</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="zakup konto" aria-label="Panel klienta">
+    <div class="container">
+      <div class="row gx-4 gy-5 gx-xl-5">
+        <div class="col-12 col-lg-3">
+          <nav class="konto-menu" aria-label="Menu konta">
+            <p class="blog-boczny__etykieta">Menu konta</p>
+            <ul class="nav flex-column">
+              {menu.map((m, i) => (
+                <li class="nav-item">
+                  <a class="nav-link" href={m.href} aria-current={i === 0 ? 'true' : undefined}>
+                    <span class="naglowek__nr" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                    {m.nazwa}
+                  </a>
+                </li>
+              ))}
+              <li class="nav-item">
+                <a class="nav-link konto-menu__wyloguj" href={base}>Wyloguj się</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+
+        <div class="col-12 col-lg-9">
+          <div class="row g-0 konto-liczby" id="przeglad">
+            <div class="col-12 col-md-4 konto-liczby__kol">
+              <p class="konto-liczby__etykieta">Zamówienia w 2026</p>
+              <p class="konto-liczby__wartosc">12</p>
+            </div>
+            <div class="col-12 col-md-4 konto-liczby__kol">
+              <p class="konto-liczby__etykieta">Ulubione przeznaczenie</p>
+              <p class="konto-liczby__wartosc">Przelew</p>
+            </div>
+            <div class="col-12 col-md-4 konto-liczby__kol">
+              <p class="konto-liczby__etykieta">Następna dostawa</p>
+              <p class="konto-liczby__wartosc">05.01.2027</p>
+            </div>
+          </div>
+
+          <div class="konto__blok" id="zamowienia">
+            <div class="sklep-katalog__naglowek">
+              <h2 class="naglowek-dzialu mb-0">Ostatnie zamówienia</h2>
+              <p class="sklep-katalog__licznik mb-0">{zamowienia.length} z 12</p>
+            </div>
+            <div class="table-responsive">
+              <table class="table tabela tabela--stos tabela--konto align-middle mb-0">
+                <caption class="visually-hidden">Ostatnie zamówienia: numer, data, kawy, status i kwota</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Numer</th>
+                    <th scope="col">Data</th>
+                    <th scope="col">Kawy</th>
+                    <th scope="col">Status</th>
+                    <th scope="col" class="text-end">Kwota</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {zamowienia.map((z) => (
+                    <tr>
+                      <th scope="row" class="text-nowrap">{z.nr}</th>
+                      <td class="text-nowrap"><time datetime={z.data}>{data(z.data)}</time></td>
+                      <td class="tabela__kawy">{z.kawy}</td>
+                      <td>
+                        <span class:list={['badge', 'status', { 'status--aktywny': z.aktywny }]}>{z.status}</span>
+                      </td>
+                      <td class="text-end text-nowrap fw-semibold">{zl(z.kwota)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div class="zakup__pod-tabela">
+              <a class="btn btn-outline-light" href={base + 'koszyk.html'}>Zamów ponownie ostatni koszyk</a>
+            </div>
+          </div>
+
+          <div class="konto__blok" id="subskrypcja">
+            <h2 class="naglowek-dzialu">Subskrypcja</h2>
+            <div class="konto-subskrypcja">
+              <div>
+                <p class="karta-kawy__meta mb-2">Plan przelewowy · co 4 tygodnie · −15%</p>
+                <p class="konto-subskrypcja__tytul">2 × 250 g kawy z bieżącego wypału</p>
+                <p class="konto-subskrypcja__opis mb-0">
+                  Najbliższa paczka: Yirgacheffe Worka Sakaro i Nyeri Karatina AA. Wypał 29.12, wysyłka 30.12.
+                </p>
+              </div>
+              <a class="btn btn-primary hero__cta" href={base + 'sklep.html'}>Zmień kawy</a>
+            </div>
+          </div>
+
+          <div class="konto__blok" id="adresy">
+            <h2 class="naglowek-dzialu">Adresy i dane</h2>
+            <div class="row g-4">
+              <div class="col-12 col-md-6">
+                <dl class="artykul-parametry konto-dane">
+                  <div class="artykul-parametry__poz"><dt>Dostawa</dt><dd>Paczkomat KRA12M, ul. Lipowa 4</dd></div>
+                  <div class="artykul-parametry__poz"><dt>Faktura</dt><dd>Aleksandra Wiśniewska, 30-701 Kraków</dd></div>
+                </dl>
+              </div>
+              <div class="col-12 col-md-6">
+                <dl class="artykul-parametry konto-dane">
+                  <div class="artykul-parametry__poz"><dt>E-mail</dt><dd>a.wisniewska@przyklad.pl</dd></div>
+                  <div class="artykul-parametry__poz"><dt>Telefon</dt><dd>999-999-999</dd></div>
+                </dl>
+              </div>
+            </div>
+            <div class="zakup__pod-tabela">
+              <a class="btn btn-outline-light" href={base + 'kontakt.html'}>Zmień dane – napisz do nas</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

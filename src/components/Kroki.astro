@@ -1,0 +1,25 @@
+---
+// Etapy zakupu: koszyk.html → zamowienie.html → potwierdzenie.
+interface Props {
+  aktywny: 1 | 2 | 3;
+}
+const { aktywny } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const kroki = [
+  { nr: 1, nazwa: 'Koszyk', href: 'koszyk.html' },
+  { nr: 2, nazwa: 'Dane i dostawa', href: 'zamowienie.html' },
+  { nr: 3, nazwa: 'Potwierdzenie', href: null },
+];
+---
+<ol class="kroki" aria-label="Etapy zamówienia">
+  {kroki.map((k) => (
+    <li class:list={['kroki__krok', { 'kroki__krok--aktywny': k.nr === aktywny, 'kroki__krok--zrobiony': k.nr < aktywny }]}>
+      <span class="kroki__nr" aria-hidden="true">{String(k.nr).padStart(2, '0')}</span>
+      {k.href && k.nr < aktywny ? (
+        <a class="kroki__nazwa" href={base + k.href}>{k.nazwa}</a>
+      ) : (
+        <span class="kroki__nazwa" aria-current={k.nr === aktywny ? 'step' : undefined}>{k.nazwa}</span>
+      )}
+    </li>
+  ))}
+</ol>
